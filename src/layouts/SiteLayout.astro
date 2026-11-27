@@ -1,0 +1,225 @@
+---
+// Layout for the institutional site (blog, obras, serviços). No page uses it yet.
+// The conversion landing keeps BaseLayout.astro (no menu).
+import '@fontsource/oswald/700.css';
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/700.css';
+import '../styles/global.css';
+
+import logoUrl from '../assets/logo/blue-logo-with-triangle.svg?url';
+import Seo from '../components/seo/Seo.astro';
+import { navCta, navItems } from '../data/navegacao';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+}
+
+const seo = Astro.props;
+const currentPath = Astro.url.pathname;
+const currentYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/png" href="/android-chrome-512x512.png" />
+    <Seo {...seo} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-header__brand" href="/">
+          <img src={logoUrl} alt={site.name} width="1137" height="185" />
+        </a>
+
+        <button
+          class="site-header__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Principal">
+          <ul class="site-nav__list">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    class="site-nav__link"
+                    href={item.href}
+                    aria-current={item.href === currentPath ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="site-nav__cta" href={navCta.href}>{navCta.label}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__copyright">© {currentYear} {site.name}. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+      // Without JS the menu stays open (see .js-nav in CSS), so it is always usable.
+      document.documentElement.classList.add('js-nav');
+      const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background-color: var(--color-white);
+    border-bottom: 4px solid var(--color-orange);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-3) var(--page-gutter);
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .site-header__brand img {
+    width: 8.5rem;
+    height: auto;
+  }
+
+  .site-header__toggle {
+    display: none;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 2px solid var(--color-navy);
+    background: transparent;
+    color: var(--color-navy);
+    font: 700 var(--text-sm) / 1 var(--font-body);
+    cursor: pointer;
+  }
+
+  :global(.js-nav) .site-header__toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+  }
+
+  :global(.js-nav) .site-header__toggle[aria-expanded='false'] + .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-nav__link[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-orange);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  .site-nav__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-5);
+    background-color: var(--color-orange);
+    color: var(--color-navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-nav__link:focus-visible,
+  .site-nav__cta:focus-visible,
+  .site-header__brand:focus-visible,
+  .site-header__toggle:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  .site-footer {
+    padding: var(--space-3) var(--page-gutter);
+    background-color: var(--color-orange);
+    color: var(--color-navy);
+    text-align: center;
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .site-header__inner {
+      flex-wrap: nowrap;
+    }
+
+    :global(.js-nav) .site-header__toggle {
+      display: none;
+    }
+
+    .site-nav,
+    :global(.js-nav) .site-header__toggle[aria-expanded='false'] + .site-nav {
+      display: flex;
+      flex-basis: auto;
+      align-items: center;
+      gap: var(--space-5);
+    }
+
+    .site-nav__list {
+      display: flex;
+      gap: var(--space-5);
+      margin: 0;
+    }
+  }
+</style>

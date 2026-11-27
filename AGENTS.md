@@ -194,3 +194,22 @@ Defined in `:root` in `global.css`. **Always use the variables**, never raw hex 
 5. When done: summarize changes, mockup deviations, and pending `TODO(conteudo)` items.
 6. Small commits, Conventional Commits (`feat:`, `fix:`, `style:`, `chore:`, `docs:`).
 7. When unsure about content, design or scope: **ask**, don't assume.
+
+## Arquitetura do site
+
+- **Um único projeto Astro e um único domínio.** Site institucional e landings vivem em subpastas; nada de
+  subdomínios.
+- **Dois layouts:** `BaseLayout.astro` (landing de conversão, sem menu) e `SiteLayout.astro` (institucional,
+  blog, obras, serviços — com menu de `src/data/navegacao.ts` e SEO via `src/components/seo/Seo.astro`).
+- **Conteúdo em `src/content/`** (`blog`, `obras`, `servicos`), validado por `src/content.config.ts`.
+  Obra sem `autorizacaoImagem: true` não é publicada; itens com `draft: true` não entram nas rotas.
+- **Landings indexáveis** por cidade/serviço (ex.: `/energia-solar-sao-carlos/`) × **variantes de campanha**
+  em `/lp/...` com `noindex` e `canonical` apontando para a página principal.
+- **Dados reaproveitáveis** (obras, FAQ, empresa) nunca ficam presos dentro de um componente: vão para
+  `src/data/` ou `src/content/`.
+- **Pendências futuras:**
+  - rotas de blog/obras/serviços (só quando houver conteúdo real — página vazia não vai ao ar);
+  - revisar `@astrojs/sitemap` e `site` no `astro.config.mjs` (hoje `www.viktra.com.br`, enquanto
+    `site.url` usa `viktra.com.br`);
+  - redirects 301 do site antigo (vetoratecnologia.com.br);
+  - unificar o SEO da landing (`BaseLayout`) com o `Seo.astro`, provando com diff do `dist/`.
