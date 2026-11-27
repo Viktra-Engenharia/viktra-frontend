@@ -1,0 +1,41 @@
+---
+// SEO tags for the institutional site (SiteLayout). The landing keeps its own tags in BaseLayout.astro;
+// unifying both is a later step, proven by an identical dist/ diff.
+import { site } from '../../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, canonical, noindex = false, ogImage, ogType = 'website' } = Astro.props;
+
+const base = Astro.site ?? new URL(site.url);
+const canonicalUrl = canonical ? new URL(canonical, base) : new URL(Astro.url.pathname, base);
+// TODO(conteudo): replace /og-image.png with the approved 1200x630 brand artwork.
+const ogImageUrl = new URL(ogImage ?? '/og-image.png', base);
+// Also noindex while the site as a whole is not cleared for indexing (same flag the landing uses).
+const robots = noindex || !site.allowIndexing ? 'noindex, follow' : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+<link rel="canonical" href={canonicalUrl.href} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl.href} />
+<meta property="og:image" content={ogImageUrl.href} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl.href} />
