@@ -184,7 +184,7 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
     font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
     font-weight: 700;
     /* 1.15 keeps the Ç cedilla ("ORÇAMENTO", "INSTALAÇÃO") clear of the next line's caps. */
-    line-height: 1.15;
+    line-height: var(--lh-display-accents);
     text-transform: uppercase;
     text-wrap: balance;
   }

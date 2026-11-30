@@ -186,8 +186,7 @@ const posts = (await getPosts()).slice(0, 3);
   .hero__title {
     margin: 0;
     font-size: min(var(--fs-hero), 11vw);
-    /* Room for accents on uppercase (PRÓPRIA) without colliding with the line above. */
-    line-height: 1.02;
+    line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
   }
 
