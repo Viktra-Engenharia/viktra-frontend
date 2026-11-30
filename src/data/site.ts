@@ -6,6 +6,8 @@ export const site = {
   // indexed. Set to true when the final domain is connected and the page is ready to launch.
   allowIndexing: false,
   slogan: 'Liberdade é produzir a própria energia',
+  // Browser UI colour (<meta name="theme-color">); keep equal to --c-orange in global.css.
+  themeColor: '#fc6e00',
   contact: {
     // TODO(conteudo): confirmar se há um ou dois números de WhatsApp.
     whatsappNumber: '+55 (16) 98163-9383',
@@ -31,6 +33,10 @@ export const site = {
   coverageStatement: '2 estados + de 20 cidades e sempre expandindo',
   // TODO(conteudo): ano de início das atividades (para "X anos de mercado"); null = não exibir.
   foundedYear: null as number | null,
+  // TODO(conteudo): horário de atendimento, ex. "Seg. a sex., 8h às 18h"; null = não exibir.
+  openingHours: null as string | null,
+  // TODO(conteudo): prazo real de resposta no WhatsApp, ex. "1 hora útil"; null = não exibir.
+  responseTime: null as string | null,
 } as const;
 
 // TODO(conteudo): confirmar os dados de contato, endereço e registros legais do mockup.

@@ -73,7 +73,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
         <p class="calculator__noscript">
           A simulação precisa de JavaScript. Se preferir, fale direto com a gente:
         </p>
-        <a class="btn-whatsapp" href={fallbackWhatsappUrl}>
+        <a class="btn btn--whatsapp" href={fallbackWhatsappUrl}>
           <WhatsAppIcon />
           Pedir orçamento no WhatsApp
         </a>
@@ -121,7 +121,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
         do seu imóvel.
       </p>
       <a
-        class="btn-whatsapp calculator__cta"
+        class="btn btn--whatsapp calculator__cta"
         href={fallbackWhatsappUrl}
         data-result-cta
         data-track="whatsapp_click"
@@ -260,7 +260,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 <style>
   .calculator {
     padding-block: var(--space-8);
-    background-color: var(--color-bg-alt);
+    background-color: var(--c-white);
   }
 
   .calculator__inner {
@@ -313,7 +313,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
   .calculator__error::before {
     content: "⚠ ";
-    color: var(--color-orange);
+    color: var(--c-orange);
   }
 
   .calculator__money {
@@ -332,10 +332,10 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     width: 100%;
     min-height: 3rem;
     padding: var(--space-2) var(--space-4);
-    border: 2px solid var(--color-navy);
+    border: 2px solid var(--c-navy);
     border-radius: 0;
-    background-color: var(--color-white);
-    color: var(--color-navy);
+    background-color: var(--c-white);
+    color: var(--c-navy);
   }
 
   .calculator__money .calculator__input {
@@ -343,8 +343,8 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
   }
 
   .calculator__input[aria-invalid="true"] {
-    border-color: var(--color-orange);
-    outline: 2px solid var(--color-orange);
+    border-color: var(--c-orange);
+    outline: 2px solid var(--c-orange);
   }
 
   .calculator__options {
@@ -359,38 +359,38 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     padding: var(--space-2) var(--space-3);
     align-items: center;
     gap: var(--space-2);
-    border: 2px solid var(--color-navy);
-    background-color: var(--color-white);
+    border: 2px solid var(--c-navy);
+    background-color: var(--c-white);
     cursor: pointer;
   }
 
   .calculator__option:has(:checked) {
-    background-color: var(--color-navy);
-    color: var(--color-white);
+    background-color: var(--c-navy);
+    color: var(--c-white);
   }
 
   .calculator__option:has(:focus-visible) {
-    outline: 3px solid var(--color-orange);
+    outline: 3px solid var(--c-orange);
     outline-offset: 2px;
   }
 
   .calculator__option input {
-    accent-color: var(--color-orange);
+    accent-color: var(--c-orange);
   }
 
   .calculator__submit {
     min-height: 3rem;
     padding: var(--space-3) var(--space-6);
     border: 0;
-    background-color: var(--color-navy);
-    color: var(--color-white);
+    background-color: var(--c-navy);
+    color: var(--c-white);
     font-weight: 700;
     cursor: pointer;
   }
 
   .calculator__submit:hover {
-    background-color: var(--color-orange);
-    color: var(--color-navy);
+    background-color: var(--c-orange);
+    color: var(--c-navy);
   }
 
   .calculator__noscript {
@@ -399,14 +399,14 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
   .calculator__result {
     padding: var(--space-6) var(--space-5);
-    background-color: var(--color-navy);
-    color: var(--color-white);
+    background-color: var(--c-navy);
+    color: var(--c-white);
   }
 
   .calculator__result-title {
     margin: 0 0 var(--space-5);
-    color: var(--color-orange);
-    font-family: var(--font-heading);
+    color: var(--c-orange);
+    font-family: var(--f-display);
     font-size: var(--text-xl);
     text-transform: uppercase;
   }
@@ -440,8 +440,8 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
   }
 
   .calculator__figure--main dd {
-    color: var(--color-orange);
-    font-family: var(--font-heading);
+    color: var(--c-orange);
+    font-family: var(--f-display);
     font-size: var(--text-2xl);
     line-height: 1.1;
   }
@@ -456,7 +456,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
   }
 
   .calculator__cta:focus-visible {
-    outline-color: var(--color-white);
+    outline-color: var(--c-white);
   }
 
   .calculator__preview {
@@ -476,7 +476,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
       display: block;
       align-self: center;
       padding: var(--space-7);
-      border: 2px dashed var(--color-navy);
+      border: 2px dashed var(--c-navy);
     }
 
     .calculator__preview[hidden] {
@@ -485,7 +485,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
     .calculator__preview-title {
       margin: 0 0 var(--space-4);
-      font-family: var(--font-heading);
+      font-family: var(--f-display);
       font-size: var(--text-xl);
       text-transform: uppercase;
     }
@@ -501,7 +501,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
     .calculator__preview-list li::before {
       content: "✓ ";
-      color: var(--color-orange);
+      color: var(--c-orange);
     }
 
     .calculator__preview-note {

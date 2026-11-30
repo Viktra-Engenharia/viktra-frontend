@@ -1,8 +1,7 @@
 ---
-import '@fontsource/oswald/700.css';
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/700.css';
 import '../styles/global.css';
+// Preload only the hero headline face (DESIGN §4); the rest load on demand via font-display: swap.
+import oswald700Url from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
 
 import { getAnsweredFaq } from '../data/faq';
 import { site } from '../data/site';
@@ -61,6 +60,8 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="preload" href={oswald700Url} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     {!site.allowIndexing && <meta name="robots" content="noindex, nofollow" />}

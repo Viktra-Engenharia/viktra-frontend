@@ -31,7 +31,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
     </p>
     <div class="hero__actions">
       <a
-        class="btn-whatsapp hero__cta"
+        class="btn btn--whatsapp hero__cta"
         href={whatsappUrl}
         data-track="whatsapp_click"
         data-track-location="hero"
@@ -53,7 +53,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
     padding: var(--space-7) 0;
     place-items: center;
     overflow: hidden;
-    background-color: var(--color-navy);
+    background-color: var(--c-navy);
   }
 
   .hero__image {
@@ -70,7 +70,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
     position: absolute;
     z-index: -1;
     inset: 0;
-    background-color: var(--color-navy);
+    background-color: var(--c-navy);
     opacity: 0.8;
   }
 
@@ -88,7 +88,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
 
   .hero__kicker {
     margin: 0 0 var(--space-3);
-    color: var(--color-orange);
+    color: var(--c-orange);
     font-size: var(--text-sm);
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -98,8 +98,8 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
   .hero__title {
     max-width: 18ch;
     margin: 0;
-    color: var(--color-white);
-    font-family: var(--font-heading);
+    color: var(--c-white);
+    font-family: var(--f-display);
     font-size: var(--text-2xl);
     font-weight: 700;
     line-height: 1.1;
@@ -110,7 +110,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
   .hero__lead {
     max-width: 38ch;
     margin: var(--space-4) 0 0;
-    color: var(--color-white);
+    color: var(--c-white);
     font-size: var(--text-base);
   }
 
@@ -128,13 +128,13 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
     min-height: 2.75rem;
     align-items: center;
     justify-content: center;
-    color: var(--color-white);
+    color: var(--c-white);
     font-weight: 700;
     text-underline-offset: 0.25em;
   }
 
   .hero__secondary:hover {
-    color: var(--color-orange);
+    color: var(--c-orange);
   }
 
   /*
@@ -175,15 +175,15 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
       order: 1;
       min-height: 3rem;
       padding: var(--space-3) var(--space-4);
-      background-color: var(--color-orange);
-      color: var(--color-navy);
+      background-color: var(--c-orange);
+      color: var(--c-navy);
       text-decoration: none;
       transition: background-color 0.2s ease;
     }
 
     .hero__secondary:hover {
-      background-color: var(--color-white);
-      color: var(--color-navy);
+      background-color: var(--c-white);
+      color: var(--c-navy);
     }
 
     .hero__cta {
@@ -191,14 +191,14 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
       min-height: 2.75rem;
       padding: 0;
       background-color: transparent;
-      color: var(--color-white);
+      color: var(--c-white);
       text-decoration: underline;
       text-underline-offset: 0.25em;
     }
 
     .hero__cta:hover {
       background-color: transparent;
-      color: var(--color-orange);
+      color: var(--c-orange);
     }
   }
 
@@ -320,7 +320,7 @@ const whatsappUrl = getWhatsAppCtaUrl('hero');
       width: 4rem;
       height: 0.25rem;
       margin: var(--space-4) auto 0;
-      background-color: var(--color-orange);
+      background-color: var(--c-orange);
       content: '';
       animation: hero-underline 0.7s var(--hero-ease) 0.75s both;
     }
