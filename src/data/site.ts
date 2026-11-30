@@ -54,7 +54,14 @@ export type CtaLocation =
   | 'after-sales'
   | 'faq'
   | 'final-cta'
-  | 'offer';
+  | 'offer'
+  | 'header'
+  | 'cta-band'
+  | 'contact-page'
+  | 'service-page'
+  | 'about-page'
+  | 'project-page'
+  | 'blog-post';
 
 // TODO(conteudo): revisar o texto das mensagens com a equipe que atende o WhatsApp.
 export const whatsappMessages: Record<CtaLocation, string> = {
@@ -67,6 +74,13 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   faq: 'Olá! Tenho uma dúvida sobre energia solar.',
   'final-cta': 'Olá! Quero um orçamento de energia solar.',
   offer: 'Olá! Quero aproveitar a oferta do site da Viktra.',
+  header: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
+  'cta-band': 'Olá! Quero um orçamento de energia solar.',
+  'contact-page': 'Olá! Vim pela página de contato do site da Viktra.',
+  'service-page': 'Olá! Vi um serviço no site da Viktra e quero um orçamento.',
+  'about-page': 'Olá! Conheci a Viktra pelo site e quero conversar sobre energia solar.',
+  'project-page': 'Olá! Vi uma obra no site da Viktra e quero um orçamento parecido.',
+  'blog-post': 'Olá! Li um artigo no blog da Viktra e quero tirar uma dúvida.',
 };
 
 export function getWhatsAppUrl(message: string): string {

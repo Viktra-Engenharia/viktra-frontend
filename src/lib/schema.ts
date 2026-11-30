@@ -1,0 +1,102 @@
+import { site } from '../data/site';
+
+// Typed schema.org builders. They return plain objects without `@context`;
+// `JsonLd.astro` adds `@context` (and wraps arrays in `@graph`). All URLs are absolute, from `site.url`.
+
+type SchemaNode = Record<string, unknown>;
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+/** Absolute URL for a site path (or a path/URL already absolute). */
+export function absoluteUrl(path: string): string {
+  return new URL(path, site.url).href;
+}
+
+function isoDate(date: Date | string): string {
+  return (date instanceof Date ? date : new Date(date)).toISOString();
+}
+
+export function localBusiness(): SchemaNode {
+  return {
+    '@type': 'LocalBusiness',
+    name: site.name,
+    url: site.url,
+    telephone: site.contact.whatsappNumber,
+    email: site.contact.email,
+    sameAs: [site.contact.instagramUrl],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.streetAddress,
+      addressLocality: site.address.locality,
+      addressRegion: site.address.region,
+      addressCountry: site.address.country,
+    },
+    areaServed: site.areaServed.map((area) => ({
+      '@type': 'AdministrativeArea',
+      name: area,
+    })),
+  };
+}
+
+export function breadcrumbList(items: BreadcrumbItem[]): SchemaNode {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function service(input: { name: string; description: string; path: string }): SchemaNode {
+  return {
+    '@type': 'Service',
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    provider: { '@type': 'LocalBusiness', name: site.name, url: site.url },
+    areaServed: site.areaServed.map((area) => ({
+      '@type': 'AdministrativeArea',
+      name: area,
+    })),
+  };
+}
+
+export function blogPosting(input: {
+  title: string;
+  description: string;
+  path: string;
+  pubDate: Date | string;
+  updatedDate?: Date | string;
+  image?: string;
+}): SchemaNode {
+  const organization = { '@type': 'Organization', name: site.name, url: site.url };
+  return {
+    '@type': 'BlogPosting',
+    headline: input.title,
+    description: input.description,
+    mainEntityOfPage: absoluteUrl(input.path),
+    url: absoluteUrl(input.path),
+    datePublished: isoDate(input.pubDate),
+    dateModified: isoDate(input.updatedDate ?? input.pubDate),
+    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
+    author: organization,
+    publisher: organization,
+  };
+}
+
+export function faqPage(items: { question: string; answer: string }[]): SchemaNode {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}

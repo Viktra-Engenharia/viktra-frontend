@@ -3,55 +3,24 @@ import '../styles/global.css';
 // Preload only the hero headline face (DESIGN §4); the rest load on demand via font-display: swap.
 import oswald700Url from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
 
+import JsonLd from '../components/seo/JsonLd.astro';
+import Seo from '../components/seo/Seo.astro';
 import { getAnsweredFaq } from '../data/faq';
 import { site } from '../data/site';
+import { faqPage, localBusiness } from '../lib/schema';
 
 interface Props {
   title: string;
   description: string;
+  canonical?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description } = Astro.props;
-const siteUrl = new URL(site.url);
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
-// TODO(conteudo): replace this placeholder with the approved 1200x630 brand artwork.
-const socialImageUrl = new URL('/og-image.png', siteUrl);
-
+const seo = Astro.props;
 const answeredFaq = getAnsweredFaq();
-
-const localBusiness = {
-  '@type': 'LocalBusiness',
-  name: site.name,
-  url: site.url,
-  telephone: site.contact.whatsappNumber,
-  email: site.contact.email,
-  sameAs: [site.contact.instagramUrl],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.address.streetAddress,
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    addressCountry: site.address.country,
-  },
-  areaServed: site.areaServed.map((area) => ({
-    '@type': 'AdministrativeArea',
-    name: area,
-  })),
-};
-
-const faqPage = {
-  '@type': 'FAQPage',
-  mainEntity: answeredFaq.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: { '@type': 'Answer', text: item.answer },
-  })),
-};
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': answeredFaq.length > 0 ? [localBusiness, faqPage] : [localBusiness],
-};
+const structuredData = answeredFaq.length > 0 ? [localBusiness(), faqPage(answeredFaq)] : [localBusiness()];
 ---
 
 <!doctype html>
@@ -62,28 +31,11 @@ const structuredData = {
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={site.themeColor} />
     <link rel="preload" href={oswald700Url} as="font" type="font/woff2" crossorigin />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {!site.allowIndexing && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl.href} />
-    <meta property="og:image" content={socialImageUrl.href} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={socialImageUrl.href} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <Seo {...seo} />
+    <JsonLd data={structuredData} />
   </head>
   <body>
     <slot />

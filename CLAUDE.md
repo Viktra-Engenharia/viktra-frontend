@@ -32,7 +32,9 @@
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
 - Full landing (2026-11-30, local preview): 99/100/100/69 (SEO only `noindex` while `allowIndexing` is false), LCP 2.0s, CLS 0.012.
-- Domain/hosting: _(TBD — Cloudflare Pages or Netlify)_
+- Hosting: Cloudflare Pages (2026-11-30). Domain: www.viktra.com.br.
+- Website approved 2026-11-30: multi-page institutional site at `/`; landing moved to `/energia-solar-sao-carlos/`
+  (Instagram bio link must point there). Blog ships with a reusable post template only, no real posts yet.
 - Blog URL (separate project): _(TBD)_
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
 - Analytics tool: _(TBD — prefer cookieless)_
