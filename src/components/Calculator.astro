@@ -59,7 +59,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
           <fieldset class="calculator__field calculator__fieldset">
             <legend class="calculator__label">Tipo de ligação</legend>
-            <p class="calculator__hint">Aparece na sua conta de luz.</p>
             <div class="calculator__options">
               {
                 Object.entries(connectionTypes).map(([value, { label }]) => (
@@ -74,6 +73,28 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
                 <span class="calculator__tile">Não sei</span>
               </label>
             </div>
+
+            <!-- TODO(conteudo): mock follows the CPFL Paulista bill (SP); confirm where Equatorial Goiás shows it. -->
+            <details class="calculator__bill-help" data-bill-help>
+              <summary class="calculator__bill-summary">Onde encontro isso na conta de luz?</summary>
+              <div class="calculator__bill-body">
+                <p class="calculator__bill-text">
+                  Procure o quadro <strong>“Dados da unidade consumidora”</strong>. Na linha{' '}
+                  <strong>“Classificação”</strong> aparece o tipo: Monofásico, Bifásico ou Trifásico.
+                </p>
+                <div class="calculator__bill-mock" aria-hidden="true">
+                  <p class="calculator__bill-mock-bar">Dados da unidade consumidora</p>
+                  <div class="calculator__bill-mock-body">
+                    <span class="calculator__bill-mock-line"></span>
+                    <span class="calculator__bill-mock-line calculator__bill-mock-line--short"></span>
+                    <p class="calculator__bill-mock-class">
+                      <b>Classificação:</b> Convencional B1 Residencial&nbsp;–{' '}
+                      <mark class="calculator__bill-mock-mark">Bifásico</mark> 220 / 127 V
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </details>
           </fieldset>
 
           <button class="btn calculator__submit" type="submit">Ver minha economia</button>
@@ -184,6 +205,13 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
       if (started) return;
       started = true;
       track('calculator_start');
+    });
+
+    // Picking "Não sei" opens the bill hint; it starts closed because "Não sei" is the default.
+    const billHelp = form.querySelector<HTMLDetailsElement>('[data-bill-help]');
+    form.addEventListener('change', (changeEvent) => {
+      const target = changeEvent.target as HTMLInputElement;
+      if (billHelp && target.name === 'connection' && target.value === 'unknown') billHelp.open = true;
     });
 
     billInput.addEventListener('input', () => {
@@ -483,6 +511,118 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     outline-offset: 3px;
   }
 
+  /* "Where is it on my bill?" disclosure. */
+  .calculator__bill-help {
+    margin-top: var(--gap-s);
+  }
+
+  .calculator__bill-summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: var(--gap-s);
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--c-orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .calculator__bill-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Orange triangle marker (icon next to a label); points down when open. */
+  .calculator__bill-summary::before {
+    content: "";
+    flex: none;
+    width: 0.75rem;
+    height: 0.7rem;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transition: clip-path 0.2s ease;
+  }
+
+  .calculator__bill-help[open] .calculator__bill-summary::before {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .calculator__bill-summary:focus-visible {
+    outline: 3px solid var(--c-orange);
+    outline-offset: 3px;
+  }
+
+  .calculator__bill-body {
+    display: grid;
+    gap: var(--gap-m);
+    padding-top: var(--gap-s);
+  }
+
+  .calculator__bill-text {
+    margin: 0;
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+  }
+
+  /* Simplified bill box, drawn in HTML so the text stays real text. */
+  .calculator__bill-mock {
+    background-color: var(--c-white);
+    color: var(--c-navy);
+    font-size: 0.75rem;
+  }
+
+  .calculator__bill-mock-bar {
+    margin: 0;
+    padding: 6px var(--gap-s);
+    background-color: var(--c-navy-2);
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-weight: 500;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+  }
+
+  .calculator__bill-mock-body {
+    display: grid;
+    gap: 6px;
+    padding: var(--gap-s);
+  }
+
+  /* Grey bars stand in for name and address. */
+  .calculator__bill-mock-line {
+    display: block;
+    width: 70%;
+    height: 0.5rem;
+    background-color: var(--c-line);
+  }
+
+  .calculator__bill-mock-line--short {
+    width: 45%;
+  }
+
+  .calculator__bill-mock-class {
+    margin: 2px 0 0;
+    line-height: 1.5;
+  }
+
+  .calculator__bill-mock-mark {
+    padding: 1px 4px;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--c-orange);
+    color: var(--c-navy);
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .calculator__bill-summary::before {
+      transition: none;
+    }
+  }
+
   /* Primary on navy flips to orange fill + navy text (DESIGN §7). */
   .calculator__submit {
     width: 100%;
@@ -635,6 +775,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
       margin: var(--gap-m) 0;
     }
 
+    /* 2×2 on desktop: in the half-width column, four in a row is too narrow for "MONOFÁSICA". */
     .calculator__options {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -679,9 +820,4 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     }
   }
 
-  @media (min-width: 1240px) {
-    .calculator__options {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
 </style>
