@@ -1,29 +1,22 @@
-export type AfterSalesIcon = 'monitoring' | 'insurance' | 'support' | 'maintenance' | 'reports';
-
-export interface AfterSalesItem {
-  label: string;
-  icon: AfterSalesIcon;
-  /** null = not shown until approved copy exists. */
-  description: string | null;
+export interface AfterSalesTile {
+  title: string;
+  /** Short items shown as a hairline list inside the tile. */
+  items: string[];
 }
 
-// TODO(conteudo): uma frase curta e verdadeira para cada item (o mockup repete "Monitoramento em um frase").
-export const afterSalesItems: AfterSalesItem[] = [
-  { label: 'Monitoramento', icon: 'monitoring', description: null },
-  { label: 'Acionamento de seguros', icon: 'insurance', description: null },
-  { label: 'Central de dúvidas', icon: 'support', description: null },
-  { label: 'Equipe de manutenção', icon: 'maintenance', description: null },
-  { label: 'Relatórios mensais', icon: 'reports', description: null },
+// After-sales services, grouped into service tiles (DESIGN §7). Labels come from the approved mockup list.
+export const afterSalesTiles: AfterSalesTile[] = [
+  { title: 'Monitoramento', items: ['Monitoramento do sistema', 'Relatórios mensais'] },
+  { title: 'Manutenção', items: ['Equipe de manutenção', 'Acionamento de seguros'] },
+  { title: 'Suporte', items: ['Central de dúvidas'] },
 ];
 
-// TODO(conteudo): garantias reais (equipamentos e instalação) com prazos; não exibir até confirmar.
+// TODO(conteudo): garantias reais (equipamentos e instalação) com prazos; o bloco "Garantia" só aparece
+// em produção quando esta lista tiver itens confirmados.
 export const warranties: { label: string; term: string }[] = [];
 
-/** Secondary services, shown in the small "também fazemos" banner. */
-// TODO(conteudo): revisar os detalhes genéricos de automação, elétrica e projetos.
+/** Secondary services, shown in the small "também fazemos" row. */
 export const otherServices: { label: string; detail: string }[] = [
   { label: 'Sistemas de bateria', detail: 'Off grid, híbrido e banco de baterias' },
-  { label: 'Automação', detail: 'Automação para residências e empresas' },
-  { label: 'Elétrica em geral', detail: 'Instalações, reformas e manutenção' },
-  { label: 'Projetos elétricos', detail: 'Projetos com responsável técnico' },
+  { label: 'Elétrica em geral', detail: 'Automação, instalações e projetos elétricos' },
 ];

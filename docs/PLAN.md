@@ -26,8 +26,8 @@ Band rhythm: orange hero → paper → paper → navy → paper → orange → n
 | 3 | Calculator (paper band, navy panel, results as ranges, WhatsApp CTA with inputs) | ✅ | No "Fio B" note (decision); params stay in `calculator.ts` |
 | 4 | Como funciona (`HowItWorks`): decorative steps marquee + ordered list, outlined numerals, deadline chips | ✅ | Lead times are TODO until Viktra confirms |
 | 5 | Prova social (`Depoimentos` → `SocialProof`): project tiles + testimonials | ✅ | Renders in production only once `projects.ts`/`testimonials.ts` have publishable items; dev shows TODO slots |
-| 6 | Garantia e pós-venda (`AfterSales`, navy, service-tile style) + credibility block + "também fazemos" row | ⏳ next | |
-| 7 | FAQ (`<details>`, triangle marker, hairlines) + `FAQPage` JSON-LD | | Unanswered items dev-only |
+| 6 | Garantia e pós-venda (`AfterSales`, navy, service-tile style) + credibility block + "também fazemos" row | ✅ | Warranty tile ships only once `warranties` is confirmed; founders text-only until photo authorisation |
+| 7 | FAQ (`<details>`, triangle marker, hairlines) + `FAQPage` JSON-LD | ⏳ next | Unanswered items dev-only |
 | 8 | CTA final (`FinalCta`, orange, V-notch, centred) + offer banner if `offer.ts` has a valid offer | | No lead form (decision) |
 | 9 | Footer (navy, 4 columns from `site.ts`) | | No blog/social links yet |
 | 10 | Landing QA: Lighthouse mobile ≥ 95, LCP < 2.5s, CLS ≈ 0, keyboard pass, Instagram in-app browser, 320–1440px | | |

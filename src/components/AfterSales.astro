@@ -1,405 +1,384 @@
 ---
-import { Image } from 'astro:assets';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import type { ImageMetadata } from 'astro';
-import monitoringIcon from '../assets/icons/monitoramento.png';
-import insuranceIcon from '../assets/icons/acionamento-seguros.png';
-import supportIcon from '../assets/icons/central-duvidas.png';
-import maintenanceIcon from '../assets/icons/equipe-manutencao.png';
-import reportsIcon from '../assets/icons/relatorios-mensais.png';
-import {
-  afterSalesItems,
-  otherServices,
-  warranties,
-  type AfterSalesIcon,
-} from '../data/afterSales';
+import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
 import { founders } from '../data/team';
-import { getWhatsAppCtaUrl } from '../data/site';
+import { getWhatsAppCtaUrl, site } from '../data/site';
 
 const whatsappUrl = getWhatsAppCtaUrl('after-sales');
-const lastItemIndex = afterSalesItems.length - 1;
 
-const icons: Record<AfterSalesIcon, ImageMetadata> = {
-  monitoring: monitoringIcon,
-  insurance: insuranceIcon,
-  support: supportIcon,
-  maintenance: maintenanceIcon,
-  reports: reportsIcon,
-};
+// The warranty tile ships only with confirmed warranties; in dev it shows a TODO slot.
+const showWarrantyTile = warranties.length > 0 || import.meta.env.DEV;
+const tileOffset = showWarrantyTile ? 1 : 0;
+const numeral = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
-<section class="after-sales" aria-labelledby="after-sales-title">
+<section class="after-sales band--navy cut-top-peak" id="pos-venda" aria-labelledby="after-sales-title">
   <div class="container">
-    <div class="after-sales__top">
-      <div class="after-sales__copy">
-        <h2 class="section-title" id="after-sales-title">
-          Além da instalação<span class="after-sales__subtitle">O que vem depois?</span>
+    <header class="after-sales__head">
+      <div>
+        <p class="eyebrow eyebrow--index after-sales__eyebrow">04 / Garantia e pós-venda</p>
+        <h2 class="display after-sales__title" id="after-sales-title">
+          Instalou, a gente <span class="hl">continua</span>
         </h2>
-        <p class="after-sales__text">
-          Energia solar é um investimento de longo prazo. No mercado, muitos clientes têm prejuízo com
-          problemas entre instalador, fornecedor e distribuidora.{' '}
-          <strong>Aqui na Viktra, garantimos a responsabilidade total</strong> e seguimos com você
-          depois da instalação.
-        </p>
+      </div>
+      <p class="after-sales__intro">
+        Energia solar é um investimento de longo prazo. A Viktra responde pelo sistema inteiro e segue com você
+        depois da instalação.
+      </p>
+    </header>
 
-        {
-          warranties.length > 0 && (
-            <ul class="after-sales__warranties">
-              {warranties.map((warranty) => (
-                <li>
-                  <strong>{warranty.label}:</strong> {warranty.term}
-                </li>
+    <ul class="after-sales__tiles">
+      {
+        showWarrantyTile && (
+          <li class="tile">
+            <span class="tile__number outline-text" aria-hidden="true">01</span>
+            <h3 class="tile__title">Garantia</h3>
+            {warranties.length > 0 ? (
+              <ul class="tile__list">
+                {warranties.map((warranty) => (
+                  <li>
+                    {warranty.label}: {warranty.term}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="tile__todo">TODO(conteudo): garantias reais (equipamentos e instalação) e prazos</p>
+            )}
+          </li>
+        )
+      }
+      {
+        afterSalesTiles.map((tile, index) => (
+          <li class="tile">
+            <span class="tile__number outline-text" aria-hidden="true">
+              {numeral(index + tileOffset)}
+            </span>
+            <h3 class="tile__title">{tile.title}</h3>
+            <ul class="tile__list">
+              {tile.items.map((item) => (
+                <li>{item}</li>
               ))}
             </ul>
-          )
-        }
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="after-sales__foot">
+      <div class="after-sales__trust">
+        <h3 class="eyebrow after-sales__label">Quem cuida do seu sistema</h3>
+        <p class="after-sales__about">
+          Engenheiros mecatrônicos formados pela USP, com registro no CREA-SP nº {site.legal.creaSp}.
+          {site.foundedYear && <> Desde {site.foundedYear}.</>} Atendemos SP e GO.
+        </p>
+        <ul class="after-sales__founders">
+          {
+            founders.map((founder) => (
+              <li>
+                <span class="after-sales__founder-name">{founder.name}</span>
+                <span class="after-sales__founder-role">{founder.role}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
-      <ul class="after-sales__list">
-        {
-          afterSalesItems.map((item, index) => (
-            <li
-              class:list={[
-                'after-sales__item',
-                { 'after-sales__item--highlight': index === lastItemIndex },
-              ]}
-            >
-              <span class="after-sales__icon">
-                <Image
-                  class="after-sales__icon-image"
-                  src={icons[item.icon]}
-                  alt=""
-                  width={56}
-                  height={56}
-                  densities={[1, 2]}
-                  loading="lazy"
-                />
-              </span>
-              <div>
-                <h3 class="after-sales__item-title">{item.label}</h3>
-                {item.description && <p class="after-sales__description">{item.description}</p>}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <aside class="after-sales__other" aria-labelledby="other-services-title">
+        <h3 class="eyebrow after-sales__label" id="other-services-title">Também fazemos</h3>
+        <ul class="after-sales__other-list">
+          {
+            otherServices.map((service) => (
+              <li>
+                <span class="after-sales__other-name">{service.label}</span>
+                <span class="after-sales__other-detail">{service.detail}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+
+      <div class="after-sales__actions">
+        <a
+          class="btn btn--whatsapp"
+          href={whatsappUrl}
+          data-track="whatsapp_click"
+          data-track-location="after-sales"
+        >
+          <WhatsAppIcon />
+          Tirar dúvidas no WhatsApp
+        </a>
+      </div>
     </div>
-
-    <div class="after-sales__trust">
-      <h3 class="after-sales__trust-title">Quem cuida do seu sistema</h3>
-      <ul class="after-sales__founders">
-        {
-          founders.map((founder) => (
-            <li class="after-sales__founder">
-              {founder.photo && (
-                <Image
-                  class="after-sales__founder-photo"
-                  src={founder.photo}
-                  alt={`Foto de ${founder.name}`}
-                  width={192}
-                  height={192}
-                  densities={[1, 2]}
-                  format="webp"
-                  loading="lazy"
-                />
-              )}
-              <p class="after-sales__founder-name">{founder.name}</p>
-              <p class="after-sales__founder-role">{founder.role}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="after-sales__about">
-        Somos engenheiros mecatrônicos formados pela USP, com registro no CREA-SP e{' '}
-        <strong>mais de 150 projetos concluídos</strong>. Entendemos o seu consumo, projetamos o
-        sistema certo para você e continuamos ao seu lado depois da instalação.
-      </p>
-    </div>
-
-    <!-- Attached to the bottom of the navy card, like the mockup's orange bands. -->
-    <aside class="after-sales__other" aria-labelledby="other-services-title">
-      <h3 class="after-sales__other-title" id="other-services-title">Também fazemos</h3>
-      <ul class="after-sales__other-list">
-        {
-          otherServices.map((service) => (
-            <li class="after-sales__other-item">
-              <span class="after-sales__other-label">{service.label}</span>
-              <span class="after-sales__other-detail">{service.detail}</span>
-            </li>
-          ))
-        }
-      </ul>
-    </aside>
-
-    <a
-      class="btn btn--whatsapp after-sales__cta"
-      href={whatsappUrl}
-      data-track="whatsapp_click"
-      data-track-location="after-sales"
-    >
-      <WhatsAppIcon />
-      Tirar dúvidas no WhatsApp
-    </a>
   </div>
 </section>
 
 <style>
   .after-sales {
-    padding-block: var(--space-8);
-    background-color: var(--c-white);
+    padding-bottom: var(--space-section);
   }
 
-  .after-sales__top {
+  /* Section header (DESIGN §6), same pattern as HowItWorks. */
+  .after-sales__head {
     display: grid;
-    gap: var(--space-7);
-    align-items: start;
+    gap: var(--gap-m);
+    margin-bottom: var(--gap-l);
   }
 
-  .after-sales__subtitle {
-    display: block;
-    margin-top: var(--space-1);
-    font-size: var(--text-xl);
+  .after-sales__eyebrow {
+    margin: 0 0 var(--gap-m);
   }
 
-  .after-sales__text {
-    max-width: 55ch;
-    margin: var(--space-5) 0 0;
+  .after-sales__title {
+    color: var(--c-paper);
+    font-size: var(--fs-h2);
+    overflow-wrap: anywhere;
   }
 
-  .after-sales__warranties {
-    margin: var(--space-5) 0 0;
-    padding-left: var(--space-5);
+  .after-sales__intro {
+    max-width: 34em;
+    margin: 0;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-lead);
   }
 
-  .after-sales__list {
-    position: relative;
+  /* ---------- Service tiles (DESIGN §7): touching panels, 4px gap ---------- */
+
+  .after-sales__tiles {
     display: grid;
-    gap: var(--space-5);
+    gap: 4px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .after-sales__list::before {
-    position: absolute;
-    top: 2rem;
-    bottom: 2rem;
-    left: calc(2rem - 0.1875rem);
-    width: 0.375rem;
-    background-color: var(--c-orange);
+  /* Phones/tablets: numeral beside the title to keep the stack short; column layout from 960px. */
+  .tile {
+    --outline-color: var(--c-orange);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--gap-m);
+    align-items: center;
+    overflow: hidden;
+    padding: var(--gap-l) var(--gap-l) var(--gap-m);
+    background-color: var(--c-navy-2);
+    transition: background-color 0.3s ease;
+  }
+
+  /* Faint inverted triangle in the corner (logo V), as in the reference. */
+  .tile::before {
     content: "";
-  }
-
-  .after-sales__item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  .after-sales__icon {
-    z-index: 1;
-    display: grid;
-    width: 4rem;
-    height: 4rem;
-    flex: 0 0 4rem;
-    place-items: center;
-    border-radius: 50%;
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
     background-color: var(--c-orange);
-    color: var(--c-white);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    opacity: 0.15;
+    pointer-events: none;
+    transition: transform 0.4s ease, opacity 0.4s ease;
   }
 
-  /* Source icons are black line art; invert renders them white on the circles. */
-  .after-sales__icon-image {
-    width: 2.25rem;
-    height: 2.25rem;
-    object-fit: contain;
-    filter: invert(1);
-  }
-
-  .after-sales__item--highlight .after-sales__icon {
-    background-color: var(--c-navy);
-  }
-
-  .after-sales__item-title {
-    margin: 0;
-    font-size: var(--text-lg);
+  .tile__number {
+    font-family: var(--f-display);
+    font-size: 3rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1;
   }
 
-  .after-sales__description {
-    margin: 0;
-    font-size: var(--text-sm);
-    line-height: 1.35;
-  }
-
-  .after-sales__trust {
-    display: grid;
-    gap: var(--space-5);
-    margin-top: var(--space-8);
-    padding: var(--space-6) var(--space-5);
-    background-color: var(--c-navy);
-    color: var(--c-white);
-  }
-
-  .after-sales__trust-title {
+  .tile__title {
     margin: 0;
     color: var(--c-orange);
     font-family: var(--f-display);
-    font-size: var(--text-xl);
-    text-align: center;
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.15;
     text-transform: uppercase;
   }
 
-  .after-sales__founders {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-5) var(--space-4);
-    margin: 0;
+  .tile__list {
+    grid-column: 1 / -1;
+    margin: var(--gap-m) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .after-sales__founder {
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
+  .tile__list li {
+    padding-block: var(--gap-s);
+    border-top: 1px solid var(--c-line-dark);
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    font-weight: 500;
   }
 
-  /* Portraits are already circular (brand ring baked in); radius just trims edge halos. */
-  .after-sales__founder-photo {
-    width: min(100%, 9rem);
-    height: auto;
-    aspect-ratio: 1;
-    margin-bottom: var(--space-3);
-    border-radius: 50%;
+  /* Hover fills the whole tile orange; every colour on it switches to navy (no paper on orange). */
+  @media (hover: hover) {
+    .tile:hover {
+      --outline-color: var(--c-navy);
+
+      background-color: var(--c-orange);
+    }
+
+    .tile:hover::before {
+      background-color: var(--c-navy);
+      opacity: 0.35;
+      transform: translate(-20px, 20px);
+    }
+
+    .tile:hover .tile__title,
+    .tile:hover .tile__list li {
+      border-color: rgb(14 30 72 / 0.25);
+      color: var(--c-navy);
+    }
   }
 
-  .after-sales__founder-name,
-  .after-sales__founder-role {
-    margin: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .tile,
+    .tile::before {
+      transition: none;
+    }
   }
 
-  .after-sales__founder-name {
-    font-family: var(--f-display);
-    font-size: var(--text-lg);
-    line-height: 1.2;
-    text-transform: uppercase;
+  /* Dev-only TODO slot (never in the production build). */
+  .tile__todo {
+    grid-column: 1 / -1;
+    margin: var(--gap-m) 0 0;
+    padding: var(--gap-s);
+    border: 2px dashed var(--c-muted-dark);
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
   }
 
-  .after-sales__founder-role {
+  /* ---------- Credibility + "também fazemos" ---------- */
+
+  .after-sales__foot {
+    display: grid;
+    gap: var(--gap-l);
+    margin-top: var(--gap-l);
+  }
+
+  .after-sales__label {
+    margin: 0 0 var(--gap-s);
     color: var(--c-orange);
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: 0.08em;
   }
-
 
   .after-sales__about {
+    max-width: 34em;
     margin: 0;
-    padding: var(--space-5) 0 0;
-    border-top: 2px solid var(--c-orange);
-    line-height: 1.6;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
   }
 
-  .after-sales__about strong {
-    color: var(--c-orange);
-  }
-
-  .after-sales__other {
-    display: grid;
-    gap: var(--space-4);
-    padding: var(--space-5);
-    background-color: var(--c-orange);
-    color: var(--c-navy);
-  }
-
-  .after-sales__other-title {
-    margin: 0;
-    font-family: var(--f-display);
-    font-size: var(--text-lg);
-    line-height: 1.1;
-    text-transform: uppercase;
+  .after-sales__founders,
+  .after-sales__other-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-s) var(--gap-l);
+    margin: var(--gap-m) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
   .after-sales__other-list {
+    margin-top: 0;
+  }
+
+  .after-sales__founders li,
+  .after-sales__other-list li {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
-  .after-sales__other-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+  .after-sales__founder-name,
+  .after-sales__other-name {
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-transform: uppercase;
   }
 
-  .after-sales__other-label {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
+  .after-sales__founder-role,
   .after-sales__other-detail {
-    font-size: var(--text-xs);
-    line-height: 1.3;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
   }
 
-  .after-sales__cta {
+  .after-sales__other {
+    padding-top: var(--gap-m);
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+
+  .after-sales__actions .btn--whatsapp {
     width: 100%;
-    margin-top: var(--space-6);
   }
 
   @media (min-width: 640px) {
-    .after-sales__cta {
+    .after-sales__tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .after-sales__actions .btn--whatsapp {
       width: auto;
     }
   }
 
-  @media (min-width: 768px) {
-    .after-sales__top {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: clamp(var(--space-6), 7vw, var(--space-8));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .after-sales__trust {
-      grid-template-columns: 3fr 2fr;
-      align-items: center;
-      gap: var(--space-5) var(--space-8);
-      padding: var(--space-6) var(--space-7);
+  @media (min-width: 960px) {
+    /* Header + tiles + credibility + CTA fit one desktop screen (sections are 100svh). */
+    .after-sales {
+      padding-top: calc(var(--cut) + var(--gap-xl));
+      padding-bottom: var(--gap-xl);
     }
 
-    .after-sales__trust-title {
-      grid-column: 1 / -1;
-      text-align: left;
+    .after-sales__head {
+      grid-template-columns: 2fr 1fr;
+      margin-bottom: var(--gap-l);
+      gap: var(--gap-l);
+      align-items: end;
     }
 
-    .after-sales__founder-photo {
-      width: 12rem;
+    .after-sales__title {
+      font-size: var(--fs-h2-sm);
+    }
+
+    /* One row whatever the tile count (3 in production until warranties are confirmed, 4 in dev). */
+    .after-sales__tiles {
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: var(--gap-m);
+    }
+
+    .tile__title {
+      margin-block: var(--gap-s) var(--gap-m);
+    }
+
+    /* Lists sit on the tile floor so hairlines line up across tiles. */
+    .tile__list,
+    .tile__todo {
+      margin-top: auto;
+    }
+
+    /* Credibility | também fazemos | CTA in one row under the tiles. */
+    .after-sales__foot {
+      grid-template-columns: 1.4fr 1fr auto;
+      align-items: end;
     }
 
     .after-sales__other {
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: var(--space-6);
-      padding: var(--space-5) var(--space-7);
-    }
-
-    .after-sales__other-list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .after-sales__about {
-      padding: 0 0 0 var(--space-6);
+      padding-top: 0;
+      padding-left: var(--gap-l);
       border-top: 0;
-      border-left: 2px solid var(--c-orange);
+      border-left: 1px solid var(--c-line-dark);
     }
   }
 </style>
