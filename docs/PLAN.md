@@ -28,8 +28,8 @@ Band rhythm: orange hero → paper → paper → navy → paper → orange → n
 | 5 | Prova social (`Depoimentos` → `SocialProof`): project tiles + testimonials | ✅ | Renders in production only once `projects.ts`/`testimonials.ts` have publishable items; dev shows TODO slots |
 | 6 | Garantia e pós-venda (`AfterSales`, navy, service-tile style) + credibility block + "também fazemos" row | ✅ | Warranty tile filled with confirmed terms (2026-11-30); founder photos published |
 | 7 | FAQ (`<details>`, triangle marker, hairlines) + `FAQPage` JSON-LD | ✅ | Paper band, split layout from 960px with sticky CTA; unanswered items dev-only |
-| 8 | CTA final (`FinalCta`, orange, V-notch, centred) + offer banner if `offer.ts` has a valid offer | ⏳ next | No lead form (decision) |
-| 9 | Footer (navy, 4 columns from `site.ts`) | | No blog/social links yet |
+| 8 | CTA final (`FinalCta`, orange, V-notch, centred) + offer banner if `offer.ts` has a valid offer | ✅ | No lead form (decision); contact block removed, its data returns in the Footer (step 9) |
+| 9 | Footer (navy, 4 columns from `site.ts`) | ⏳ next | No blog/social links yet; restores CNPJ, CREA-SP, address and white logo |
 | 10 | Landing QA: Lighthouse mobile ≥ 95, LCP < 2.5s, CLS ≈ 0, keyboard pass, Instagram in-app browser, 320–1440px | | |
 
 Dropped from DESIGN §10 by decision: sticky mobile CTA, lead form, "Fio B incluso" note.
