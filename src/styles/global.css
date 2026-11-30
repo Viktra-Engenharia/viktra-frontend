@@ -47,6 +47,9 @@
   --fs-eyebrow: 0.85rem;
 
   --lh-display: 0.9;
+  /* Multi-line headings with Ç/Ã/À/Ê: Oswald's accents rise 1.08em and the cedilla drops 0.28em,
+     so 0.9 makes them collide with the next line. */
+  --lh-display-accents: 1.12;
   --lh-body: 1.6;
   --ls-eyebrow: 0.2em;
   --ls-button: 0.1em;
