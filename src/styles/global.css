@@ -49,6 +49,7 @@
   --lh-body: 1.6;
   --ls-eyebrow: 0.2em;
   --ls-button: 0.1em;
+  --ls-label: 0.1em; /* small caps labels (stat labels, meta lines) */
 
   /* Shape */
   --cut: 7vw;
@@ -63,6 +64,7 @@
   --gap-m: 16px;
   --gap-l: 32px;
   --gap-xl: 56px;
+  --gap-tile: 4px; /* gap between stacked tiles/rows */
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -427,6 +429,42 @@ main:not(.site-main) > section {
 
 .band--paper .section-head .display {
   color: var(--c-navy);
+}
+
+/* Text link with the triangle arrow ("Saiba mais"). Default for paper bands; --on-dark for navy tiles. */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--c-orange-ink);
+  font-family: var(--f-display);
+  font-weight: 600;
+  letter-spacing: var(--ls-button);
+  text-transform: uppercase;
+}
+
+.link-arrow::after {
+  content: "";
+  width: 0.9rem;
+  height: 0.75rem;
+  margin-left: var(--gap-s);
+  background-color: var(--c-orange);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotate(-90deg);
+}
+
+.link-arrow:focus-visible {
+  outline: 3px solid var(--c-navy);
+  outline-offset: 3px;
+}
+
+.link-arrow--on-dark {
+  color: var(--c-orange);
+}
+
+.link-arrow--on-dark:focus-visible {
+  outline-color: var(--c-orange);
 }
 
 /* Photo with the slanted left edge (same polygon as the home hero photo). */

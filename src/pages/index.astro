@@ -245,32 +245,6 @@ const posts = (await getPosts()).slice(0, 3);
     height: auto;
   }
 
-  .link-arrow {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--c-orange-ink);
-    font-family: var(--f-display);
-    font-weight: 600;
-    letter-spacing: var(--ls-button);
-    text-transform: uppercase;
-  }
-
-  .link-arrow::after {
-    content: "";
-    width: 0.9rem;
-    height: 0.75rem;
-    margin-left: var(--gap-s);
-    background-color: var(--c-orange);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform: rotate(-90deg);
-  }
-
-  .link-arrow:focus-visible {
-    outline: 3px solid var(--c-navy);
-    outline-offset: 3px;
-  }
-
   .services {
     padding-block: var(--space-section);
   }
@@ -283,7 +257,7 @@ const posts = (await getPosts()).slice(0, 3);
 
   .services__list {
     display: grid;
-    gap: 4px;
+    gap: var(--gap-tile);
     width: 100%;
   }
 

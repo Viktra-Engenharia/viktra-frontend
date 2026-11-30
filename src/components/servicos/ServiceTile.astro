@@ -25,7 +25,7 @@ const headingId = `servico-${id}`;
       </ul>
     )
   }
-  <a class="svc-tile__link" href={`/servicos/${id}/`}>
+  <a class="link-arrow link-arrow--on-dark svc-tile__link" href={`/servicos/${id}/`}>
     Saiba mais<span class="visually-hidden"> sobre {titulo}</span>
   </a>
 </section>
@@ -86,33 +86,6 @@ const headingId = `servico-${id}`;
     height: 1.25rem;
     background-color: var(--c-orange);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
-  }
-
-  .svc-tile__link {
-    display: inline-flex;
-    align-items: center;
-    align-self: flex-start;
-    min-height: 44px;
-    color: var(--c-orange);
-    font-family: var(--f-display);
-    font-weight: 600;
-    letter-spacing: var(--ls-button);
-    text-transform: uppercase;
-  }
-
-  .svc-tile__link::after {
-    content: "";
-    width: 0.9rem;
-    height: 0.75rem;
-    margin-left: var(--gap-s);
-    background-color: var(--c-orange);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    transform: rotate(-90deg);
-  }
-
-  .svc-tile__link:focus-visible {
-    outline: 3px solid var(--c-orange);
-    outline-offset: 3px;
   }
 
   @media (min-width: 960px) {
