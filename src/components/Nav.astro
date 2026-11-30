@@ -1,6 +1,6 @@
 ---
 // Landing nav: logo + WhatsApp only (no menu links competing with the CTA). Sits over the orange hero.
-import logoUrl from '../assets/logo/white-logo-navy-triangle.svg?url';
+import logoUrl from '../assets/logo/white-logo-no-triangle.svg?url';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import { getWhatsAppCtaUrl, site } from '../data/site';
 ---
@@ -8,15 +8,6 @@ import { getWhatsAppCtaUrl, site } from '../data/site';
 <header class="nav">
   <div class="nav__inner container">
     <img class="nav__logo" src={logoUrl} alt={site.name} width="1137" height="185" />
-    <a
-      class="btn btn--navy nav__cta"
-      href={getWhatsAppCtaUrl('nav')}
-      data-track="whatsapp_click"
-      data-track-location="nav"
-    >
-      <WhatsAppIcon />
-      <span>WhatsApp</span>
-    </a>
   </div>
 </header>
 
