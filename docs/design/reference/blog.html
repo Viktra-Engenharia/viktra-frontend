@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de obra · Viktra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.nav ul a{color:var(--paper)}.nav ul a:hover,.nav ul a[aria-current]{color:var(--orange)}.nav .btn{background:var(--orange);color:var(--navy)}</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/logo-white.svg" alt="Viktra"></a>
+    <ul>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#servicos">Serviços</a></li>
+      <li><a href="index.html#obras">Obras</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+    <a class="btn" href="index.html#orcamento">Pedir orçamento</a>
+  </div>
+</nav>
+
+<header class="b-hero">
+  <div class="wrap">
+    <span class="idx">04 / Blog</span>
+    <h1><span class="line l1"><span>Diário</span></span><span class="line l2"><span class="o">de obra</span></span></h1>
+    <p class="rise s4">Bastidores, regras e cuidados, contados por quem instala.</p>
+    <div class="cats rise s5"><button class="on">Tudo</button><button>Bastidores</button><button>Regras</button><button>Segurança</button><button>Manutenção</button></div>
+  </div>
+</header>
+
+<div class="wrap story">
+  <div class="ph alt"><span class="cap">foto real · vistoria em São Carlos</span></div>
+  <article>
+    <span class="idx">Bastidores · 5 min · 18 nov 2026</span>
+    <h2>O que medimos numa vistoria técnica</h2>
+    <p class="lead">O orçamento pela conta de luz dá uma estimativa. A vistoria transforma essa estimativa em projeto. É a etapa em que a gente sobe no telhado e descobre o que a foto não mostra.</p>
+
+    <h3><span>01</span> O telhado</h3>
+    <p>Medimos a área útil de cada água do telhado, a inclinação e a orientação. Um telhado voltado para o norte gera mais no nosso hemisfério, mas leste e oeste também funcionam bem quando bem dimensionados.</p>
+
+    <h3><span>02</span> A estrutura</h3>
+    <p>Telha cerâmica, fibrocimento, metálica ou laje: cada uma pede um tipo de fixação. Também verificamos o madeiramento. Módulos ficam 25 anos no lugar, e a estrutura precisa aguentar esse tempo todo.</p>
+
+    <h3><span>03</span> As sombras</h3>
+    <p>Caixa d'água, antena, árvore do vizinho, prédio do outro lado da rua. Registramos tudo que pode fazer sombra ao longo do dia e do ano, porque uma sombra no lugar errado derruba a geração de uma fileira inteira de módulos.</p>
+
+    <h3><span>04</span> A parte elétrica</h3>
+    <p>Olhamos o padrão de entrada, o quadro de distribuição e o caminho dos cabos até o inversor. Às vezes o padrão precisa de adequação antes da homologação, e é melhor saber isso agora do que no dia da instalação.</p>
+
+    <ul class="checklist">
+      <li>Área, inclinação e orientação do telhado</li>
+      <li>Tipo de telha e estado do madeiramento</li>
+      <li>Mapa de sombreamento</li>
+      <li>Padrão de entrada e quadro elétrico</li>
+      <li>Local do inversor e rota dos cabos</li>
+      <li>Acesso seguro para a equipe (NR-35)</li>
+    </ul>
+    <p>Com isso em mãos, a engenharia fecha o projeto, emite a ART e cuida da aprovação na distribuidora. Só depois disso a equipe volta, desta vez com os módulos.</p>
+    <a class="btn or" href="index.html#orcamento" style="margin-top:20px">Agendar minha vistoria →</a>
+  </article>
+</div>
+
+<div class="wrap">
+  <div class="sh"><h2>Mais <span class="o">histórias</span></h2></div>
+  <div class="grid-posts">
+    <a href="#"><div class="ph"></div><div class="t"><span class="eyebrow">Regras</span><h3>Lei 14.300 sem rodeio</h3></div></a>
+    <a href="#"><div class="ph alt"></div><div class="t"><span class="eyebrow">Segurança</span><h3>NR-35: trabalho em altura levado a sério</h3></div></a>
+    <a href="#"><div class="ph"></div><div class="t"><span class="eyebrow">Bastidores</span><h3>Um dia com a equipe de instalação</h3></div></a>
+    <a href="#"><div class="ph alt"></div><div class="t"><span class="eyebrow">Manutenção</span><h3>Limpeza de módulos: quando vale a pena</h3></div></a>
+    <a href="#"><div class="ph"></div><div class="t"><span class="eyebrow">Rural</span><h3>Sistema off-grid no sítio, do zero</h3></div></a>
+    <a href="#"><div class="ph alt"></div><div class="t"><span class="eyebrow">Guias</span><h3>On-grid, off-grid ou híbrido?</h3></div></a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/logo-white.svg" alt="Viktra"><p>Liberdade é produzir a própria energia.</p></div>
+    <div><h4>Base</h4><p>R. João Ramalho, 376<br>São Carlos · SP</p></div>
+    <div><h4>Contato</h4><p>(16) 98163-9383<br>contato@viktra.com.br</p></div>
+    <div><h4>Registro</h4><p>CREA-SP 5070790300</p></div>
+  </div>
+</footer>
+<script>document.querySelectorAll('.cats button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cats button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});</script>
+</body>
+</html>
