@@ -2,7 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import WhatsAppIcon from '../../components/icons/WhatsAppIcon.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
+import { getWhatsAppCtaUrl } from '../../data/site';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { faqPage, service } from '../../lib/schema';
 
@@ -35,41 +37,56 @@ const schemas = [
 
 <SiteLayout title={seoTitle} description={descricao} canonical={path}>
   <div class="svc-page">
-    <header class="svc-page__head band--paper">
+    <header class="page-head band--paper svc-page__head">
       <div class="container svc-page__head-inner">
         <Breadcrumbs items={crumbs} />
         <p class="eyebrow eyebrow--index">Serviço</p>
-        <h1 class="display svc-page__title">{titulo}</h1>
-        <p class="svc-page__lead">{resumo}</p>
+        <h1 class="display page-title">{titulo}</h1>
+        <p class="page-lead">{resumo}</p>
       </div>
     </header>
 
     <div class="svc-page__body band--paper">
-      <div class="container svc-page__layout">
+      <div class="container">
         <div class="svc-prose">
           <Content />
         </div>
-
-        {
-          itens.length > 0 && (
-            <aside class="svc-page__included" aria-labelledby="incluido-title">
-              <h2 class="svc-page__h2" id="incluido-title">O que está incluído</h2>
-              <ul class="tri-list svc-page__items">
-                {itens.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </aside>
-          )
-        }
+        <a
+          class="btn btn--whatsapp svc-page__cta"
+          href={getWhatsAppCtaUrl('service-page')}
+          data-track="whatsapp_click"
+          data-track-location="service-page"
+        >
+          <WhatsAppIcon />
+          Pedir orçamento no WhatsApp
+        </a>
       </div>
     </div>
 
     {
+      itens.length > 0 && (
+        <section class="svc-included band--navy cut-top-peak" aria-labelledby="incluido-title">
+          <div class="container">
+            <div class="section-head">
+              <h2 class="display" id="incluido-title">O que está incluído</h2>
+            </div>
+            <ul class="tri-list svc-included__items">
+              {itens.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    {
       faq.length > 0 && (
         <section class="svc-faq band--paper" aria-labelledby="faq-title">
-          <div class="container svc-faq__inner">
-            <h2 class="svc-page__h2" id="faq-title">Perguntas frequentes</h2>
+          <div class="container">
+            <div class="section-head">
+              <h2 class="display" id="faq-title">Perguntas frequentes</h2>
+            </div>
             <div class="svc-faq__list">
               {faq.map((item) => (
                 <details class="svc-faq__item">
@@ -86,8 +103,10 @@ const schemas = [
     {
       others.length > 0 && (
         <nav class="svc-others band--paper" aria-labelledby="outros-title">
-          <div class="container svc-others__inner">
-            <h2 class="svc-page__h2" id="outros-title">Outros serviços</h2>
+          <div class="container">
+            <div class="section-head">
+              <h2 class="display" id="outros-title">Outros serviços</h2>
+            </div>
             <ul class="svc-others__list">
               {others.map((other) => (
                 <li>
@@ -113,58 +132,24 @@ const schemas = [
 
 <style>
   .svc-page__head {
-    padding-block: var(--gap-l) var(--gap-xl);
+    padding-bottom: var(--gap-xl);
   }
 
   .svc-page__head-inner {
     display: grid;
-    gap: var(--gap-m);
+    gap: var(--gap-s);
     justify-items: start;
-  }
-
-  .svc-page__title {
-    color: var(--c-navy);
-    font-size: var(--fs-h2-sm);
-    overflow-wrap: anywhere;
-  }
-
-  .svc-page__lead {
-    max-width: 38em;
-    margin: 0;
-    font-size: var(--fs-lead);
   }
 
   .svc-page__body {
     padding-bottom: var(--space-section);
   }
 
-  .svc-page__layout {
-    display: grid;
-    gap: var(--gap-xl);
+  .svc-page__cta {
+    margin-top: var(--gap-l);
   }
 
-  .svc-page__h2 {
-    margin: 0 0 var(--gap-m);
-    color: var(--c-navy);
-    font-family: var(--f-display);
-    font-size: var(--fs-h3);
-    font-weight: 700;
-    line-height: 1.1;
-    text-transform: uppercase;
-  }
-
-  .svc-page__items {
-    display: grid;
-    gap: var(--gap-m);
-  }
-
-  .svc-page__included {
-    padding: var(--gap-l) var(--gap-m);
-    background-color: var(--c-white);
-    border-left: 6px solid var(--c-orange);
-  }
-
-  /* ---------- Markdown body ---------- */
+  /* ---------- Markdown body: sub-sections stay lighter than the section heads ---------- */
 
   .svc-prose {
     max-width: 70ch;
@@ -174,9 +159,10 @@ const schemas = [
     margin: var(--gap-l) 0 var(--gap-m);
     color: var(--c-navy);
     font-family: var(--f-display);
-    font-size: var(--fs-h3);
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    line-height: var(--lh-display-accents);
     text-transform: uppercase;
   }
 
@@ -188,7 +174,7 @@ const schemas = [
     margin: var(--gap-l) 0 var(--gap-s);
     color: var(--c-navy);
     font-family: var(--f-display);
-    font-size: var(--text-lg);
+    font-size: var(--fs-body);
     font-weight: 600;
     text-transform: uppercase;
   }
@@ -225,10 +211,22 @@ const schemas = [
     text-decoration: underline;
   }
 
-  /* ---------- FAQ (same look as the landing FAQ) ---------- */
+  /* ---------- Included (navy band with V-cut) ---------- */
+
+  .svc-included {
+    padding-bottom: var(--space-section);
+  }
+
+  .svc-included__items {
+    display: grid;
+    gap: var(--gap-m);
+    max-width: 70ch;
+  }
+
+  /* ---------- FAQ ---------- */
 
   .svc-faq {
-    padding-bottom: var(--space-section);
+    padding-block: var(--space-section) var(--gap-xl);
   }
 
   .svc-faq__list {
@@ -246,10 +244,10 @@ const schemas = [
     gap: var(--gap-m);
     align-items: start;
     min-height: 44px;
-    padding-block: 12px;
+    padding-block: var(--gap-m);
     color: var(--c-navy);
     font-family: var(--f-display);
-    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+    font-size: var(--fs-lead);
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: 0.01em;
@@ -325,14 +323,10 @@ const schemas = [
   }
 
   @media (min-width: 960px) {
-    .svc-page__layout {
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      align-items: start;
+    .svc-included__items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: none;
       column-gap: var(--gap-xl);
-    }
-
-    .svc-page__included {
-      padding: var(--gap-l);
     }
   }
 

@@ -8,6 +8,10 @@ import { defineConfig } from 'astro/config';
  * drafts never ship; obras also need image authorization and at least one photo. While a collection is
  * empty its index page renders an empty state with noindex, so it must stay out of the sitemap too.
  */
+/**
+ * @param {string} dir
+ * @param {(text: string) => boolean} [isPublishable]
+ */
 function hasPublishedEntries(dir, isPublishable = () => true) {
   return readdirSync(new URL(dir, import.meta.url))
     .filter((file) => file.endsWith('.md'))
@@ -15,13 +19,14 @@ function hasPublishedEntries(dir, isPublishable = () => true) {
     .some((text) => !/^draft:\s*true\s*$/m.test(text) && isPublishable(text));
 }
 
-const emptySections = [
+/** @type {string[]} */
+const emptySections = /** @type {string[]} */ ([
   !hasPublishedEntries('./src/content/blog') && '/blog/',
   !hasPublishedEntries(
     './src/content/obras',
     (text) => /^autorizacaoImagem:\s*true\s*$/m.test(text) && /^fotos:\s*\n\s+-/m.test(text),
   ) && '/obras/',
-].filter(Boolean);
+].filter(Boolean));
 
 export default defineConfig({
   site: 'https://www.viktra.com.br', // Keep in sync with site.url in src/data/site.ts.

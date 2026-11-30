@@ -24,12 +24,14 @@ const empty = posts.length === 0;
   {
     empty ? (
       <section class="blog-empty band--paper">
-        <div class="container blog-empty__inner">
-          <h2 class="blog-empty__title">Ainda não publicamos artigos</h2>
-          <p>
-            Estamos preparando os primeiros conteúdos. Enquanto isso, se você tem uma dúvida sobre energia solar,
-            fale com a gente no WhatsApp.
-          </p>
+        <div class="container">
+          <div class="empty-state">
+            <h2>Ainda não publicamos artigos</h2>
+            <p>
+              Estamos preparando os primeiros conteúdos. Enquanto isso, se você tem uma dúvida sobre energia solar,
+              fale com a gente no WhatsApp.
+            </p>
+          </div>
         </div>
       </section>
     ) : (
@@ -46,25 +48,6 @@ const empty = posts.length === 0;
 
 <style>
   .blog-empty {
-    padding-block: var(--space-section);
-  }
-
-  .blog-empty__inner {
-    display: grid;
-    gap: var(--gap-m);
-    max-width: 40em;
-  }
-
-  .blog-empty__title {
-    margin: 0;
-    font-family: var(--f-display);
-    font-size: var(--fs-h2-sm);
-    font-weight: 700;
-    line-height: var(--lh-display);
-    text-transform: uppercase;
-  }
-
-  .blog-empty p {
-    margin: 0;
+    padding-top: var(--gap-xl);
   }
 </style>

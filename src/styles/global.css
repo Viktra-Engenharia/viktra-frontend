@@ -383,6 +383,81 @@ main:not(.site-main) > section {
   background-color: var(--c-white);
 }
 
+/* ---------- Institutional site ---------- */
+
+/* Header band of every inner page (paper): breadcrumb, eyebrow, h1, lead. Use with .band--paper. */
+.page-head {
+  padding-block: var(--gap-l) var(--space-section);
+}
+
+/* THE inner-page h1: use as class="display page-title". Navy explicitly (paper bands inherit ink). */
+.page-title {
+  margin-top: var(--gap-m);
+  color: var(--c-navy);
+  font-size: var(--fs-h2-sm);
+  line-height: var(--lh-display-accents);
+  overflow-wrap: anywhere;
+}
+
+/* Lead paragraph under .page-title (or any section heading). */
+.page-lead {
+  max-width: 38em;
+  margin: var(--gap-m) 0 0;
+  font-size: var(--fs-lead);
+}
+
+@media (min-width: 960px) {
+  .page-lead {
+    font-size: 1.25rem;
+  }
+}
+
+/* Section heading recipe: .eyebrow.eyebrow--index + h2.display; the h2 is set at --fs-h2-sm, navy on paper. */
+.section-head {
+  display: grid;
+  gap: var(--gap-s);
+  margin-bottom: var(--gap-l);
+}
+
+.section-head .display {
+  font-size: var(--fs-h2-sm);
+  line-height: var(--lh-display-accents);
+  overflow-wrap: anywhere;
+}
+
+.band--paper .section-head .display {
+  color: var(--c-navy);
+}
+
+/* Photo with the slanted left edge (same polygon as the home hero photo). */
+.photo-slant {
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Empty list page (no posts/works yet): left-aligned on the container, short text, room before the CtaBand. */
+.empty-state {
+  display: grid;
+  max-width: 38em;
+  justify-items: start;
+  gap: var(--gap-m);
+  padding-bottom: var(--gap-xl);
+}
+
+.empty-state > :is(h2, h3) {
+  margin: 0;
+  max-width: 20ch;
+  color: var(--c-navy);
+  font-family: var(--f-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-display-accents);
+}
+
+.empty-state > p {
+  margin: 0;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

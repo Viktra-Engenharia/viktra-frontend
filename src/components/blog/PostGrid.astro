@@ -6,24 +6,30 @@ interface Props {
   posts: BlogPost[];
   /** Render the first post as a wide featured story. */
   featureFirst?: boolean;
+  /** Follows a paper section that already ends with its own bottom padding: drop the top padding. */
+  joined?: boolean;
   /** Optional h2 above the grid (cards then use h3). */
   heading?: string;
 }
 
-const { posts, featureFirst = false, heading } = Astro.props;
+const { posts, featureFirst = false, heading, joined = false } = Astro.props;
 const [first, ...rest] = posts;
 const featured = featureFirst ? first : undefined;
 const grid = featureFirst ? rest : posts;
 const cardLevel = heading ? 3 : 2;
 ---
 
-<section class="post-grid band--paper">
+<section class:list={["post-grid", "band--paper", { "post-grid--joined": joined }]}>
   <div class="container post-grid__inner">
     {featured && <PostCard post={featured} featured />}
     {
       grid.length > 0 && (
         <>
-          {heading && <h2 class="display post-grid__heading">{heading}</h2>}
+          {heading && (
+            <div class="section-head">
+              <h2 class="display">{heading}</h2>
+            </div>
+          )}
           <ul class="post-grid__list">
             {grid.map((post) => (
               <li>
@@ -42,14 +48,13 @@ const cardLevel = heading ? 3 : 2;
     padding-block: var(--space-section);
   }
 
+  .post-grid--joined {
+    padding-top: 0;
+  }
+
   .post-grid__inner {
     display: grid;
     gap: var(--gap-xl);
-  }
-
-  .post-grid__heading {
-    margin: 0;
-    font-size: var(--fs-h2-sm);
   }
 
   .post-grid__list {

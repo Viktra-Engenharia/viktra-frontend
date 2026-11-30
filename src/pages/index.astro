@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 // TODO(conteudo): trocar por foto real da equipe em campo (com autorização); esta é a foto atual de telhado.
 import heroImage from '../assets/images/rooftop-hero.png';
+import teamImage from '../assets/images/team-viktra.png';
 import CtaBand from '../components/CtaBand.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import PostCard from '../components/blog/PostCard.astro';
@@ -58,7 +59,7 @@ const posts = (await getPosts()).slice(0, 3);
           </div>
         </div>
         <Image
-          class="hero__photo"
+          class="hero__photo photo-slant"
           src={heroImage}
           alt="Telhado com painéis solares instalados"
           widths={[400, 640, 800]}
@@ -73,19 +74,34 @@ const posts = (await getPosts()).slice(0, 3);
 
     <section class="about band--paper" aria-labelledby="home-about-title">
       <div class="container about__inner">
-        <h2 class="section-title" id="home-about-title">Quem é a Viktra</h2>
-        <!-- TODO(conteudo): aprovar o texto (engenheiros, CREA-SP, desde 2021, +150 projetos). -->
-        <p class="about__text">
-          Somos uma equipe de engenheiros com registro no CREA-SP, atuando desde {site.foundedYear} em São Carlos e
-          região. Já são mais de 150 projetos concluídos.
-        </p>
-        <a class="link-arrow" href="/sobre/">Conheça a Viktra<span class="visually-hidden"> e nossa equipe</span></a>
+        <div class="about__copy">
+          <div class="section-head">
+            <p class="eyebrow eyebrow--index">Sobre nós</p>
+            <h2 class="display" id="home-about-title">Quem é a Viktra</h2>
+          </div>
+          <!-- TODO(conteudo): aprovar o texto (engenheiros, CREA-SP, desde 2021, +150 projetos). -->
+          <p class="about__text">
+            Somos uma equipe de engenheiros com registro no CREA-SP, atuando desde {site.foundedYear} em São Carlos e
+            região. Já são mais de 150 projetos concluídos.
+          </p>
+          <a class="link-arrow" href="/sobre/">Conheça a Viktra<span class="visually-hidden"> e nossa equipe</span></a>
+        </div>
+        <Picture
+          class="about__photo photo-slant"
+          src={teamImage}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[360, 515]}
+          sizes="(min-width: 960px) 46vw, 92vw"
+          alt="Seis integrantes da equipe Viktra, de uniforme, lado a lado"
+          loading="lazy"
+        />
       </div>
     </section>
 
     {
       services.length > 0 && (
-        <div class="services band--navy">
+        <section class="services band--navy" aria-label="O que fazemos">
           <div class="container services__inner">
             <p class="eyebrow eyebrow--index">O que fazemos</p>
             <div class="services__list">
@@ -93,11 +109,11 @@ const posts = (await getPosts()).slice(0, 3);
                 <ServiceTile id={service.id} index={index} {...service.data} />
               ))}
             </div>
-            <a class="btn btn--whatsapp services__more" href="/servicos/">
+            <a class="btn btn--paper services__more" href="/servicos/">
               Ver todos os serviços
             </a>
           </div>
-        </div>
+        </section>
       )
     }
 
@@ -105,7 +121,10 @@ const posts = (await getPosts()).slice(0, 3);
       obras.length > 0 && (
         <section class="obras band--paper" aria-labelledby="home-obras-title">
           <div class="container obras__inner">
-            <h2 class="section-title" id="home-obras-title">Obras recentes</h2>
+            <div class="section-head">
+              <p class="eyebrow eyebrow--index">Portfólio</p>
+              <h2 class="display" id="home-obras-title">Obras recentes</h2>
+            </div>
             <div class="obras__grid">
               {obras.map((obra) => (
                 <ObraTile obra={obra} />
@@ -123,7 +142,10 @@ const posts = (await getPosts()).slice(0, 3);
       posts.length > 0 && (
         <section class="blog band--paper" aria-labelledby="home-blog-title">
           <div class="container blog__inner">
-            <h2 class="section-title" id="home-blog-title">Do blog</h2>
+            <div class="section-head">
+              <p class="eyebrow eyebrow--index">Conteúdo</p>
+              <h2 class="display" id="home-blog-title">Do blog</h2>
+            </div>
             <div class="blog__grid">
               {posts.map((post) => (
                 <PostCard post={post} headingLevel={3} />
@@ -178,7 +200,7 @@ const posts = (await getPosts()).slice(0, 3);
 
   .hero__actions {
     display: grid;
-    gap: 12px;
+    gap: var(--gap-m);
   }
 
   .hero__photo {
@@ -186,7 +208,6 @@ const posts = (await getPosts()).slice(0, 3);
     height: auto;
     aspect-ratio: 5 / 4;
     object-fit: cover;
-    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .about {
@@ -201,10 +222,27 @@ const posts = (await getPosts()).slice(0, 3);
     justify-items: start;
   }
 
+  .about__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--gap-m);
+  }
+
+  .about__copy .section-head,
+  .obras__inner .section-head,
+  .blog__inner .section-head {
+    margin-bottom: 0;
+  }
+
   .about__text {
     max-width: 38em;
     margin: 0;
     font-size: var(--fs-lead);
+  }
+
+  .about__photo {
+    width: 100%;
+    height: auto;
   }
 
   .link-arrow {
@@ -261,7 +299,7 @@ const posts = (await getPosts()).slice(0, 3);
     padding-block: var(--space-section);
   }
 
-  .blog {
+  .obras + .blog {
     padding-top: 0;
   }
 
@@ -289,6 +327,12 @@ const posts = (await getPosts()).slice(0, 3);
 
     .hero__title {
       font-size: clamp(3.2rem, 6.4vw, 7rem);
+    }
+
+    .about__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap-xl);
+      align-items: center;
     }
 
     .obras__grid,

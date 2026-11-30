@@ -37,7 +37,7 @@ const { name, posts, categories } = Astro.props;
     </div>
   </div>
 
-  <PostGrid posts={posts} />
+  <PostGrid posts={posts} joined />
 
   <CtaBand
     title="Dúvida sobre energia solar?"
@@ -48,6 +48,6 @@ const { name, posts, categories } = Astro.props;
 
 <style>
   .blog-crumbs {
-    padding-top: var(--space-5);
+    padding-block: var(--gap-m) var(--gap-l);
   }
 </style>
