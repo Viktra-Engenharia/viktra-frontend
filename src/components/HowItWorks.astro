@@ -41,9 +41,7 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
       {
         steps.map((step, index) => (
           <li class="how__item">
-            <span class="how__number outline-text" aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
+            <span class="how__number outline-text" aria-hidden="true" data-text={String(index + 1).padStart(2, '0')} />
             <div class="how__body">
               <h3 class="how__step-title">{step.title}</h3>
               <p class="how__text">{step.description}</p>

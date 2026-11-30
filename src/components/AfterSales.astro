@@ -32,7 +32,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       {
         showWarrantyTile && (
           <li class="tile">
-            <span class="tile__number outline-text" aria-hidden="true">01</span>
+            <span class="tile__number outline-text" aria-hidden="true" data-text="01" />
             <h3 class="tile__title">Garantia</h3>
             {warranties.length > 0 ? (
               <ul class="tile__list">
@@ -51,9 +51,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       {
         afterSalesTiles.map((tile, index) => (
           <li class="tile">
-            <span class="tile__number outline-text" aria-hidden="true">
-              {numeral(index + tileOffset)}
-            </span>
+            <span class="tile__number outline-text" aria-hidden="true" data-text={numeral(index + tileOffset)} />
             <h3 class="tile__title">{tile.title}</h3>
             <ul class="tile__list">
               {tile.items.map((item) => (
