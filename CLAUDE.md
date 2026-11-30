@@ -30,6 +30,7 @@
 - The WhatsApp number is also the voice line (`tel:` ok); "proposta sem compromisso" may be promised (2026-11-30).
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
+- Full landing (2026-11-30, local preview): 99/100/100/69 (SEO only `noindex` while `allowIndexing` is false), LCP 2.0s, CLS 0.012.
 - Domain/hosting: _(TBD — Cloudflare Pages or Netlify)_
 - Blog URL (separate project): _(TBD)_
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
