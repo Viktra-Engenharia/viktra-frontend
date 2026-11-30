@@ -24,7 +24,7 @@
 - Footer: DESIGN navy 4-column footer with data from `site.ts`; no blog/social links yet (2026-11-30).
 - Every section (hero included) is at least 100svh tall, content centred; all widths (2026-11-30).
 - No sticky WhatsApp bar on mobile (removed 2026-11-26); in-page CTAs only.
-- Confirmed 2026-11-30: "mais de 150 projetos concluídos" and the founder photos (Andrey, Ricardo) may be published.
+- Confirmed 2026-11-30: "mais de 150 projetos concluídos", founded in 2021 (`site.foundedYear`), and the founder photos (Andrey, Ricardo) may be published.
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
