@@ -142,6 +142,7 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
   .how__title {
     color: var(--c-navy);
     font-size: var(--fs-h2);
+    line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
   }
 
@@ -184,14 +185,16 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
     font-family: var(--f-display);
     font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
     font-weight: 700;
-    line-height: 1.1;
+    /* 1.15 keeps the Ç cedilla ("ORÇAMENTO", "INSTALAÇÃO") clear of the next line's caps. */
+    line-height: 1.15;
     text-transform: uppercase;
     text-wrap: balance;
   }
 
+  /* Body size on phones (Instagram traffic); small only in the narrow desktop columns. */
   .how__text {
     margin: var(--gap-s) 0 0;
-    font-size: var(--fs-small);
+    font-size: var(--fs-body);
   }
 
   .how__chip {
@@ -255,6 +258,10 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
 
     .how__number {
       font-size: 4.5rem;
+    }
+
+    .how__text {
+      font-size: var(--fs-small);
     }
   }
 </style>
