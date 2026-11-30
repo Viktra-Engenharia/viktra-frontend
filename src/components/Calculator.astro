@@ -7,129 +7,140 @@ const { regions, connectionTypes } = calculatorConfig;
 const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 ---
 
-<section class="calculator" id="simulador" aria-labelledby="calculator-title">
-  <div class="container calculator__inner">
-    <div class="calculator__main">
-      <h2 class="section-title" id="calculator-title">Quanto você pode economizar?</h2>
+<section class="calculator band--paper" id="simulador" aria-labelledby="calculator-title">
+  <div class="container">
+    <header class="calculator__head">
+      <div>
+        <p class="eyebrow eyebrow--index calculator__eyebrow">01 / Simulador</p>
+        <h2 class="display calculator__title" id="calculator-title">
+          Quanto você pode <span class="hl">economizar</span>?
+        </h2>
+      </div>
       <p class="calculator__intro">
         Responda 3 perguntas e veja uma estimativa na hora, sem cadastro.
       </p>
+    </header>
 
-      <form class="calculator__form" action="#simulador" novalidate data-calculator>
-        <div class="calculator__field">
-          <label class="calculator__label" for="calculator-bill">
-            Valor médio da sua conta de luz
-          </label>
-          <div class="calculator__money">
-            <span class="calculator__currency" aria-hidden="true">R$</span>
-            <input
-              class="calculator__input"
-              id="calculator-bill"
-              name="bill"
-              type="text"
-              inputmode="decimal"
-              autocomplete="off"
-              placeholder="Ex.: 450"
-              required
-              aria-describedby="calculator-bill-hint calculator-bill-error"
-            />
-          </div>
-          <p class="calculator__hint" id="calculator-bill-hint">
-            Se o valor varia, use a média dos últimos meses.
-          </p>
-          <p class="calculator__error" id="calculator-bill-error" data-bill-error></p>
-        </div>
-
-        <div class="calculator__field">
-          <label class="calculator__label" for="calculator-region">Onde fica o imóvel?</label>
-          <select class="calculator__input" id="calculator-region" name="region">
-            {regions.map((region) => <option value={region.id}>{region.label}</option>)}
-          </select>
-        </div>
-
-        <fieldset class="calculator__field calculator__fieldset">
-          <legend class="calculator__label">Tipo de ligação</legend>
-          <p class="calculator__hint">Aparece na sua conta de luz.</p>
-          <div class="calculator__options">
-            {
-              Object.entries(connectionTypes).map(([value, { label }]) => (
-                <label class="calculator__option">
-                  <input type="radio" name="connection" value={value} />
-                  {label}
-                </label>
-              ))
-            }
-            <label class="calculator__option">
-              <input type="radio" name="connection" value="unknown" checked />
-              Não sei
+    <div class="calculator__panel band--navy">
+      <div class="calculator__main">
+        <form class="calculator__form" action="#simulador" novalidate data-calculator>
+          <div class="calculator__field">
+            <label class="calculator__label" for="calculator-bill">
+              Valor médio da sua conta de luz
             </label>
+            <div class="calculator__money">
+              <span class="calculator__currency" aria-hidden="true">R$</span>
+              <input
+                class="calculator__input"
+                id="calculator-bill"
+                name="bill"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="Ex.: 450"
+                required
+                aria-describedby="calculator-bill-hint calculator-bill-error"
+              />
+            </div>
+            <p class="calculator__hint" id="calculator-bill-hint">
+              Se o valor varia, use a média dos últimos meses.
+            </p>
+            <p class="calculator__error" id="calculator-bill-error" data-bill-error></p>
           </div>
-        </fieldset>
 
-        <button class="calculator__submit" type="submit">Ver minha economia</button>
-      </form>
+          <div class="calculator__field">
+            <label class="calculator__label" for="calculator-region">Onde fica o imóvel?</label>
+            <div class="calculator__select">
+              <select class="calculator__input" id="calculator-region" name="region">
+                {regions.map((region) => <option value={region.id}>{region.label}</option>)}
+              </select>
+            </div>
+          </div>
 
-      <noscript>
-        <p class="calculator__noscript">
-          A simulação precisa de JavaScript. Se preferir, fale direto com a gente:
+          <fieldset class="calculator__field calculator__fieldset">
+            <legend class="calculator__label">Tipo de ligação</legend>
+            <p class="calculator__hint">Aparece na sua conta de luz.</p>
+            <div class="calculator__options">
+              {
+                Object.entries(connectionTypes).map(([value, { label }]) => (
+                  <label class="calculator__option">
+                    <input type="radio" name="connection" value={value} />
+                    {label}
+                  </label>
+                ))
+              }
+              <label class="calculator__option">
+                <input type="radio" name="connection" value="unknown" checked />
+                Não sei
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="btn calculator__submit" type="submit">Ver minha economia</button>
+        </form>
+
+        <noscript>
+          <p class="calculator__noscript">
+            A simulação precisa de JavaScript. Se preferir, fale direto com a gente:
+          </p>
+          <a class="btn btn--whatsapp" href={fallbackWhatsappUrl}>
+            <WhatsAppIcon />
+            Pedir orçamento no WhatsApp
+          </a>
+        </noscript>
+      </div>
+
+      <!-- Fills the right column on desktop until the first result replaces it. -->
+      <div class="calculator__preview" data-preview>
+        <p class="calculator__preview-title">Sua estimativa vai mostrar</p>
+        <ul class="tri-list calculator__preview-list">
+          <li>Economia por mês e por ano</li>
+          <li>Tamanho do sistema e número de painéis</li>
+          <li>Tempo de retorno do investimento</li>
+        </ul>
+        <p class="calculator__preview-note">
+          Depois, é só pedir a proposta detalhada no WhatsApp.
         </p>
-        <a class="btn btn--whatsapp" href={fallbackWhatsappUrl}>
+      </div>
+
+      <div class="calculator__result" data-result hidden>
+        <h3 class="calculator__result-title" tabindex="-1" data-result-title>Sua estimativa</h3>
+        <p class="calculator__empty" data-result-empty hidden>
+          Com esse valor de conta, a economia seria pequena. Fale com a gente para avaliar o seu caso.
+        </p>
+        <dl class="calculator__figures" data-result-figures>
+          <div class="calculator__figure calculator__figure--main">
+            <dt>Economia por mês</dt>
+            <dd data-out="monthly"></dd>
+          </div>
+          <div class="calculator__figure">
+            <dt>Economia por ano</dt>
+            <dd data-out="yearly"></dd>
+          </div>
+          <div class="calculator__figure">
+            <dt>Sistema sugerido</dt>
+            <dd data-out="system"></dd>
+          </div>
+          <div class="calculator__figure">
+            <dt>Retorno do investimento</dt>
+            <dd data-out="payback"></dd>
+          </div>
+        </dl>
+        <p class="calculator__disclaimer">
+          Estimativa aproximada, sem compromisso. O valor final depende de vistoria técnica e do projeto
+          do seu imóvel.
+        </p>
+        <a
+          class="btn btn--whatsapp calculator__cta"
+          href={fallbackWhatsappUrl}
+          data-result-cta
+          data-track="whatsapp_click"
+          data-track-location="calculator"
+        >
           <WhatsAppIcon />
-          Pedir orçamento no WhatsApp
+          Receber proposta detalhada no WhatsApp
         </a>
-      </noscript>
-    </div>
-
-    <!-- Fills the right column on desktop until the first result replaces it. -->
-    <div class="calculator__preview" data-preview>
-      <p class="calculator__preview-title">Sua estimativa vai mostrar</p>
-      <ul class="calculator__preview-list">
-        <li>Economia por mês e por ano</li>
-        <li>Tamanho do sistema e número de painéis</li>
-        <li>Tempo de retorno do investimento</li>
-      </ul>
-      <p class="calculator__preview-note">
-        Depois, é só pedir a proposta detalhada no WhatsApp.
-      </p>
-    </div>
-
-    <div class="calculator__result" data-result hidden>
-      <h3 class="calculator__result-title" tabindex="-1" data-result-title>Sua estimativa</h3>
-      <p class="calculator__empty" data-result-empty hidden>
-        Com esse valor de conta, a economia seria pequena. Fale com a gente para avaliar o seu caso.
-      </p>
-      <dl class="calculator__figures" data-result-figures>
-        <div class="calculator__figure calculator__figure--main">
-          <dt>Economia por mês</dt>
-          <dd data-out="monthly"></dd>
-        </div>
-        <div class="calculator__figure">
-          <dt>Economia por ano</dt>
-          <dd data-out="yearly"></dd>
-        </div>
-        <div class="calculator__figure">
-          <dt>Sistema sugerido</dt>
-          <dd data-out="system"></dd>
-        </div>
-        <div class="calculator__figure">
-          <dt>Retorno do investimento</dt>
-          <dd data-out="payback"></dd>
-        </div>
-      </dl>
-      <p class="calculator__disclaimer">
-        Estimativa aproximada, sem compromisso. O valor final depende de vistoria técnica e do projeto
-        do seu imóvel.
-      </p>
-      <a
-        class="btn btn--whatsapp calculator__cta"
-        href={fallbackWhatsappUrl}
-        data-result-cta
-        data-track="whatsapp_click"
-        data-track-location="calculator"
-      >
-        <WhatsAppIcon />
-        Receber proposta detalhada no WhatsApp
-      </a>
+      </div>
     </div>
   </div>
 </section>
@@ -259,33 +270,51 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
 <style>
   .calculator {
-    padding-block: var(--space-8);
-    background-color: var(--c-white);
+    padding-block: var(--space-section);
   }
 
-  .calculator__inner {
+  /* Section header (DESIGN §6): eyebrow + big h2, short paragraph beside it on wide screens. */
+  .calculator__head {
     display: grid;
-    gap: var(--space-7);
-    align-items: start;
+    gap: var(--gap-m);
+    margin-bottom: var(--gap-l);
+  }
+
+  .calculator__eyebrow {
+    margin: 0 0 var(--gap-m);
+  }
+
+  .calculator__title {
+    color: var(--c-navy);
+    font-size: var(--fs-h2);
+    overflow-wrap: anywhere;
   }
 
   .calculator__intro {
-    max-width: 40ch;
-    margin: var(--space-4) 0 var(--space-6);
+    max-width: 34em;
+    margin: 0;
+    font-size: var(--fs-lead);
+  }
+
+  /* Navy panel: the form, then the preview or the result. */
+  .calculator__panel {
+    display: grid;
+    gap: var(--gap-l);
+    padding: var(--gap-l) var(--gap-m);
   }
 
   .calculator__form {
     display: grid;
-    gap: var(--space-5);
-    max-width: 32rem;
+    gap: var(--gap-l);
   }
 
   .calculator__field {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--gap-s);
   }
 
   .calculator__fieldset {
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
@@ -293,220 +322,316 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
   .calculator__label {
     padding: 0;
-    font-weight: 700;
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
   }
 
   .calculator__hint {
     margin: 0;
-    font-size: var(--text-sm);
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
   }
 
   .calculator__error {
+    position: relative;
     margin: 0;
-    font-size: var(--text-sm);
-    font-weight: 700;
+    padding-left: 1.5rem;
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    font-weight: 600;
   }
 
   .calculator__error:empty {
     display: none;
   }
 
+  /* Orange triangle marker next to the text (icon next to a label, not text). */
   .calculator__error::before {
-    content: "⚠ ";
-    color: var(--c-orange);
+    content: "";
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    width: 1rem;
+    height: 0.85rem;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 
-  .calculator__money {
+  .calculator__money,
+  .calculator__select {
     position: relative;
   }
 
   .calculator__currency {
     position: absolute;
     top: 50%;
-    left: var(--space-4);
-    font-weight: 700;
+    left: var(--gap-m);
+    color: var(--c-navy);
+    font-weight: 600;
     transform: translateY(-50%);
   }
 
   .calculator__input {
     width: 100%;
-    min-height: 3rem;
-    padding: var(--space-2) var(--space-4);
-    border: 2px solid var(--c-navy);
+    min-height: 3.5rem;
+    padding: var(--gap-s) var(--gap-m);
+    border: 2px solid var(--c-paper);
     border-radius: 0;
-    background-color: var(--c-white);
+    background-color: var(--c-paper);
     color: var(--c-navy);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .calculator__input::placeholder {
+    color: var(--c-muted);
+    font-weight: 400;
   }
 
   .calculator__money .calculator__input {
     padding-left: 3rem;
   }
 
+  .calculator__select .calculator__input {
+    padding-right: 3rem;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  /* Inverted triangle as the select arrow (the logo's V). */
+  .calculator__select::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--gap-m);
+    width: 1rem;
+    height: 0.85rem;
+    background-color: var(--c-navy);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
   .calculator__input[aria-invalid="true"] {
     border-color: var(--c-orange);
-    outline: 2px solid var(--c-orange);
+    box-shadow: inset 0 0 0 2px var(--c-orange);
   }
 
   .calculator__options {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: var(--gap-s);
   }
 
+  /* Square tiles; the native radio is hidden but stays focusable and announced. */
   .calculator__option {
+    position: relative;
     display: flex;
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-3);
+    min-height: 3rem;
+    padding: var(--gap-s) var(--gap-m);
     align-items: center;
-    gap: var(--space-2);
-    border: 2px solid var(--c-navy);
-    background-color: var(--c-white);
+    justify-content: center;
+    border: 2px solid var(--c-muted-dark);
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: var(--ls-button);
+    text-align: center;
+    text-transform: uppercase;
     cursor: pointer;
-  }
-
-  .calculator__option:has(:checked) {
-    background-color: var(--c-navy);
-    color: var(--c-white);
-  }
-
-  .calculator__option:has(:focus-visible) {
-    outline: 3px solid var(--c-orange);
-    outline-offset: 2px;
+    transition: background-color 0.2s ease;
   }
 
   .calculator__option input {
-    accent-color: var(--c-orange);
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
   }
 
-  .calculator__submit {
-    min-height: 3rem;
-    padding: var(--space-3) var(--space-6);
-    border: 0;
-    background-color: var(--c-navy);
-    color: var(--c-white);
-    font-weight: 700;
-    cursor: pointer;
+  .calculator__option:hover {
+    background-color: var(--c-navy-2);
   }
 
-  .calculator__submit:hover {
+  .calculator__option:has(:checked) {
+    border-color: var(--c-orange);
     background-color: var(--c-orange);
     color: var(--c-navy);
   }
 
-  .calculator__noscript {
-    margin: var(--space-6) 0 var(--space-3);
+  .calculator__option:has(:focus-visible) {
+    outline: 3px solid var(--c-orange);
+    outline-offset: 3px;
   }
 
-  .calculator__result {
-    padding: var(--space-6) var(--space-5);
-    background-color: var(--c-navy);
-    color: var(--c-white);
-  }
-
-  .calculator__result-title {
-    margin: 0 0 var(--space-5);
-    color: var(--c-orange);
-    font-family: var(--f-display);
-    font-size: var(--text-xl);
-    text-transform: uppercase;
-  }
-
-  .calculator__result-title:focus {
-    outline: none;
-  }
-
-  .calculator__empty {
-    margin: 0 0 var(--space-5);
-  }
-
-  .calculator__figures {
-    display: grid;
-    gap: var(--space-4);
-    margin: 0;
-  }
-
-  .calculator__figures[hidden] {
-    display: none;
-  }
-
-  .calculator__figure dt {
-    font-size: var(--text-sm);
-  }
-
-  .calculator__figure dd {
-    margin: 0;
-    font-size: var(--text-lg);
-    font-weight: 700;
-  }
-
-  .calculator__figure--main dd {
-    color: var(--c-orange);
-    font-family: var(--f-display);
-    font-size: var(--text-2xl);
-    line-height: 1.1;
-  }
-
-  .calculator__disclaimer {
-    margin: var(--space-5) 0;
-    font-size: var(--text-sm);
-  }
-
-  .calculator__cta {
+  /* Primary on navy flips to orange fill + navy text (DESIGN §7). */
+  .calculator__submit {
     width: 100%;
+    background-color: var(--c-orange);
+    color: var(--c-navy);
   }
 
-  .calculator__cta:focus-visible {
-    outline-color: var(--c-white);
+  .calculator__submit:hover {
+    background-color: var(--c-orange-2);
+  }
+
+  .calculator__noscript {
+    margin: 0 0 var(--gap-m);
   }
 
   .calculator__preview {
     display: none;
   }
 
-  @media (min-width: 1024px) {
-    .calculator__inner {
-      grid-template-columns: 1fr 1fr;
+  .calculator__result {
+    padding-top: var(--gap-l);
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .calculator__result[hidden],
+  .calculator__figures[hidden] {
+    display: none;
+  }
+
+  .calculator__result-title,
+  .calculator__preview-title {
+    margin: 0 0 var(--gap-l);
+    color: var(--c-orange);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Focused by script after a result; it is not interactive. */
+  .calculator__result-title:focus {
+    outline: none;
+  }
+
+  .calculator__empty {
+    margin: 0 0 var(--gap-l);
+  }
+
+  .calculator__figures {
+    display: grid;
+    margin: 0;
+  }
+
+  .calculator__figure {
+    padding-block: var(--gap-m);
+    border-bottom: 1px solid var(--c-line-dark);
+  }
+
+  .calculator__figure:first-child {
+    padding-top: 0;
+  }
+
+  .calculator__figure dt {
+    color: var(--c-muted-dark);
+    font-family: var(--f-display);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .calculator__figure dd {
+    margin: 0;
+    color: var(--c-orange);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    /* Not uppercase: units ("kWp") must keep their case. */
+  }
+
+  .calculator__figure--main dd {
+    font-size: var(--fs-stat);
+    line-height: 1;
+  }
+
+  .calculator__disclaimer {
+    margin: var(--gap-l) 0;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
+  }
+
+  .calculator__cta {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .calculator__panel {
+      padding: var(--gap-xl) var(--gap-l);
     }
 
+    .calculator__options {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .calculator__head {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--gap-l);
+      align-items: end;
+      margin-bottom: var(--gap-xl);
+    }
+
+    .calculator__options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator__panel {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .calculator__main,
+    .calculator__preview,
     .calculator__result {
-      padding: var(--space-7);
+      padding: var(--gap-xl);
+    }
+
+    .calculator__preview,
+    .calculator__result {
+      border-top: 0;
+      border-left: 1px solid var(--c-line-dark);
     }
 
     .calculator__preview {
-      display: block;
-      align-self: center;
-      padding: var(--space-7);
-      border: 2px dashed var(--c-navy);
+      display: grid;
+      align-self: stretch;
+      align-content: center;
     }
 
     .calculator__preview[hidden] {
       display: none;
     }
 
-    .calculator__preview-title {
-      margin: 0 0 var(--space-4);
-      font-family: var(--f-display);
-      font-size: var(--text-xl);
-      text-transform: uppercase;
-    }
-
     .calculator__preview-list {
       display: grid;
-      gap: var(--space-2);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-weight: 700;
-    }
-
-    .calculator__preview-list li::before {
-      content: "✓ ";
-      color: var(--c-orange);
+      gap: var(--gap-m);
+      font-weight: 600;
     }
 
     .calculator__preview-note {
-      margin: var(--space-5) 0 0;
-      font-size: var(--text-sm);
+      margin: var(--gap-l) 0 0;
+      color: var(--c-muted-dark);
+      font-size: var(--fs-small);
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .calculator__options {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
