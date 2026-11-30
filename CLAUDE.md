@@ -11,6 +11,7 @@
   browser. The reference is visual only (placeholder content); the page structure and conversion rules in
   `AGENTS.md` win. After each section: build, check at 390 and 1440px, report deviations and TODOs, wait for OK.
 - New tasks: start with a short plan and wait for approval.
+- The build plan and step status live in `docs/PLAN.md`; read it at the start of each step and tick it when done.
 - Prefer editing existing files; no extra docs or files unless asked.
 - Validate with `npm run dev -- --host`; always finish with `npm run build`.
 - One section per task; `/clear` between sections to keep context lean.
