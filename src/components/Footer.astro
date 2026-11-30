@@ -1,28 +1,161 @@
 ---
+import logoUrl from '../assets/logo/white-logo-with-triangle.svg?url';
 import { site } from '../data/site';
 
 const currentYear = new Date().getFullYear();
+// Same number for WhatsApp and voice calls (confirmed 2026-11-30).
+const phoneHref = `tel:+${site.contact.whatsappNumber.replace(/\D/g, '')}`;
+const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
 ---
 
-<footer class="footer">
+<footer class="footer band--navy">
   <div class="container">
-    <p class="footer__copyright">
-      © {currentYear} {site.name}. Todos os direitos reservados.
-    </p>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="footer__logo" src={logoUrl} alt={site.name} width="1137" height="185" loading="lazy" />
+        <p class="footer__slogan">{site.slogan}.</p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Endereço</h2>
+        <p>
+          {site.address.streetAddress}<br />
+          {site.address.locality} · {site.address.region}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Contato</h2>
+        <ul class="footer__links">
+          <li>
+            <a href={phoneHref} data-track="phone_click" data-track-location="footer">{phoneLabel}</a>
+          </li>
+          <li>
+            <a href={`mailto:${site.contact.email}`} data-track="email_click" data-track-location="footer">
+              {site.contact.email}
+            </a>
+          </li>
+        </ul>
+        {site.openingHours && <p class="footer__hours">{site.openingHours}</p>}
+      </div>
+
+      <div>
+        <h2 class="footer__title">Registro</h2>
+        <dl class="footer__legal">
+          {site.legal.legalName && (
+            <div>
+              <dt class="visually-hidden">Razão social</dt>
+              <dd>{site.legal.legalName}</dd>
+            </div>
+          )}
+          <div>
+            <dt>CNPJ</dt>
+            <dd>{site.legal.cnpj}</dd>
+          </div>
+          <div>
+            <dt>CREA-SP</dt>
+            <dd>{site.legal.creaSp}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <p class="footer__copyright">© {currentYear} {site.name}. Todos os direitos reservados.</p>
   </div>
 </footer>
 
 <style>
   .footer {
-    padding-block: var(--space-3);
-    background-color: var(--c-orange);
-    color: var(--c-navy);
-    text-align: center;
+    padding-block: var(--gap-xl) var(--gap-l);
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
+  }
+
+  .footer p {
+    margin: 0;
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: var(--gap-l);
+  }
+
+  .footer__logo {
+    width: auto;
+    height: 28px;
+    margin-bottom: 14px;
+  }
+
+  .footer__slogan {
+    max-width: 22em;
+  }
+
+  /* Orange on navy: 5.7:1 (DESIGN §3). */
+  .footer__title {
+    margin: 0 0 10px;
+    color: var(--c-orange);
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .footer__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* ≥ 44px tap height; the list keeps the visual rhythm of plain lines. */
+  .footer__links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--c-paper);
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer__hours {
+    margin-top: 4px;
+  }
+
+  .footer__legal {
+    margin: 0;
+  }
+
+  .footer__legal div {
+    display: flex;
+    gap: 0.4em;
+  }
+
+  .footer__legal dt {
+    color: var(--c-paper);
+    font-weight: 600;
+  }
+
+  .footer__legal dd {
+    margin: 0;
   }
 
   .footer__copyright {
-    margin: 0;
-    font-size: var(--text-sm);
-    font-weight: 600;
+    margin-top: var(--gap-xl);
+    padding-top: var(--gap-m);
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  @media (min-width: 640px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .footer__grid {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 30px;
+    }
   }
 </style>
