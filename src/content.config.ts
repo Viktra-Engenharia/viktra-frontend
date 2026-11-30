@@ -46,11 +46,20 @@ const obras = defineCollection({
 
 const servicos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/servicos' }),
+  // The file id (slug) is the URL segment. The markdown body is the page copy (no H1: the page renders `titulo`).
   schema: z.object({
     titulo: z.string(),
-    descricao: z.string(),
+    seoTitle: z
+      .string()
+      .max(60)
+      .refine((value) => value.endsWith(' | Viktra'), { message: 'seoTitle deve terminar com " | Viktra".' }),
+    descricao: z.string().max(160), // meta description
+    resumo: z.string(), // 1-2 sentences for service tiles
     ordem: z.number().int(),
     categoria: z.enum(['solar', 'bateria', 'eletrica', 'pos-venda']),
+    keyword: z.string(), // target search phrase, e.g. "energia solar em São Carlos"
+    itens: z.array(z.string()), // what is included / products, for the detail list
+    faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });

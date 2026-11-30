@@ -1,13 +1,15 @@
 ---
-// Layout for the institutional site (blog, obras, serviços). No page uses it yet.
+// Layout for the institutional site (sobre, servicos, obras, blog, contato).
 // The conversion landing keeps BaseLayout.astro (no menu).
 import '../styles/global.css';
 // Preload only the hero headline face (DESIGN §4); the rest load on demand via font-display: swap.
 import oswald700Url from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
 
 import logoUrl from '../assets/logo/blue-logo-with-triangle.svg?url';
+import Footer from '../components/Footer.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import Seo from '../components/seo/Seo.astro';
-import { navCta, navItems } from '../data/navegacao';
+import { isCurrentNavItem, navCta, navItems } from '../data/navegacao';
 import { site } from '../data/site';
 
 interface Props {
@@ -21,7 +23,6 @@ interface Props {
 
 const seo = Astro.props;
 const currentPath = Astro.url.pathname;
-const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
@@ -39,9 +40,9 @@ const currentYear = new Date().getFullYear();
   </head>
   <body>
     <header class="site-header">
-      <div class="site-header__inner">
-        <a class="site-header__brand" href="/">
-          <img src={logoUrl} alt={site.name} width="1137" height="185" />
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href="/" aria-label={`${site.name} - página inicial`}>
+          <img src={logoUrl} alt="" width="1137" height="185" />
         </a>
 
         <button
@@ -62,7 +63,7 @@ const currentYear = new Date().getFullYear();
                   <a
                     class="site-nav__link"
                     href={item.href}
-                    aria-current={item.href === currentPath ? 'page' : undefined}
+                    aria-current={isCurrentNavItem(item.href, currentPath) ? 'page' : undefined}
                   >
                     {item.label}
                   </a>
@@ -70,7 +71,15 @@ const currentYear = new Date().getFullYear();
               ))
             }
           </ul>
-          <a class="site-nav__cta" href={navCta.href}>{navCta.label}</a>
+          <a
+            class="btn btn--whatsapp site-nav__cta"
+            href={navCta.href}
+            data-track="whatsapp_click"
+            data-track-location="header"
+          >
+            <WhatsAppIcon />
+            {navCta.label}
+          </a>
         </nav>
       </div>
     </header>
@@ -79,9 +88,7 @@ const currentYear = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <p class="site-footer__copyright">© {currentYear} {site.name}. Todos os direitos reservados.</p>
-    </footer>
+    <Footer />
 
     <script>
       // Without JS the menu stays open (see .js-nav in CSS), so it is always usable.
@@ -107,9 +114,7 @@ const currentYear = new Date().getFullYear();
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: var(--space-3) var(--page-gutter);
+    padding-block: var(--space-3);
   }
 
   .site-header__brand {
@@ -131,7 +136,11 @@ const currentYear = new Date().getFullYear();
     border: 2px solid var(--c-navy);
     background: transparent;
     color: var(--c-navy);
-    font: 700 var(--text-sm) / 1 var(--f-body);
+    font-family: var(--f-display);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
     cursor: pointer;
   }
 
@@ -158,8 +167,12 @@ const currentYear = new Date().getFullYear();
     align-items: center;
     min-height: 44px;
     color: var(--c-navy);
-    font-weight: 700;
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
     text-decoration: none;
+    text-transform: uppercase;
   }
 
   .site-nav__link[aria-current='page'] {
@@ -170,39 +183,17 @@ const currentYear = new Date().getFullYear();
   }
 
   .site-nav__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: var(--space-2) var(--space-5);
-    background-color: var(--c-orange);
-    color: var(--c-navy);
-    font-weight: 700;
-    text-decoration: none;
+    width: 100%;
   }
 
   .site-nav__link:focus-visible,
-  .site-nav__cta:focus-visible,
   .site-header__brand:focus-visible,
   .site-header__toggle:focus-visible {
     outline: 3px solid var(--c-navy);
     outline-offset: 3px;
   }
 
-  .site-footer {
-    padding: var(--space-3) var(--page-gutter);
-    background-color: var(--c-orange);
-    color: var(--c-navy);
-    text-align: center;
-  }
-
-  .site-footer__copyright {
-    margin: 0;
-    font-size: var(--text-sm);
-    font-weight: 600;
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 960px) {
     .site-header__inner {
       flex-wrap: nowrap;
     }
@@ -216,13 +207,17 @@ const currentYear = new Date().getFullYear();
       display: flex;
       flex-basis: auto;
       align-items: center;
-      gap: var(--space-5);
+      gap: var(--gap-l);
     }
 
     .site-nav__list {
       display: flex;
-      gap: var(--space-5);
+      gap: var(--gap-l);
       margin: 0;
+    }
+
+    .site-nav__cta {
+      width: auto;
     }
   }
 </style>

@@ -34,17 +34,25 @@ Band rhythm: orange hero → paper → paper → navy → paper → orange → n
 
 Dropped from DESIGN §10 by decision: sticky mobile CTA, lead form, "Fio B incluso" note.
 
-## Website (after the landing is approved)
+## Website (approved 2026-11-30; multi-page, SEO-first)
 
-| # | Step | Notes |
-|---|---|---|
-| 11 | `SiteLayout` + nav from `navegacao.ts`; merge landing SEO into `Seo.astro` (prove with a `dist/` diff) | |
-| 12 | Sobre: slanted photo + text, founders, values triangle list | Needs real photos/text |
-| 13 | Serviços: one section per service, service tiles, CTA each | |
-| 14 | Obras: asymmetric grid + project page (spec chips, gallery) | Only items with `autorizacaoImagem: true` |
-| 15 | Blog: navy header + watermark, filters, featured story, card grid, article page | Only with real posts |
-| 16 | City landings (`/energia-solar-sao-carlos/`) + `/lp/` campaign variants (noindex, canonical) | |
-| 17 | 301 redirects from the old site | |
+Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]` · `/blog/` + `[slug]` + `categoria/[tag]` ·
+`/contato/` · landing moved to `/energia-solar-sao-carlos/` (Instagram bio points here). Hosting: Cloudflare Pages.
+
+| # | Step | Status | Notes |
+|---|---|---|---|
+| W1 | `SiteLayout` shell (header/nav, Footer, `CtaBand`) | | |
+| W2 | SEO kit: `JsonLd.astro`, breadcrumbs, BaseLayout → `Seo.astro` (dist diff), sitemap filter | | |
+| W3 | Landing moved to `/energia-solar-sao-carlos/`, placeholder home | ✅ | |
+| W4 | Service content (`src/content/servicos/*.md`) + schema | | |
+| W5 | Serviços index + detail pages | | |
+| W6 | Sobre | | |
+| W7 | Obras index + detail (authorized only) | | |
+| W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | | |
+| W9 | Contato | | |
+| W10 | Home (reference `index.html`) | | |
+| W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | | |
+| — | 301 redirects from the old site (`public/_redirects`, Cloudflare) | | Needs old URL list |
 
 ## Risks
 

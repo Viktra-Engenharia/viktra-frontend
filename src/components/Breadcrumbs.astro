@@ -1,0 +1,67 @@
+---
+import { breadcrumbList, type BreadcrumbItem } from '../lib/schema';
+import JsonLd from './seo/JsonLd.astro';
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const lastIndex = items.length - 1;
+---
+
+<nav class="breadcrumbs" aria-label="Trilha">
+  <ol class="breadcrumbs__list">
+    {
+      items.map((item, index) => (
+        <li class="breadcrumbs__item">
+          {index === lastIndex ? (
+            <span aria-current="page">{item.name}</span>
+          ) : (
+            <a class="breadcrumbs__link" href={item.path}>
+              {item.name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<JsonLd data={breadcrumbList(items)} />
+
+<style>
+  .breadcrumbs {
+    font-family: var(--f-body);
+    font-size: var(--text-xs);
+    color: var(--c-muted);
+  }
+
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs__item + .breadcrumbs__item::before {
+    content: '/';
+    margin-right: var(--space-2);
+  }
+
+  .breadcrumbs__link {
+    color: var(--c-orange-ink);
+    font-weight: 600;
+  }
+
+  .breadcrumbs__item [aria-current='page'] {
+    color: var(--c-navy);
+    font-weight: 600;
+  }
+
+  .breadcrumbs__link:focus-visible {
+    outline: 3px solid var(--c-navy);
+    outline-offset: 3px;
+  }
+</style>

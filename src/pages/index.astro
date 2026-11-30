@@ -1,37 +1,11 @@
 ---
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Calculator from '../components/Calculator.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import SocialProof from '../components/SocialProof.astro';
-import AfterSales from '../components/AfterSales.astro';
-import Faq from '../components/Faq.astro';
-import FinalCta from '../components/FinalCta.astro';
-import Footer from '../components/Footer.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishableProjects } from '../data/projects';
-import { getPublishableTestimonials } from '../data/testimonials';
-
-// Social proof ships only with real, authorized content; in dev it also shows its TODO slots.
-const showSocialProof =
-  import.meta.env.DEV ||
-  getPublishableProjects().length > 0 ||
-  getPublishableTestimonials().length > 0;
+// Institutional home. Placeholder until step W10 builds it from docs/design/reference/index.html.
+import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
-<BaseLayout
-  title="Energia Solar em São Carlos | Viktra"
-  description="Reduza sua conta de luz com energia solar. Simule sua economia e peça um orçamento pelo WhatsApp. Projeto, instalação e pós-venda em São Carlos, SP e GO."
+<SiteLayout
+  title="Viktra | Energia solar em São Carlos, SP"
+  description="Projeto, instalação e pós-venda de energia solar, baterias e elétrica em São Carlos e região."
 >
-  <Nav />
-  <main>
-    <Hero />
-    <Calculator />
-    <HowItWorks />
-    {showSocialProof && <SocialProof />}
-    <AfterSales />
-    <Faq />
-    <FinalCta />
-  </main>
-  <Footer />
-</BaseLayout>
+  <h1>Viktra</h1>
+</SiteLayout>

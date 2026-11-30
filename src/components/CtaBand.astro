@@ -1,0 +1,73 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { getWhatsAppCtaUrl, type CtaLocation } from '../data/site';
+
+interface Props {
+  title: string;
+  text?: string;
+  location: CtaLocation;
+  headingLevel?: 2 | 3;
+}
+
+const { title, text, location, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<section class="cta-band band--orange cut-top-notch">
+  <div class="container cta-band__inner">
+    <Heading class="cta-band__title">{title}</Heading>
+    {text && <p class="cta-band__text">{text}</p>}
+    <a
+      class="btn btn--whatsapp cta-band__button"
+      href={getWhatsAppCtaUrl(location)}
+      data-track="whatsapp_click"
+      data-track-location={location}
+    >
+      <WhatsAppIcon />
+      Pedir orçamento no WhatsApp
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    padding-bottom: var(--space-section);
+    text-align: center;
+  }
+
+  .cta-band__inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-m);
+  }
+
+  .cta-band__title {
+    max-width: 20ch;
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: var(--fs-h2-sm);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .cta-band__text {
+    max-width: 34em;
+    margin: 0;
+    font-size: var(--fs-lead);
+    font-weight: 600;
+  }
+
+  .cta-band__button {
+    width: 100%;
+    margin-top: var(--gap-s);
+    line-height: 1.3;
+  }
+
+  @media (min-width: 640px) {
+    .cta-band__button {
+      width: auto;
+    }
+  }
+</style>
