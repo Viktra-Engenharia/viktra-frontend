@@ -32,7 +32,9 @@ const currentYear = new Date().getFullYear();
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={site.themeColor} />
     <link rel="preload" href={oswald700Url} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" type="image/png" href="/android-chrome-512x512.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo {...seo} />
   </head>
   <body>
