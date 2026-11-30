@@ -58,10 +58,8 @@ const servicos = defineCollection({
     descricao: z.string().max(160), // meta description
     resumo: z.string(), // 1-2 sentences for service tiles
     ordem: z.number().int(),
-    categoria: z.enum(['solar', 'bateria', 'eletrica', 'pos-venda']),
+    categoria: z.enum(['solar', 'carregador', 'boiler']),
     keyword: z.string(), // target search phrase, e.g. "energia solar em São Carlos"
-    itens: z.array(z.string()), // what is included / products, for the detail list
-    faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
 });
