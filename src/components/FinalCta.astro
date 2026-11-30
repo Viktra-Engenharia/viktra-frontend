@@ -5,7 +5,6 @@ import { getWhatsAppCtaUrl, site } from '../data/site';
 
 const whatsappUrl = getWhatsAppCtaUrl('final-cta');
 // Same number for WhatsApp and voice calls (confirmed 2026-11-30).
-const phoneHref = `tel:+${site.contact.whatsappNumber.replace(/\D/g, '')}`;
 const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
 
 const offer = getActiveOffer();
@@ -59,16 +58,7 @@ const offerEndsOn = offer
       <WhatsAppIcon />
       Pedir orçamento no WhatsApp
     </a>
-    <p class="final-cta__alt">
-      <span>
-        ou ligue
-        <a href={phoneHref} data-track="phone_click" data-track-location="final-cta">{phoneLabel}</a>
-      </span>
-      <span class="final-cta__sep" aria-hidden="true">·</span>
-      <a href={`mailto:${site.contact.email}`} data-track="email_click" data-track-location="final-cta">
-        {site.contact.email}
-      </a>
-    </p>
+    <p class="final-cta__alt">ou ligue {phoneLabel}</p>
   </div>
 </section>
 
@@ -108,34 +98,9 @@ const offerEndsOn = offer
     line-height: 1.3;
   }
 
-  /* Phone and e-mail wrap as whole items (never "·" at a line end); the separator shows only on one line. */
   .final-cta__alt {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: baseline;
-    column-gap: 1em;
     margin: var(--gap-m) 0 0;
     font-weight: 600;
-  }
-
-  .final-cta__sep {
-    display: none;
-  }
-
-  /* Inline links still get a ≥ 44px tap height. */
-  .final-cta__alt a {
-    display: inline-block;
-    padding-block: 12px;
-    overflow-wrap: anywhere;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
-
-  @media (min-width: 640px) {
-    .final-cta__sep {
-      display: inline;
-    }
   }
 
   /* ---------- Offer banner (DESIGN §7): navy text on the orange band, end date always visible ---------- */
