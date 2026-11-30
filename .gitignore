@@ -25,3 +25,8 @@ pnpm-debug.log*
 
 PLANO-ESTRUTURA-SITE.md
 .local
+
+# Claude Code: personal skills and settings (launch.json stays tracked)
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json
