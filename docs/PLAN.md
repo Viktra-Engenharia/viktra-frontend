@@ -41,17 +41,17 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 
 | # | Step | Status | Notes |
 |---|---|---|---|
-| W1 | `SiteLayout` shell (header/nav, Footer, `CtaBand`) | | |
-| W2 | SEO kit: `JsonLd.astro`, breadcrumbs, BaseLayout → `Seo.astro` (dist diff), sitemap filter | | |
+| W1 | `SiteLayout` shell (header/nav, Footer, `CtaBand`) | ✅ | |
+| W2 | SEO kit: `JsonLd.astro`, breadcrumbs, BaseLayout → `Seo.astro` (dist diff), sitemap filter | ✅ | |
 | W3 | Landing moved to `/energia-solar-sao-carlos/`, placeholder home | ✅ | |
-| W4 | Service content (`src/content/servicos/*.md`) + schema | | |
-| W5 | Serviços index + detail pages | | |
-| W6 | Sobre | | |
-| W7 | Obras index + detail (authorized only) | | |
-| W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | | |
-| W9 | Contato | | |
-| W10 | Home (reference `index.html`) | | |
-| W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | | |
+| W4 | Service content (`src/content/servicos/*.md`) + schema | ✅ | |
+| W5 | Serviços index + detail pages | ✅ | |
+| W6 | Sobre | ✅ | |
+| W7 | Obras index + detail (authorized only) | ✅ | |
+| W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | ✅ | |
+| W9 | Contato | ✅ | |
+| W10 | Home (reference `index.html`) | ✅ | |
+| W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | ✅ automated | 1 h1 per page, valid JSON-LD, no broken links, no overflow at 375/1440. Lighthouse not re-run; sitemap still lists empty noindex /obras/ and /blog/ |
 | — | 301 redirects from the old site (`public/_redirects`, Cloudflare) | | Needs old URL list |
 
 ## Risks
