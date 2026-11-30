@@ -51,7 +51,7 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 | W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | ✅ | |
 | W9 | Contato | ✅ | |
 | W10 | Home (reference `index.html`) | ✅ | |
-| W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | ✅ automated | 1 h1 per page, valid JSON-LD, no broken links, no overflow at 375/1440. Lighthouse not re-run; sitemap still lists empty noindex /obras/ and /blog/ |
+| W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | ✅ automated | 1 h1 per page, valid JSON-LD, no broken links, no overflow at 375/1440. Lighthouse mobile 100/100/100/69 on /, sobre, servicos/energia-solar, blog, contato (SEO = intended noindex), LCP 1.4–1.9s, CLS 0. Empty sections left out of the sitemap |
 | — | 301 redirects from the old site (`public/_redirects`, Cloudflare) | | Needs old URL list |
 
 ## Risks
