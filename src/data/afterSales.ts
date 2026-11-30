@@ -11,9 +11,12 @@ export const afterSalesTiles: AfterSalesTile[] = [
   { title: 'Suporte', items: ['Central de dúvidas'] },
 ];
 
-// TODO(conteudo): garantias reais (equipamentos e instalação) com prazos; o bloco "Garantia" só aparece
-// em produção quando esta lista tiver itens confirmados.
-export const warranties: { label: string; term: string }[] = [];
+// Confirmed 2026-11-30 (same terms as the "Qual é a garantia?" FAQ answer); keep both in sync.
+export const warranties: { label: string; term: string }[] = [
+  { label: 'Painéis', term: '15 anos de produto e 30 anos de desempenho' },
+  { label: 'Microinversor', term: '12 anos' },
+  { label: 'Instalação Viktra', term: '1 ano' },
+];
 
 /** Secondary services, shown in the small "também fazemos" row. */
 export const otherServices: { label: string; detail: string }[] = [
