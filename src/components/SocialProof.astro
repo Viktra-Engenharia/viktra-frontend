@@ -1,0 +1,458 @@
+---
+import { Image } from 'astro:assets';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { getPublishableProjects } from '../data/projects';
+import { getPublishableTestimonials } from '../data/testimonials';
+import { getWhatsAppCtaUrl } from '../data/site';
+
+// Only real content renders. The page shows this section in production only when one of these lists
+// has items (see index.astro); the TODO slots below exist in dev only.
+const projects = getPublishableProjects().slice(0, 6);
+const testimonials = getPublishableTestimonials();
+const showTodoSlots = import.meta.env.DEV;
+
+const whatsappUrl = getWhatsAppCtaUrl('social-proof');
+const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const money = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  maximumFractionDigits: 0,
+});
+---
+
+<section class="proof band--paper" id="obras" aria-labelledby="proof-title">
+  <div class="container">
+    <header class="proof__head">
+      <div>
+        <p class="eyebrow eyebrow--index proof__eyebrow">03 / Obras</p>
+        <h2 class="display proof__title" id="proof-title">
+          Obras <span class="hl">entregues</span>
+        </h2>
+      </div>
+      <p class="proof__intro">
+        Telhados de clientes da Viktra, com a potência instalada em cada um.
+      </p>
+    </header>
+
+    {
+      projects.length > 0 ? (
+        <ul class="proof__tiles">
+          {projects.map((project) => (
+            <li class="proof__tile">
+              <Image
+                class="proof__photo"
+                src={project.photo}
+                alt={project.photoAlt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 960px) 58vw, 92vw"
+                loading="lazy"
+              />
+              <p class="proof__chip">{decimal.format(project.powerKwp)} kWp</p>
+              <div class="proof__info">
+                <p class="eyebrow proof__meta">
+                  {[project.city, project.state, project.segment].filter(Boolean).join(' · ')}
+                </p>
+                <h3 class="proof__tile-title">{project.title}</h3>
+                {project.monthlySavings !== undefined && (
+                  <p class="proof__savings">
+                    Economia declarada: {money.format(project.monthlySavings)}/mês
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        showTodoSlots && (
+          <ul class="proof__tiles" aria-label="Espaços reservados para obras">
+            {[1, 2, 3].map(() => (
+              <li class="proof__tile proof__tile--todo">
+                <p class="proof__todo">TODO(conteudo): obra real</p>
+                <p class="proof__todo-detail">Título, cidade, kWp, economia declarada e foto autorizada</p>
+              </li>
+            ))}
+          </ul>
+        )
+      )
+    }
+  </div>
+
+  {
+    (testimonials.length > 0 || showTodoSlots) && (
+      <div class="proof__voices">
+        <div class="container">
+          <h3 class="visually-hidden">Depoimentos de clientes</h3>
+          <div class="proof__track" role="region" aria-label="Depoimentos de clientes" tabindex="0">
+            {testimonials.length > 0
+              ? testimonials.map((testimonial) => (
+                  <figure class="proof__card">
+                    <blockquote class="proof__quote">
+                      <p>{testimonial.quote}</p>
+                    </blockquote>
+                    <figcaption class="proof__author">
+                      <span class="proof__name">{testimonial.name}</span>
+                      <span class="proof__city">{testimonial.city}</span>
+                    </figcaption>
+                  </figure>
+                ))
+              : [1, 2, 3].map(() => (
+                  <div class="proof__card proof__card--todo">
+                    <p class="proof__todo">TODO(conteudo): depoimento autorizado</p>
+                    <p class="proof__todo-detail">Nome, cidade e texto com autorização de uso</p>
+                  </div>
+                ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="container proof__actions">
+    <a
+      class="btn btn--whatsapp"
+      href={whatsappUrl}
+      data-track="whatsapp_click"
+      data-track-location="social-proof"
+    >
+      <WhatsAppIcon />
+      Quero um orçamento como esses
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Paper follows paper ("Como funciona"): a full-width navy rule marks the start of the section. */
+  .proof {
+    padding-block: var(--space-section);
+    border-top: 4px solid var(--c-navy);
+  }
+
+  .proof__head {
+    display: grid;
+    gap: var(--gap-m);
+    margin-bottom: var(--gap-l);
+  }
+
+  .proof__eyebrow {
+    margin: 0 0 var(--gap-m);
+  }
+
+  .proof__title {
+    color: var(--c-navy);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-display-accents);
+    overflow-wrap: anywhere;
+  }
+
+  .proof__intro {
+    max-width: 34em;
+    margin: 0;
+    font-size: var(--fs-lead);
+  }
+
+  /* ---------- Project tiles ---------- */
+
+  /* 4px gap: tiles touch like panels (DESIGN §6). */
+  .proof__tiles {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .proof__tile {
+    position: relative;
+    display: grid;
+    min-height: 0;
+    /* min-height keeps a two-line caption clear of the kWp chip on narrow phones. */
+    min-height: 15rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    align-content: end;
+    background-color: var(--c-navy);
+  }
+
+  .proof__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .proof__tile:hover .proof__photo {
+    transform: scale(1.05);
+  }
+
+  /* The only gradient allowed (DESIGN §11): navy at the bottom so the caption is legible. */
+  .proof__tile:not(.proof__tile--todo)::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, transparent, var(--c-navy) 85%);
+    pointer-events: none;
+  }
+
+  .proof__chip {
+    position: absolute;
+    z-index: 1;
+    top: var(--gap-m);
+    right: var(--gap-m);
+    margin: 0;
+    padding: 4px 12px;
+    background-color: var(--c-orange);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .proof__info {
+    position: relative;
+    z-index: 1;
+    padding: var(--gap-m);
+    color: var(--c-paper);
+  }
+
+  .proof__meta {
+    margin: 0 0 var(--gap-s);
+    color: var(--c-orange);
+    letter-spacing: 0.14em;
+  }
+
+  .proof__tile-title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    /* Step-style title: 1.15 keeps Ç/Ã/Ê clear of the next line. */
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .proof__savings {
+    margin: var(--gap-s) 0 0;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
+  }
+
+  /* ---------- Dev-only TODO slots (never in the production build) ---------- */
+
+  .proof__tile--todo,
+  .proof__card--todo {
+    align-content: center;
+    padding: var(--gap-m);
+    border: 2px dashed var(--c-muted);
+    background-color: transparent;
+    color: var(--c-muted);
+  }
+
+  .proof__todo {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .proof__todo-detail {
+    margin: var(--gap-s) 0 0;
+    font-size: var(--fs-small);
+  }
+
+  /* ---------- Testimonials ---------- */
+
+  .proof__voices {
+    margin-top: var(--gap-l);
+    padding-block: var(--gap-l);
+    background-color: var(--c-white);
+  }
+
+  /* Swipe row with CSS scroll-snap, no JS. Focusable so keyboard users can scroll it. */
+  .proof__track {
+    display: grid;
+    grid-auto-columns: 85%;
+    grid-auto-flow: column;
+    gap: var(--gap-m);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+
+  .proof__track:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .proof__card {
+    display: grid;
+    margin: 0;
+    padding: var(--gap-m) var(--gap-m) var(--gap-m) calc(var(--gap-m) + 4px);
+    border-left: 6px solid var(--c-orange);
+    background-color: var(--c-paper);
+    align-content: space-between;
+    gap: var(--gap-m);
+    scroll-snap-align: start;
+  }
+
+  .proof__card--todo {
+    border-left: 6px solid var(--c-orange);
+  }
+
+  .proof__quote {
+    margin: 0;
+    color: var(--c-ink);
+    font-weight: 500;
+  }
+
+  .proof__quote p {
+    margin: 0;
+  }
+
+  .proof__author {
+    display: grid;
+    font-family: var(--f-display);
+    text-transform: uppercase;
+  }
+
+  .proof__name {
+    color: var(--c-navy);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .proof__city {
+    color: var(--c-muted);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  /* ---------- CTA ---------- */
+
+  .proof__actions {
+    margin-top: var(--gap-l);
+  }
+
+  .proof__actions .btn--whatsapp {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .proof__actions .btn--whatsapp {
+      width: auto;
+    }
+
+    .proof__track {
+      grid-auto-columns: calc((100% - var(--gap-m)) / 2);
+    }
+
+    /* Tablets: the first tile full width, the rest in pairs, so the stack doesn't get too tall. */
+    .proof__tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .proof__tile:first-child,
+    .proof__tile:nth-child(2):last-child {
+      grid-column: span 2;
+    }
+
+    .proof__tile:first-child {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  @media (min-width: 960px) {
+    /* Header, tiles, testimonials and CTA aim at one desktop screen (sections are 100svh). */
+    .proof {
+      padding-block: var(--gap-xl);
+    }
+
+    .proof__head {
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--gap-l);
+      align-items: end;
+    }
+
+    .proof__title {
+      font-size: var(--fs-h2-sm);
+    }
+
+    /* Asymmetric 12-column grid (DESIGN §6): one tall 7-column tile, the rest smaller. */
+    .proof__tiles {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: clamp(168px, 19svh, 230px);
+    }
+
+    .proof__tile {
+      grid-column: span 4;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+
+    /* Smaller tiles get a smaller caption so it stays clear of the chip. */
+    .proof__tile:not(:first-child) .proof__tile-title {
+      font-size: 1.35rem;
+    }
+
+    .proof__tile:not(:first-child) .proof__info {
+      padding-block: var(--gap-s) 12px;
+    }
+
+    .proof__voices {
+      margin-top: var(--gap-m);
+      padding-block: var(--gap-m);
+    }
+
+    .proof__tile:nth-child(1) {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+
+    .proof__tile:nth-child(2),
+    .proof__tile:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    /* Two projects: the second fills the column next to the tall one. */
+    .proof__tile:nth-child(2):last-child {
+      grid-row: span 2;
+    }
+
+    .proof__tile:only-child {
+      grid-column: span 12;
+    }
+
+    .proof__track {
+      grid-auto-columns: calc((100% - 2 * var(--gap-m)) / 3);
+    }
+
+    .proof__card {
+      padding: var(--gap-m) var(--gap-l);
+    }
+
+    /* Narrow desktop columns: small text, as in "Como funciona". */
+    .proof__quote {
+      font-size: var(--fs-small);
+    }
+
+    .proof__actions {
+      margin-top: var(--gap-m);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proof__photo {
+      transition: none;
+    }
+
+    .proof__tile:hover .proof__photo {
+      transform: none;
+    }
+  }
+</style>
