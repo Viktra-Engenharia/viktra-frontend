@@ -141,6 +141,16 @@ a {
   margin-inline: auto;
 }
 
+/* Every landing section fills at least one screen, content centred vertically (decision 2026-11-30).
+   min-height, not height: longer sections (calculator, FAQ) grow instead of clipping.
+   svh = small viewport height, stable under mobile and in-app browser toolbars. */
+main > section {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+}
+
 /* ---------- Bands: background + the colours that must change with it ---------- */
 
 .band--paper {
@@ -231,19 +241,14 @@ a {
 }
 
 /* On orange: navy word on a skewed paper slab (white/paper text on orange fails contrast). */
+/* The slab is the word's own background cut into a parallelogram (no pseudo element), so it moves and
+   clips together with the text in reveal animations. */
 .hl-slab {
-  position: relative;
-  z-index: 0;
-  color: var(--c-navy);
-}
-
-.hl-slab::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0.04em -0.12em 0.02em;
+  display: inline-block;
+  padding: 0.04em 0.2em 0;
   background-color: var(--c-paper);
-  transform: skewX(-12deg);
+  color: var(--c-navy);
+  clip-path: polygon(0.14em 0, 100% 0, calc(100% - 0.14em) 100%, 0 100%);
 }
 
 /* Decorative/duplicated words and numerals only: outlined text fails contrast. */
@@ -360,6 +365,16 @@ a {
 .band--orange .btn--whatsapp:hover,
 .btn--navy:hover {
   background-color: var(--c-ink);
+}
+
+/* Secondary action on orange bands (e.g. "Simular" next to WhatsApp): paper fill, navy text. */
+.btn--paper {
+  background-color: var(--c-paper);
+  color: var(--c-navy);
+}
+
+.btn--paper:hover {
+  background-color: var(--c-white);
 }
 
 .visually-hidden {
