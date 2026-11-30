@@ -1,8 +1,7 @@
 ---
-// Landing nav: logo + WhatsApp only (no menu links competing with the CTA). Sits over the orange hero.
+// Landing nav: logo only (no menu links competing with the CTA). Sits over the orange hero.
 import logoUrl from '../assets/logo/white-logo-no-triangle.svg?url';
-import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { getWhatsAppCtaUrl, site } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <header class="nav">
@@ -31,28 +30,10 @@ import { getWhatsAppCtaUrl, site } from '../data/site';
     height: 18px;
   }
 
-  /* Compact so logo + button fit at 320px. */
-  .nav__cta {
-    min-height: 44px;
-    padding: 0.5rem calc(1rem + var(--slant)) 0.5rem 1rem;
-    gap: 0.5rem;
-    font-size: 0.95rem;
-    letter-spacing: 0.06em;
-  }
-
-  .nav__cta:hover {
-    padding-right: calc(1.5rem + var(--slant));
-  }
-
   @media (min-width: 390px) {
     .nav__logo {
       height: 22px;
     }
-  }
-
-  .nav__cta :global(.whatsapp-icon) {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   @media (min-width: 960px) {
