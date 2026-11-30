@@ -31,8 +31,8 @@ export const site = {
   areaServed: ['São Paulo (SP)', 'Goiás (GO)'],
   // TODO(conteudo): confirmar a abrangência antes de publicar esta afirmação.
   coverageStatement: '2 estados + de 20 cidades e sempre expandindo',
-  // TODO(conteudo): ano de início das atividades (para "X anos de mercado"); null = não exibir.
-  foundedYear: null as number | null,
+  // Year Viktra started operating (confirmed 2026-11-30); null = not shown.
+  foundedYear: 2021 as number | null,
   // TODO(conteudo): horário de atendimento, ex. "Seg. a sex., 8h às 18h"; null = não exibir.
   openingHours: null as string | null,
   // TODO(conteudo): prazo real de resposta no WhatsApp, ex. "1 hora útil"; null = não exibir.
