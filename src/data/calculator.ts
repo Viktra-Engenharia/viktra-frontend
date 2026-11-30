@@ -65,14 +65,6 @@ export const calculatorConfig: CalculatorConfig = {
       tariffPerKwh: 0.95,
       peakSunHours: 5.0,
     },
-    {
-      id: 'go',
-      label: 'Goiás',
-      state: 'GO',
-      utility: 'TODO(conteudo): distribuidora',
-      tariffPerKwh: 0.95,
-      peakSunHours: 5.3,
-    },
   ],
   connectionTypes: {
     mono: { label: 'Monofásica', availabilityKwh: 30 },
