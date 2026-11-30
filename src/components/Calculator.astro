@@ -287,7 +287,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
   .calculator__title {
     color: var(--c-navy);
     font-size: var(--fs-h2);
-    /* Wraps to 3 lines on phones with "VOCÊ" on line 2: the accent needs room. */
+    /* Room for the Ê of "VOCÊ" and for the Q's tail over the next line, at every width. */
     line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
   }
@@ -611,7 +611,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     /* Two lines here, "VOCÊ" on the first, so the tight display leading is safe. */
     .calculator__title {
       font-size: var(--fs-h2-sm);
-      line-height: var(--lh-display);
     }
 
     .calculator__form {

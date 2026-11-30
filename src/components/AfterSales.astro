@@ -144,6 +144,8 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
   .after-sales__title {
     color: var(--c-paper);
     font-size: var(--fs-h2);
+    /* At 0.9 the comma after "INSTALOU" runs into the caps of the next line. */
+    line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
   }
 
