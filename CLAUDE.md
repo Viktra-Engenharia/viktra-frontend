@@ -26,6 +26,7 @@
 - No sticky WhatsApp bar on mobile (removed 2026-11-26); in-page CTAs only.
 - Confirmed 2026-11-30: "mais de 150 projetos concluídos", founded in 2021 (`site.foundedYear`), and the founder photos (Andrey, Ricardo) may be published.
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
+- FAQ answers in `faq.ts` confirmed true as written (2026-11-30), incl. the Fio B mention in "A conta de luz vai zerar?", free site visit, credit line, 30–45 day lead time and warranty terms.
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
 - Domain/hosting: _(TBD — Cloudflare Pages or Netlify)_
