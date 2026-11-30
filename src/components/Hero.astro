@@ -14,7 +14,8 @@ import { getWhatsAppCtaUrl } from '../data/site';
       <h1 class="display hero__title" id="hero-title">
         <span class="hero__line"><span>Reduza sua</span></span>
         <span class="hero__line"><span>conta de <span class="hl-slab">luz</span></span></span>
-        <span class="hero__line"><span>com energia solar.</span></span>
+        <span class="hero__line"><span>com energia</span></span>
+        <span class="hero__line"><span>solar.</span></span>
       </h1>
     </div>
 
@@ -73,7 +74,8 @@ import { getWhatsAppCtaUrl } from '../data/site';
   }
 
   .hero__title {
-    font-size: var(--fs-hero);
+    /* 13vw keeps "CONTA DE LUZ" on one line at 320px (the token's 3.2rem floor wraps it). */
+    font-size: min(var(--fs-hero), 13vw);
     /* Long words ("ENERGIA") must never overflow at 320px. */
     overflow-wrap: anywhere;
   }
@@ -100,6 +102,10 @@ import { getWhatsAppCtaUrl } from '../data/site';
 
   .hero__line:nth-child(3) > span {
     animation-delay: 0.25s;
+  }
+
+  .hero__line:nth-child(4) > span {
+    animation-delay: 0.35s;
   }
 
   /* Photo comes after the CTA on mobile, so it is dropped there (lazy: never downloaded while hidden). */
@@ -162,10 +168,11 @@ import { getWhatsAppCtaUrl } from '../data/site';
       align-items: end;
     }
 
-    /* The benefit headline is longer than the reference's slogan: size it so each line fits its column
-       ("COM ENERGIA SOLAR." is the longest) and the CTA stays above the fold at 1440×900. */
+    /* Four short lines (longest: "CONTA DE LUZ", ~6.2em) let the headline fill its column like the
+       reference's slogan, instead of one long line capping it at ~80px. */
+    /* svh term: on short laptop screens (1280×720) the headline shrinks so the CTA stays above the fold. */
     .hero__title {
-      font-size: clamp(3.2rem, 5.6vw, 6rem);
+      font-size: clamp(3.2rem, min(8.4vw, 13svh), 8rem);
     }
 
     .hero__photo {
@@ -173,15 +180,17 @@ import { getWhatsAppCtaUrl } from '../data/site';
       width: 100%;
       height: auto;
       aspect-ratio: 5 / 4;
+      /* The photo sets the side column's height: cap it so the CTA fits short screens. */
+      max-height: 32svh;
       margin-bottom: 26px;
       object-fit: cover;
       clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
       animation: hero-photo 1.1s 0.5s var(--ease-out) both;
     }
 
+    /* Stacked buttons share the widest one's width. */
     .hero__actions {
-      grid-template-columns: 1fr;
-      justify-items: start;
+      grid-template-columns: max-content;
     }
 
     @keyframes hero-photo {
