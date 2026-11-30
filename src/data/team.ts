@@ -5,7 +5,7 @@ import ricardoImage from '../assets/images/founder-ricardo.png';
 export interface Founder {
   name: string;
   role: string;
-  /** Photo only with the person's authorization; remove to show the text alone. */
+  /** Photo only with the person's authorization (both founders confirmed 2026-11-30). */
   photo?: ImageMetadata;
 }
 
