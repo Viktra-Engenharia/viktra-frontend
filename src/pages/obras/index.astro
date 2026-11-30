@@ -21,7 +21,7 @@ const empty = obras.length === 0;
   noindex={empty}
 >
   <div class="obras-page">
-    <div class="obras band--paper">
+    <div class="obras page-head band--paper">
       <div class="container obras__inner">
         <Breadcrumbs
           items={[
@@ -29,13 +29,15 @@ const empty = obras.length === 0;
             { name: 'Obras', path: '/obras/' },
           ]}
         />
-        <h1 class="obras__title display">Obras <span class="obras__hl">entregues</span></h1>
+        <h1 class="display page-title">Obras <span class="hl">entregues</span></h1>
         {
           empty ? (
-            <p class="obras__empty">
-              Estamos reunindo as obras com autorização dos clientes para mostrar aqui. Enquanto isso, fale com a
-              equipe pelo WhatsApp e peça referências de instalações na sua região.
-            </p>
+            <div class="empty-state">
+              <p>
+                Estamos reunindo as obras com autorização dos clientes para mostrar aqui. Enquanto isso, fale com a
+                equipe pelo WhatsApp e peça referências de instalações na sua região.
+              </p>
+            </div>
           ) : (
             <div class="obras__grid">
               {obras.map((obra) => (
@@ -55,28 +57,9 @@ const empty = obras.length === 0;
 </SiteLayout>
 
 <style>
-  .obras {
-    padding-block: var(--space-7) var(--space-section);
-  }
-
   .obras__inner {
     display: grid;
     gap: var(--gap-l);
-  }
-
-  .obras__title {
-    font-size: var(--fs-h2);
-    color: var(--c-navy);
-  }
-
-  .obras__hl {
-    color: var(--hl-color);
-  }
-
-  .obras__empty {
-    max-width: 38em;
-    margin: 0;
-    font-size: var(--fs-lead);
   }
 
   .obras__grid {

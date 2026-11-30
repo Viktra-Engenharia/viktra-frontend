@@ -113,8 +113,8 @@ const currentPath = Astro.url.pathname;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-3);
+    gap: var(--gap-m);
+    padding-block: var(--gap-m);
   }
 
   .site-header__brand {
@@ -132,7 +132,7 @@ const currentPath = Astro.url.pathname;
     display: none;
     min-width: 44px;
     min-height: 44px;
-    padding: 0 var(--space-4);
+    padding: 0 var(--gap-m);
     border: 2px solid var(--c-navy);
     background: transparent;
     color: var(--c-navy);
@@ -157,7 +157,7 @@ const currentPath = Astro.url.pathname;
   }
 
   .site-nav__list {
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--gap-m);
     padding: 0;
     list-style: none;
   }
@@ -175,22 +175,16 @@ const currentPath = Astro.url.pathname;
     text-transform: uppercase;
   }
 
+  .site-nav__link:hover,
   .site-nav__link[aria-current='page'] {
     text-decoration: underline;
-    text-decoration-color: var(--c-orange);
+    text-decoration-color: var(--c-navy);
     text-decoration-thickness: 3px;
     text-underline-offset: 6px;
   }
 
   .site-nav__cta {
     width: 100%;
-  }
-
-  .site-nav__link:focus-visible,
-  .site-header__brand:focus-visible,
-  .site-header__toggle:focus-visible {
-    outline: 3px solid var(--c-navy);
-    outline-offset: 3px;
   }
 
   @media (min-width: 960px) {

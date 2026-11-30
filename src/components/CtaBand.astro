@@ -15,7 +15,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
 <section class="cta-band band--orange cut-top-notch">
   <div class="container cta-band__inner">
-    <Heading class="cta-band__title">{title}</Heading>
+    <Heading class="display cta-band__title">{title}</Heading>
     {text && <p class="cta-band__text">{text}</p>}
     <a
       class="btn btn--whatsapp cta-band__button"
@@ -42,13 +42,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
   }
 
   .cta-band__title {
-    max-width: 20ch;
-    margin: 0;
-    font-family: var(--f-display);
+    max-width: 22ch;
     font-size: var(--fs-h2-sm);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
+    line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
   }
 

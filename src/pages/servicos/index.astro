@@ -21,12 +21,12 @@ const crumbs = [
   canonical="/servicos/"
 >
   <div class="svc-index">
-    <header class="svc-head band--paper">
-      <div class="container svc-head__inner">
+    <header class="page-head band--paper">
+      <div class="container">
         <Breadcrumbs items={crumbs} />
         <p class="eyebrow eyebrow--index">O que fazemos</p>
-        <h1 class="display svc-head__title">Serviços e <span class="hl">produtos</span></h1>
-        <p class="svc-head__intro">
+        <h1 class="display page-title">Serviços e <span class="hl">produtos</span></h1>
+        <p class="page-lead">
           Da instalação de energia solar às baterias, passando pela parte elétrica e pelo pós-venda: veja o que a
           Viktra faz e escolha por onde começar.
         </p>
@@ -48,29 +48,6 @@ const crumbs = [
 </SiteLayout>
 
 <style>
-  .svc-head {
-    padding-block: var(--gap-l) var(--space-section);
-  }
-
-  .svc-head__inner {
-    display: grid;
-    gap: var(--gap-m);
-    justify-items: start;
-  }
-
-  .svc-head__title {
-    color: var(--c-navy);
-    font-size: var(--fs-h2-sm);
-    line-height: var(--lh-display-accents);
-    overflow-wrap: anywhere;
-  }
-
-  .svc-head__intro {
-    max-width: 38em;
-    margin: 0;
-    font-size: var(--fs-lead);
-  }
-
   .svc-list {
     padding-block: var(--space-section);
   }

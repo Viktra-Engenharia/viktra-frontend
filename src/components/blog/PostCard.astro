@@ -77,14 +77,14 @@ const minutes = readingTime(post.body);
     display: block;
     width: 100%;
     height: 100%;
-    background: linear-gradient(var(--c-navy), var(--c-navy-2));
+    background-color: var(--c-navy);
   }
 
   .post-card__body {
     display: grid;
     align-content: start;
     gap: var(--gap-s);
-    padding: var(--space-5);
+    padding: var(--gap-l) var(--gap-m);
   }
 
   .post-card__eyebrow {
@@ -95,9 +95,9 @@ const minutes = readingTime(post.body);
   .post-card__title {
     margin: 0;
     font-family: var(--f-display);
-    font-size: var(--text-xl);
+    font-size: var(--fs-h3);
     font-weight: 700;
-    line-height: 1.05;
+    line-height: var(--lh-display-accents);
     text-transform: uppercase;
     overflow-wrap: anywhere;
   }
@@ -130,11 +130,11 @@ const minutes = readingTime(post.body);
 
     .post-card--featured .post-card__body {
       align-content: center;
-      padding: var(--space-7);
+      padding: var(--gap-xl);
     }
 
     .post-card--featured .post-card__title {
-      font-size: var(--text-2xl);
+      font-size: var(--fs-h2-sm);
     }
   }
 

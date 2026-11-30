@@ -36,7 +36,7 @@ const specs = [
   noindex={!publishable}
 >
   <div class="obras-page">
-    <div class="obra band--paper">
+    <div class="obra page-head band--paper">
       <div class="container obra__inner">
         <Breadcrumbs
           items={[
@@ -45,7 +45,7 @@ const specs = [
             { name: titulo, path: `/obras/${obra.id}/` },
           ]}
         />
-        <h1 class="obra__title display">{titulo}</h1>
+        <h1 class="display page-title">{titulo}</h1>
         {draft && <p class="obra__draft">Rascunho: visível só em dev, não é publicado.</p>}
 
         {
@@ -117,25 +117,15 @@ const specs = [
 </SiteLayout>
 
 <style>
-  .obra {
-    padding-block: var(--space-7) var(--space-section);
-  }
-
   .obra__inner {
     display: grid;
     gap: var(--gap-l);
   }
 
-  .obra__title {
-    font-size: var(--fs-h2-sm);
-    color: var(--c-navy);
-    overflow-wrap: anywhere;
-  }
-
   .obra__draft {
     margin: 0;
     color: var(--c-muted);
-    font-size: var(--text-sm);
+    font-size: var(--fs-small);
   }
 
   .obra__hero {
@@ -151,7 +141,7 @@ const specs = [
     place-items: center;
     background-color: var(--c-navy);
     color: var(--c-muted-dark);
-    font-size: var(--text-sm);
+    font-size: var(--fs-small);
   }
 
   .obra__specs {
@@ -165,8 +155,8 @@ const specs = [
 
   .obra__spec {
     display: grid;
-    gap: var(--space-1);
-    padding: var(--space-4);
+    gap: var(--gap-s);
+    padding: var(--gap-m);
     background-color: var(--c-navy);
     color: var(--c-paper);
   }
@@ -175,13 +165,14 @@ const specs = [
     color: var(--c-orange);
     font-family: var(--f-display);
     font-size: var(--fs-eyebrow);
-    letter-spacing: 0.1em;
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
     text-transform: uppercase;
   }
 
   .obra__spec-value {
     font-family: var(--f-display);
-    font-size: var(--text-lg);
+    font-size: var(--fs-lead);
     font-weight: 700;
   }
 
@@ -200,7 +191,7 @@ const specs = [
 
   .obra__quote {
     margin: 0;
-    padding: var(--space-5);
+    padding: var(--gap-l) var(--gap-m);
     border-left: 6px solid var(--c-orange);
     background-color: var(--c-white);
   }
@@ -215,10 +206,10 @@ const specs = [
   }
 
   .obra__quote figcaption {
-    margin-top: var(--space-3);
+    margin-top: var(--gap-m);
     font-family: var(--f-display);
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--ls-button);
     text-transform: uppercase;
   }
 
