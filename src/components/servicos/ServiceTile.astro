@@ -1,36 +1,24 @@
 ---
 interface Props {
   id: string;
-  index: number;
   titulo: string;
   resumo: string;
-  itens: string[];
 }
 
-const { id, index, titulo, resumo, itens } = Astro.props;
-const number = String(index + 1).padStart(2, '0');
+const { id, titulo, resumo } = Astro.props;
 const headingId = `servico-${id}`;
 ---
 
 <section class="svc-tile" aria-labelledby={headingId}>
-  <span class="svc-tile__num outline-text" data-text={number} aria-hidden="true"></span>
   <h2 class="svc-tile__title" id={headingId}>{titulo}</h2>
   <p class="svc-tile__text">{resumo}</p>
-  {
-    itens.length > 0 && (
-      <ul class="svc-tile__list">
-        {itens.map((item) => (
-          <li>{item}</li>
-        ))}
-      </ul>
-    )
-  }
-  <a class="link-arrow link-arrow--on-dark svc-tile__link" href={`/servicos/${id}/`}>
+  <a class="link-arrow svc-tile__link" href={`/servicos/${id}/`}>
     Saiba mais<span class="visually-hidden"> sobre {titulo}</span>
   </a>
 </section>
 
 <style>
+  /* Neighbouring tiles alternate: navy-2 (odd) and paper (even), so each one reads as its own block. */
   .svc-tile {
     display: flex;
     flex-direction: column;
@@ -38,14 +26,6 @@ const headingId = `servico-${id}`;
     padding: var(--gap-l) var(--gap-m);
     background-color: var(--c-navy-2);
     color: var(--c-paper);
-  }
-
-  .svc-tile__num {
-    --outline-color: var(--c-orange);
-    font-family: var(--f-display);
-    font-size: var(--fs-stat);
-    font-weight: 700;
-    line-height: 1;
   }
 
   .svc-tile__title {
@@ -64,47 +44,43 @@ const headingId = `servico-${id}`;
     color: var(--c-muted-dark);
   }
 
-  .svc-tile__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .svc-tile__link {
+    color: var(--c-orange);
   }
 
-  .svc-tile__list li {
-    position: relative;
-    padding: var(--gap-s) 0 var(--gap-s) 2.25rem;
-    border-top: 1px solid var(--c-line-dark);
-    font-size: var(--fs-body);
+  .svc-tile__link:focus-visible {
+    outline-color: var(--c-orange);
   }
 
-  .svc-tile__list li::before {
-    content: "";
-    position: absolute;
-    top: calc(var(--gap-s) + 0.2em);
-    left: 0;
-    width: 1.5rem;
-    height: 1.25rem;
-    background-color: var(--c-orange);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  .svc-tile:nth-child(even) {
+    background-color: var(--c-paper);
+    color: var(--c-navy);
+  }
+
+  .svc-tile:nth-child(even) .svc-tile__text {
+    color: var(--c-ink);
+  }
+
+  .svc-tile:nth-child(even) .svc-tile__link {
+    color: var(--c-orange-ink);
+  }
+
+  .svc-tile:nth-child(even) .svc-tile__link:focus-visible {
+    outline-color: var(--c-navy);
   }
 
   @media (min-width: 960px) {
     .svc-tile {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
       grid-template-areas:
-        "num title list"
-        "num text list"
-        "num link list";
-      grid-template-rows: auto auto 1fr;
+        "title text"
+        "title link";
+      grid-template-rows: auto 1fr;
       align-items: start;
       column-gap: var(--gap-xl);
       row-gap: var(--gap-m);
       padding: var(--gap-xl);
-    }
-
-    .svc-tile__num {
-      grid-area: num;
     }
 
     .svc-tile__title {
@@ -113,10 +89,6 @@ const headingId = `servico-${id}`;
 
     .svc-tile__text {
       grid-area: text;
-    }
-
-    .svc-tile__list {
-      grid-area: list;
     }
 
     .svc-tile__link {

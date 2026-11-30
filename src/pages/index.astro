@@ -32,7 +32,7 @@ const posts = (await getPosts()).slice(0, 3);
 
 <SiteLayout
   title="Viktra | Energia solar em São Carlos, SP"
-  description="Projeto, instalação e pós-venda de energia solar, baterias e serviços elétricos em São Carlos e região. Peça seu orçamento pelo WhatsApp."
+  description="Instalação de painéis solares, carregador de carro elétrico e boiler em São Carlos e região. Peça seu orçamento pelo WhatsApp."
   canonical="/"
 >
   <JsonLd data={localBusiness()} />
@@ -105,8 +105,8 @@ const posts = (await getPosts()).slice(0, 3);
           <div class="container services__inner">
             <p class="eyebrow eyebrow--index">O que fazemos</p>
             <div class="services__list">
-              {services.map((service, index) => (
-                <ServiceTile id={service.id} index={index} {...service.data} />
+              {services.map((service) => (
+                <ServiceTile id={service.id} {...service.data} />
               ))}
             </div>
             <a class="btn btn--paper services__more" href="/servicos/">

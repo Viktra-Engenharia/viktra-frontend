@@ -16,8 +16,8 @@ const crumbs = [
 ---
 
 <SiteLayout
-  title="Serviços e produtos de energia solar | Viktra"
-  description="Energia solar, baterias, serviços elétricos e pós-venda em São Carlos e região. Conheça o que a Viktra instala e peça seu orçamento pelo WhatsApp."
+  title="Serviços de instalação | Viktra"
+  description="Instalação de painéis solares, carregador de carro elétrico e boiler em São Carlos e região. Conheça o que a Viktra instala e peça seu orçamento pelo WhatsApp."
   canonical="/servicos/"
 >
   <div class="svc-index">
@@ -25,17 +25,17 @@ const crumbs = [
       <div class="container">
         <Breadcrumbs items={crumbs} />
         <p class="eyebrow eyebrow--index">O que fazemos</p>
-        <h1 class="display page-title">Serviços e <span class="hl">produtos</span></h1>
+        <h1 class="display page-title">Nossos <span class="hl">serviços</span></h1>
         <p class="page-lead">
-          Da instalação de energia solar às baterias, passando pela parte elétrica e pelo pós-venda: veja o que a
-          Viktra faz e escolha por onde começar.
+          Instalação de painéis solares, de carregador de carro elétrico e de boiler: veja o que a Viktra faz e
+          escolha por onde começar.
         </p>
       </div>
     </header>
 
     <div class="svc-list band--navy">
       <div class="container svc-list__inner">
-        {services.map((service, index) => <ServiceTile id={service.id} index={index} {...service.data} />)}
+        {services.map((service) => <ServiceTile id={service.id} {...service.data} />)}
       </div>
     </div>
 
