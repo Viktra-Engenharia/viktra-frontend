@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
 import { founders } from '../data/team';
@@ -68,15 +69,29 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       <div class="after-sales__trust">
         <h3 class="eyebrow after-sales__label">Quem cuida do seu sistema</h3>
         <p class="after-sales__about">
-          Engenheiros mecatrônicos formados pela USP, com registro no CREA-SP nº {site.legal.creaSp}.
-          {site.foundedYear && <> Desde {site.foundedYear}.</>} Atendemos SP e GO.
+          Engenheiros mecatrônicos formados pela USP, com registro no CREA-SP nº {site.legal.creaSp} e
+          <strong>mais de 150 projetos concluídos</strong>.{site.foundedYear && <> Desde {site.foundedYear}.</>}
         </p>
         <ul class="after-sales__founders">
           {
             founders.map((founder) => (
-              <li>
-                <span class="after-sales__founder-name">{founder.name}</span>
-                <span class="after-sales__founder-role">{founder.role}</span>
+              <li class="after-sales__founder">
+                {founder.photo && (
+                  <Image
+                    class="after-sales__founder-photo"
+                    src={founder.photo}
+                    alt={`Foto de ${founder.name}`}
+                    width={64}
+                    height={64}
+                    densities={[1, 2]}
+                    format="webp"
+                    loading="lazy"
+                  />
+                )}
+                <span class="after-sales__founder-text">
+                  <span class="after-sales__founder-name">{founder.name}</span>
+                  <span class="after-sales__founder-role">{founder.role}</span>
+                </span>
               </li>
             ))
           }
@@ -285,7 +300,26 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     margin-top: 0;
   }
 
-  .after-sales__founders li,
+  .after-sales__about strong {
+    color: var(--c-orange);
+    font-weight: 600;
+  }
+
+  .after-sales__founder {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-m);
+  }
+
+  /* The portraits ship as circles with the brand ring baked in; the radius only trims their edge halo. */
+  .after-sales__founder-photo {
+    width: 4rem;
+    height: 4rem;
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .after-sales__founder-text,
   .after-sales__other-list li {
     display: grid;
   }
@@ -368,10 +402,27 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       margin-top: auto;
     }
 
-    /* Credibility | também fazemos | CTA in one row under the tiles. */
+    /* Credibility on the left; "também fazemos" with the CTA under it on the right. */
     .after-sales__foot {
-      grid-template-columns: 1.4fr 1fr auto;
-      align-items: end;
+      grid-template-areas:
+        "trust other"
+        "trust actions";
+      grid-template-columns: 1.4fr 1fr;
+      gap: var(--gap-m) var(--gap-l);
+      align-items: start;
+    }
+
+    .after-sales__trust {
+      grid-area: trust;
+    }
+
+    .after-sales__other {
+      grid-area: other;
+    }
+
+    .after-sales__actions {
+      grid-area: actions;
+      padding-left: var(--gap-l);
     }
 
     .after-sales__other {
