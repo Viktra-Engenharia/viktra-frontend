@@ -1,16 +1,12 @@
-/* Fonts: latin + latin-ext only (pt-BR), weights in use only. Oswald 700 is preloaded in the layouts. */
-@import "@fontsource/oswald/latin-500.css";
-@import "@fontsource/oswald/latin-ext-500.css";
-@import "@fontsource/oswald/latin-600.css";
-@import "@fontsource/oswald/latin-ext-600.css";
-@import "@fontsource/oswald/latin-700.css";
-@import "@fontsource/oswald/latin-ext-700.css";
-@import "@fontsource/montserrat/latin-400.css";
-@import "@fontsource/montserrat/latin-ext-400.css";
-@import "@fontsource/montserrat/latin-600.css";
-@import "@fontsource/montserrat/latin-ext-600.css";
-@import "@fontsource/montserrat/latin-700.css";
-@import "@fontsource/montserrat/latin-ext-700.css";
+/* Fonts: weights in use only. The per-weight files declare unicode-range, so pt-BR pages download only the
+   latin file (latin-ext loads only if a page uses it). The per-subset files (latin-700.css, …) have no
+   unicode-range and made browsers fetch both subsets. Oswald 700 latin is preloaded in the layouts. */
+@import "@fontsource/oswald/500.css";
+@import "@fontsource/oswald/600.css";
+@import "@fontsource/oswald/700.css";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/600.css";
+@import "@fontsource/montserrat/700.css";
 
 /* Design tokens: docs/design/DESIGN.md §2 ("Obra em campo"). Components never use raw hex values.
    Breakpoints (media queries can't read variables): 640 / 960 / 1240px, mobile-first. */
@@ -258,6 +254,12 @@ main > section {
 .outline-text {
   color: transparent;
   -webkit-text-stroke: 2px var(--outline-color, currentColor);
+}
+
+/* Purely decorative numerals: put the text in data-text on an empty, aria-hidden element. Generated content
+   is never read and is skipped by contrast checkers, which otherwise flag the transparent fill. */
+.outline-text[data-text]::before {
+  content: attr(data-text);
 }
 
 /* Inverted-triangle bullets (the logo's V). */
