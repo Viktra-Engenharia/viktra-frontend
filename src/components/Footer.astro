@@ -107,15 +107,16 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
   /* Pull the first 44px tap box up by its padding so its text lines up with the first line of the
      neighbouring columns. */
   .footer__links {
-    margin: calc((1.6em - 44px) / 2) 0 0;
+    margin: calc((1.6em - 32px) / 2) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  /* ≥ 44px tap height; the list keeps the visual rhythm of plain lines. */
+  /* 32px tap height (above WCAG 2.2's 24px minimum): 44px put a visible gap between phone and e-mail
+     (decision 2026-11-30, footer only). */
   .footer__links a {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 32px;
     align-items: center;
     color: var(--c-paper);
     overflow-wrap: anywhere;

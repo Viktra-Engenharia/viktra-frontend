@@ -28,6 +28,7 @@
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
 - FAQ answers in `faq.ts` confirmed true as written (2026-11-30), incl. the Fio B mention in "A conta de luz vai zerar?", free site visit, credit line, 30–45 day lead time and warranty terms.
 - The WhatsApp number is also the voice line (`tel:` ok); "proposta sem compromisso" may be promised (2026-11-30).
+- Footer phone/e-mail links use 32px tap boxes (exception to the 44px rule, to keep them close together) (2026-11-30).
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
 - Full landing (2026-11-30, local preview): 99/100/100/69 (SEO only `noindex` while `allowIndexing` is false), LCP 2.0s, CLS 0.012.
