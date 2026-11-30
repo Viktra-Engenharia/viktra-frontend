@@ -1,0 +1,341 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import teamImage from '../assets/images/team-viktra.png';
+import { founders } from '../data/team';
+import { site } from '../data/site';
+import { localBusiness } from '../lib/schema';
+
+const title = 'Sobre a Viktra | Engenharia solar em São Carlos';
+const description =
+  'Conheça a Viktra: engenheiros mecatrônicos formados pela USP, registro no CREA-SP e mais de 150 projetos concluídos em energia solar.';
+
+// Values ship only with confirmed copy; until then the slot exists in dev only.
+const showTodoSlots = import.meta.env.DEV;
+---
+
+<SiteLayout title={title} description={description}>
+  <section class="about-hero band--paper" aria-labelledby="about-title">
+    <div class="container about-hero__inner">
+      <Breadcrumbs
+        items={[
+          { name: 'Início', path: '/' },
+          { name: 'Sobre', path: '/sobre/' },
+        ]}
+      />
+      <div class="about-hero__grid">
+        <Picture
+          class="about-hero__photo photo-slant"
+          src={teamImage}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[360, 515]}
+          sizes="(min-width: 960px) 46vw, 92vw"
+          alt="Seis integrantes da equipe Viktra, de uniforme, lado a lado"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="about-hero__text">
+          <p class="eyebrow eyebrow--index">Sobre nós</p>
+          <h1 class="display about-hero__title" id="about-title">
+            Engenharia solar em <span class="hl">São Carlos</span>
+          </h1>
+          <p class="about-hero__lead">{site.slogan}.</p>
+          <p class="about-hero__body">
+            A Viktra é formada por engenheiros mecatrônicos graduados pela USP, com registro no CREA-SP.{
+              site.foundedYear && <> Atuamos desde {site.foundedYear}.</>
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="founders band--navy cut-top-peak" aria-labelledby="founders-title">
+    <div class="container">
+      <p class="eyebrow eyebrow--index">Quem está à frente</p>
+      <h2 class="display founders__title" id="founders-title">
+        Os <span class="hl">fundadores</span>
+      </h2>
+      <ul class="founders__list">
+        {
+          founders.map((founder) => (
+            <li class="founders__item">
+              {founder.photo && (
+                <Image
+                  class="founders__photo"
+                  src={founder.photo}
+                  alt={`Foto de ${founder.name}`}
+                  width={112}
+                  height={112}
+                  densities={[1, 2]}
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <span class="founders__text">
+                <span class="founders__name">{founder.name}</span>
+                <span class="founders__role">{founder.role}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="credibility band--paper" aria-labelledby="credibility-title">
+    <div class="container">
+      <p class="eyebrow eyebrow--index">Credenciais</p>
+      <h2 class="display credibility__title" id="credibility-title">
+        Responsabilidade <span class="hl">registrada</span>
+      </h2>
+      <dl class="credibility__list">
+        <div class="stat">
+          <span class="stat__number outline-text" aria-hidden="true" data-text="01"></span>
+          <dt class="stat__label">Registro profissional</dt>
+          <dd class="stat__value">CREA-SP nº {site.legal.creaSp}</dd>
+        </div>
+        {
+          site.foundedYear && (
+            <div class="stat">
+              <span class="stat__number outline-text" aria-hidden="true" data-text="02" />
+              <dt class="stat__label">Atuando desde</dt>
+              <dd class="stat__value">{site.foundedYear}</dd>
+            </div>
+          )
+        }
+        <div class="stat">
+          <span class="stat__number outline-text" aria-hidden="true" data-text="03"></span>
+          <dt class="stat__label">Projetos concluídos</dt>
+          <dd class="stat__value">Mais de 150</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {
+    showTodoSlots && (
+      <section class="values band--paper" aria-labelledby="values-title">
+        <div class="container">
+          <h2 class="display values__title" id="values-title">
+            Nossos <span class="hl">valores</span>
+          </h2>
+          <ul class="tri-list values__list">
+            <li class="values__todo">TODO(conteudo): valores e princípios da Viktra, confirmados pela equipe (dev only)</li>
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    title="Vamos conversar sobre o seu projeto?"
+    text="Fale com a equipe no WhatsApp e peça uma proposta sem compromisso."
+    location="about-page"
+  />
+
+  <JsonLd data={localBusiness()} />
+</SiteLayout>
+
+<style>
+  .about-hero__inner {
+    display: grid;
+    gap: var(--gap-l);
+    padding-block: var(--gap-l) var(--space-section);
+  }
+
+  .about-hero__grid {
+    display: grid;
+    gap: var(--gap-l);
+    align-items: center;
+  }
+
+  .about-hero__photo {
+    width: 100%;
+    height: auto;
+  }
+
+  .about-hero__title {
+    margin-top: var(--gap-s);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-display-accents);
+    overflow-wrap: anywhere;
+  }
+
+  .about-hero__lead {
+    margin: var(--gap-m) 0 0;
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .about-hero__body {
+    max-width: 34em;
+    margin: var(--gap-m) 0 0;
+    font-size: var(--fs-lead);
+  }
+
+  .founders {
+    padding-bottom: var(--space-section);
+  }
+
+  .founders__title,
+  .credibility__title,
+  .values__title {
+    margin-top: var(--gap-s);
+    font-size: var(--fs-h2-sm);
+    line-height: var(--lh-display-accents);
+    overflow-wrap: anywhere;
+  }
+
+  .founders__title {
+    color: var(--c-paper);
+  }
+
+  .founders__list {
+    display: grid;
+    gap: var(--gap-l);
+    margin: var(--gap-l) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .founders__item {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-m);
+  }
+
+  /* Portraits ship as circles with the brand ring baked in; the radius only trims the edge halo. */
+  .founders__photo {
+    width: 7rem;
+    height: 7rem;
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .founders__text {
+    display: grid;
+  }
+
+  .founders__name {
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .founders__role {
+    color: var(--c-muted-dark);
+    font-size: var(--fs-lead);
+  }
+
+  .credibility {
+    padding-block: var(--space-section);
+  }
+
+  .credibility__list {
+    display: grid;
+    gap: 4px;
+    margin: var(--gap-l) 0 0;
+  }
+
+  .stat {
+    --outline-color: var(--c-orange-ink);
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--gap-m);
+    min-width: 0;
+    align-items: center;
+    padding: var(--gap-m) var(--gap-l);
+    background-color: var(--c-white);
+    border-left: 6px solid var(--c-orange);
+  }
+
+  .stat__number {
+    grid-row: span 2;
+    font-family: var(--f-display);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat__label {
+    color: var(--c-muted);
+    font-family: var(--f-display);
+    font-size: var(--fs-eyebrow);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .stat__value {
+    overflow-wrap: anywhere;
+    margin: 0;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-stat);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .values {
+    padding-bottom: var(--space-section);
+  }
+
+  .values__list {
+    margin-top: var(--gap-l);
+  }
+
+  /* Dev-only TODO slot (never in the production build). */
+  .values__todo {
+    padding: var(--gap-s);
+    border: 2px dashed var(--c-muted);
+    color: var(--c-muted);
+    font-size: var(--fs-small);
+  }
+
+  @media (min-width: 640px) {
+    .founders__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .credibility__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat {
+      grid-template-columns: 1fr;
+      padding-block: var(--gap-l);
+    }
+
+    .stat__number {
+      grid-row: auto;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .about-hero__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--gap-xl);
+    }
+
+    .about-hero__title {
+      font-size: var(--fs-h2-sm);
+    }
+
+    .founders {
+      padding-top: calc(var(--cut) + var(--gap-xl));
+    }
+  }
+</style>

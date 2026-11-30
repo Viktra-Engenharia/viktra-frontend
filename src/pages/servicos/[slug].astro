@@ -1,0 +1,344 @@
+---
+import { getCollection, render } from 'astro:content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { faqPage, service } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('servicos', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+    (a, b) => a.data.ordem - b.data.ordem,
+  );
+  return all.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, others: all.filter((other) => other.id !== entry.id) },
+  }));
+}
+
+const { entry, others } = Astro.props;
+const { titulo, seoTitle, descricao, resumo, itens, faq } = entry.data;
+const { Content } = await render(entry);
+const path = `/servicos/${entry.id}/`;
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos/' },
+  { name: titulo, path },
+];
+
+const schemas = [
+  service({ name: titulo, description: descricao, path }),
+  ...(faq.length > 0 ? [faqPage(faq.map((item) => ({ question: item.pergunta, answer: item.resposta })))] : []),
+];
+---
+
+<SiteLayout title={seoTitle} description={descricao} canonical={path}>
+  <div class="svc-page">
+    <header class="svc-page__head band--paper">
+      <div class="container svc-page__head-inner">
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow eyebrow--index">Serviço</p>
+        <h1 class="display svc-page__title">{titulo}</h1>
+        <p class="svc-page__lead">{resumo}</p>
+      </div>
+    </header>
+
+    <div class="svc-page__body band--paper">
+      <div class="container svc-page__layout">
+        <div class="svc-prose">
+          <Content />
+        </div>
+
+        {
+          itens.length > 0 && (
+            <aside class="svc-page__included" aria-labelledby="incluido-title">
+              <h2 class="svc-page__h2" id="incluido-title">O que está incluído</h2>
+              <ul class="tri-list svc-page__items">
+                {itens.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </aside>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      faq.length > 0 && (
+        <section class="svc-faq band--paper" aria-labelledby="faq-title">
+          <div class="container svc-faq__inner">
+            <h2 class="svc-page__h2" id="faq-title">Perguntas frequentes</h2>
+            <div class="svc-faq__list">
+              {faq.map((item) => (
+                <details class="svc-faq__item">
+                  <summary class="svc-faq__question">{item.pergunta}</summary>
+                  <p class="svc-faq__answer">{item.resposta}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      others.length > 0 && (
+        <nav class="svc-others band--paper" aria-labelledby="outros-title">
+          <div class="container svc-others__inner">
+            <h2 class="svc-page__h2" id="outros-title">Outros serviços</h2>
+            <ul class="svc-others__list">
+              {others.map((other) => (
+                <li>
+                  <a class="svc-others__link" href={`/servicos/${other.id}/`}>
+                    {other.data.titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )
+    }
+
+    <CtaBand
+      title={`Quer falar sobre ${titulo.toLowerCase()}?`}
+      text="Peça um orçamento sem compromisso pelo WhatsApp."
+      location="service-page"
+    />
+  </div>
+  <JsonLd data={schemas} />
+</SiteLayout>
+
+<style>
+  .svc-page__head {
+    padding-block: var(--gap-l) var(--gap-xl);
+  }
+
+  .svc-page__head-inner {
+    display: grid;
+    gap: var(--gap-m);
+    justify-items: start;
+  }
+
+  .svc-page__title {
+    color: var(--c-navy);
+    font-size: var(--fs-h2-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .svc-page__lead {
+    max-width: 38em;
+    margin: 0;
+    font-size: var(--fs-lead);
+  }
+
+  .svc-page__body {
+    padding-bottom: var(--space-section);
+  }
+
+  .svc-page__layout {
+    display: grid;
+    gap: var(--gap-xl);
+  }
+
+  .svc-page__h2 {
+    margin: 0 0 var(--gap-m);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .svc-page__items {
+    display: grid;
+    gap: var(--gap-m);
+  }
+
+  .svc-page__included {
+    padding: var(--gap-l) var(--gap-m);
+    background-color: var(--c-white);
+    border-left: 6px solid var(--c-orange);
+  }
+
+  /* ---------- Markdown body ---------- */
+
+  .svc-prose {
+    max-width: 70ch;
+  }
+
+  .svc-prose :global(h2) {
+    margin: var(--gap-l) 0 var(--gap-m);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .svc-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .svc-prose :global(h3) {
+    margin: var(--gap-l) 0 var(--gap-s);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .svc-prose :global(p) {
+    margin: 0 0 var(--gap-m);
+  }
+
+  .svc-prose :global(ul) {
+    margin: 0 0 var(--gap-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-prose :global(li) {
+    position: relative;
+    padding: 0 0 var(--gap-s) 2.25rem;
+  }
+
+  .svc-prose :global(li::before) {
+    content: "";
+    position: absolute;
+    top: 0.25em;
+    left: 0;
+    width: 1.5rem;
+    height: 1.25rem;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .svc-prose :global(a) {
+    color: var(--c-orange-ink);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  /* ---------- FAQ (same look as the landing FAQ) ---------- */
+
+  .svc-faq {
+    padding-bottom: var(--space-section);
+  }
+
+  .svc-faq__list {
+    max-width: 52rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .svc-faq__item {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .svc-faq__question {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: var(--gap-m);
+    align-items: start;
+    min-height: 44px;
+    padding-block: 12px;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .svc-faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .svc-faq__question:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .svc-faq__question::before {
+    content: "";
+    width: 24px;
+    height: 20px;
+    margin-top: calc((1.25em - 20px) / 2);
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .svc-faq__item[open] > .svc-faq__question::before {
+    transform: rotate(180deg);
+  }
+
+  .svc-faq__answer {
+    max-width: 38em;
+    margin: 0;
+    padding: 0 0 var(--gap-l) calc(24px + var(--gap-m));
+  }
+
+  /* ---------- Other services ---------- */
+
+  .svc-others {
+    padding-bottom: var(--space-section);
+  }
+
+  .svc-others__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-others__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--gap-m);
+    border: 2px solid var(--c-navy);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+  }
+
+  .svc-others__link:hover {
+    background-color: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .svc-others__link:focus-visible {
+    outline: 3px solid var(--c-navy);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 960px) {
+    .svc-page__layout {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--gap-xl);
+    }
+
+    .svc-page__included {
+      padding: var(--gap-l);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc-faq__question::before {
+      transition: none;
+    }
+  }
+</style>

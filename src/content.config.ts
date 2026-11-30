@@ -16,6 +16,8 @@ const blog = defineCollection({
         cover: image().optional(),
         coverAlt: z.string().optional(),
         tags: z.array(z.string()).default([]),
+        autor: z.string().optional(),
+        faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
         draft: z.boolean().default(false),
       })
       .refine((post) => !post.cover || Boolean(post.coverAlt), {

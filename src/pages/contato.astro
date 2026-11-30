@@ -1,0 +1,150 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { localBusiness } from '../lib/schema';
+import { getWhatsAppCtaUrl, site } from '../data/site';
+
+const phoneHref = `tel:+${site.contact.whatsappNumber.replace(/\D/g, '')}`;
+const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
+const fullAddress = `${site.address.streetAddress}, ${site.address.locality} - ${site.address.region}`;
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+---
+
+<SiteLayout
+  title="Contato | Viktra Energia Solar em São Carlos"
+  description="Fale com a Viktra pelo WhatsApp, telefone ou e-mail. Energia solar com projeto e instalação em São Carlos, SP."
+>
+  <section class="contact-page">
+    <div class="container">
+      <Breadcrumbs items={[{ name: 'Início', path: '/' }, { name: 'Contato', path: '/contato/' }]} />
+
+      <h1 class="contact-page__title">Fale com a Viktra</h1>
+      <p class="contact-page__intro">
+        Tire suas dúvidas ou peça um orçamento. A forma mais rápida é o WhatsApp.
+      </p>
+
+      <a
+        class="btn btn--whatsapp contact-page__cta"
+        href={getWhatsAppCtaUrl('contact-page')}
+        data-track="whatsapp_click"
+        data-track-location="contact-page"
+      >
+        <WhatsAppIcon />
+        Chamar no WhatsApp
+      </a>
+
+      <address class="contact-page__list">
+        <p class="contact-page__item">
+          <span class="contact-page__label">Telefone</span>
+          <a href={phoneHref} data-track="phone_click" data-track-location="contact-page">{phoneLabel}</a>
+        </p>
+        <p class="contact-page__item">
+          <span class="contact-page__label">E-mail</span>
+          <a
+            href={`mailto:${site.contact.email}`}
+            data-track="email_click"
+            data-track-location="contact-page">{site.contact.email}</a
+          >
+        </p>
+        <p class="contact-page__item">
+          <span class="contact-page__label">Instagram</span>
+          <a href={site.contact.instagramUrl}>{site.contact.instagramHandle}</a>
+        </p>
+        <p class="contact-page__item">
+          <span class="contact-page__label">Endereço</span>
+          {site.address.streetAddress}<br />
+          {site.address.locality} · {site.address.region}<br />
+          <a href={mapUrl}>Ver no mapa</a>
+        </p>
+        {
+          site.openingHours && (
+            <p class="contact-page__item">
+              <span class="contact-page__label">Horário</span>
+              {site.openingHours}
+            </p>
+          )
+        }
+        {
+          site.responseTime && (
+            <p class="contact-page__item">
+              <span class="contact-page__label">Resposta</span>
+              {site.responseTime}
+            </p>
+          )
+        }
+      </address>
+    </div>
+  </section>
+
+  <CtaBand title="Vamos conversar sobre o seu projeto?" location="cta-band" />
+
+  <JsonLd data={localBusiness()} />
+</SiteLayout>
+
+<style>
+  .contact-page {
+    padding-block: var(--gap-l) var(--gap-xl);
+  }
+
+  .contact-page__title {
+    margin: var(--gap-l) 0 var(--gap-s);
+    font-family: var(--f-display);
+    font-size: var(--fs-h2-sm);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .contact-page__intro {
+    max-width: 34em;
+    margin: 0 0 var(--gap-l);
+    font-size: var(--fs-lead);
+  }
+
+  .contact-page__cta {
+    width: 100%;
+    min-height: 56px;
+    margin-bottom: var(--gap-xl);
+    font-size: 1.1rem;
+  }
+
+  .contact-page__list {
+    display: grid;
+    gap: var(--gap-m);
+    font-style: normal;
+  }
+
+  .contact-page__item {
+    margin: 0;
+    padding-bottom: var(--gap-m);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .contact-page__label {
+    display: block;
+    color: var(--c-muted);
+    font-family: var(--f-display);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: var(--ls-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .contact-page__item a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--c-orange-ink);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .contact-page__cta {
+      width: auto;
+    }
+  }
+</style>

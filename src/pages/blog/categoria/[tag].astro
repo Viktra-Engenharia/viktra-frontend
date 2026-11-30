@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BlogHeader from '../../../components/blog/BlogHeader.astro';
+import PostGrid from '../../../components/blog/PostGrid.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getCategories, getPosts, postsByTag } from '../../../lib/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return getCategories(posts).map((category) => ({
+    params: { tag: category.slug },
+    props: { name: category.name, posts: postsByTag(posts, category.slug), categories: getCategories(posts) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag } = Astro.params;
+const { name, posts, categories } = Astro.props;
+---
+
+<SiteLayout
+  title={`${name}: artigos de energia solar | Viktra`}
+  description={`Artigos da Viktra sobre ${name.toLowerCase()} em energia solar, explicados por quem instala.`}
+>
+  <BlogHeader title={`Categoria: ${name}`} eyebrow="Blog" categories={categories} activeSlug={tag} />
+
+  <div class="blog-crumbs band--paper">
+    <div class="container">
+      <Breadcrumbs
+        items={[
+          { name: 'Início', path: '/' },
+          { name: 'Blog', path: '/blog/' },
+          { name, path: `/blog/categoria/${tag}/` },
+        ]}
+      />
+    </div>
+  </div>
+
+  <PostGrid posts={posts} />
+
+  <CtaBand
+    title="Dúvida sobre energia solar?"
+    text="Mande uma mensagem e a equipe da Viktra responde pelo WhatsApp."
+    location="cta-band"
+  />
+</SiteLayout>
+
+<style>
+  .blog-crumbs {
+    padding-top: var(--space-5);
+  }
+</style>

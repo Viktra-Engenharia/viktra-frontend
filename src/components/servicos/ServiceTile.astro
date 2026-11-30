@@ -1,0 +1,154 @@
+---
+interface Props {
+  id: string;
+  index: number;
+  titulo: string;
+  resumo: string;
+  itens: string[];
+}
+
+const { id, index, titulo, resumo, itens } = Astro.props;
+const number = String(index + 1).padStart(2, '0');
+const headingId = `servico-${id}`;
+---
+
+<section class="svc-tile" aria-labelledby={headingId}>
+  <span class="svc-tile__num outline-text" data-text={number} aria-hidden="true"></span>
+  <h2 class="svc-tile__title" id={headingId}>{titulo}</h2>
+  <p class="svc-tile__text">{resumo}</p>
+  {
+    itens.length > 0 && (
+      <ul class="svc-tile__list">
+        {itens.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    )
+  }
+  <a class="svc-tile__link" href={`/servicos/${id}/`}>
+    Saiba mais<span class="visually-hidden"> sobre {titulo}</span>
+  </a>
+</section>
+
+<style>
+  .svc-tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-m);
+    padding: var(--gap-l) var(--gap-m);
+    background-color: var(--c-navy-2);
+    color: var(--c-paper);
+  }
+
+  .svc-tile__num {
+    --outline-color: var(--c-orange);
+    font-family: var(--f-display);
+    font-size: 4.4rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .svc-tile__title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .svc-tile__text {
+    max-width: 38em;
+    margin: 0;
+    color: var(--c-muted-dark);
+  }
+
+  .svc-tile__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .svc-tile__list li {
+    position: relative;
+    padding: var(--gap-s) 0 var(--gap-s) 2.25rem;
+    border-top: 1px solid var(--c-line-dark);
+    font-weight: 500;
+    font-size: var(--fs-small);
+  }
+
+  .svc-tile__list li::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--gap-s) + 0.2em);
+    left: 0;
+    width: 1.5rem;
+    height: 1.25rem;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .svc-tile__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--c-orange);
+    font-family: var(--f-display);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+  }
+
+  .svc-tile__link::after {
+    content: "";
+    width: 0.9rem;
+    height: 0.75rem;
+    margin-left: var(--gap-s);
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: rotate(-90deg);
+  }
+
+  .svc-tile__link:focus-visible {
+    outline: 3px solid var(--c-orange);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 960px) {
+    .svc-tile {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "num title list"
+        "num text list"
+        "num link list";
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
+      column-gap: var(--gap-xl);
+      row-gap: var(--gap-m);
+      padding: var(--gap-xl);
+    }
+
+    .svc-tile__num {
+      grid-area: num;
+    }
+
+    .svc-tile__title {
+      grid-area: title;
+    }
+
+    .svc-tile__text {
+      grid-area: text;
+    }
+
+    .svc-tile__list {
+      grid-area: list;
+    }
+
+    .svc-tile__link {
+      grid-area: link;
+    }
+  }
+</style>
