@@ -64,6 +64,8 @@
   --gap-m: 16px;
   --gap-l: 32px;
   --gap-xl: 56px;
+  /* Institutional header height on desktop (fixed there so the home hero can fill the rest of the screen). */
+  --site-header-h: 88px;
   --gap-tile: 4px; /* gap between stacked tiles/rows */
 
   /* Motion */

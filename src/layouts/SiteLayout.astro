@@ -188,7 +188,12 @@ const currentPath = Astro.url.pathname;
   }
 
   @media (min-width: 960px) {
+    .site-header {
+      height: var(--site-header-h);
+    }
+
     .site-header__inner {
+      height: 100%;
       flex-wrap: nowrap;
     }
 
