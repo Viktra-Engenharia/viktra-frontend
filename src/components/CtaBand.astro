@@ -31,7 +31,8 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
 <style>
   .cta-band {
-    padding-bottom: var(--space-section);
+    padding-top: calc(var(--cut) + var(--space-7));
+    padding-bottom: var(--space-8);
     text-align: center;
   }
 
@@ -42,7 +43,8 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
   }
 
   .cta-band__title {
-    max-width: 22ch;
+    max-width: 30ch;
+    text-wrap: balance;
     font-size: var(--fs-h2-sm);
     line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
