@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--host"],
       "port": 4321
+    },
+    {
+      "name": "reference",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4400", "--bind", "127.0.0.1", "--directory", "docs/design/reference"],
+      "port": 4400
     }
   ]
 }
