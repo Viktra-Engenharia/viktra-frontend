@@ -65,13 +65,13 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
                 Object.entries(connectionTypes).map(([value, { label }]) => (
                   <label class="calculator__option">
                     <input type="radio" name="connection" value={value} />
-                    {label}
+                    <span class="calculator__tile">{label}</span>
                   </label>
                 ))
               }
               <label class="calculator__option">
                 <input type="radio" name="connection" value="unknown" checked />
-                Não sei
+                <span class="calculator__tile">Não sei</span>
               </label>
             </div>
           </fieldset>
@@ -437,9 +437,15 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     margin-top: var(--gap-s);
   }
 
-  /* Square tiles; the native radio is hidden but stays focusable and announced. */
+  /* Square tiles; the native radio is hidden but stays focusable and announced. The tile is a sibling span
+     (input:checked + span) instead of :has(), so the selected state also shows in older in-app WebViews. */
   .calculator__option {
     position: relative;
+    display: grid;
+    cursor: pointer;
+  }
+
+  .calculator__tile {
     display: flex;
     min-height: 3rem;
     padding: var(--gap-s) var(--gap-m);
@@ -453,7 +459,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     letter-spacing: var(--ls-button);
     text-align: center;
     text-transform: uppercase;
-    cursor: pointer;
     transition: background-color 0.2s ease;
   }
 
@@ -463,17 +468,17 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     pointer-events: none;
   }
 
-  .calculator__option:hover {
+  .calculator__option:hover .calculator__tile {
     background-color: var(--c-navy-2);
   }
 
-  .calculator__option:has(:checked) {
+  .calculator__option input:checked + .calculator__tile {
     border-color: var(--c-orange);
     background-color: var(--c-orange);
     color: var(--c-navy);
   }
 
-  .calculator__option:has(:focus-visible) {
+  .calculator__option input:focus-visible + .calculator__tile {
     outline: 3px solid var(--c-orange);
     outline-offset: 3px;
   }
