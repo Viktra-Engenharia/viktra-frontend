@@ -30,7 +30,7 @@ Band rhythm: orange hero → paper → paper → navy → paper → orange → n
 | 7 | FAQ (`<details>`, triangle marker, hairlines) + `FAQPage` JSON-LD | ✅ | Paper band, split layout from 960px with sticky CTA; unanswered items dev-only |
 | 8 | CTA final (`FinalCta`, orange, V-notch, centred) + offer banner if `offer.ts` has a valid offer | ✅ | No lead form (decision); contact block removed, its data returns in the Footer (step 9) |
 | 9 | Footer (navy, 4 columns from `site.ts`) | ✅ | No blog/social links yet; restores CNPJ, CREA-SP, address and white logo |
-| 10 | Landing QA: Lighthouse mobile ≥ 95, LCP < 2.5s, CLS ≈ 0, keyboard pass, Instagram in-app browser, 320–1440px | ⏳ next | |
+| 10 | Landing QA: Lighthouse mobile ≥ 95, LCP < 2.5s, CLS ≈ 0, keyboard pass, Instagram in-app browser, 320–1440px | ✅ automated | Lighthouse 99/100/100 (SEO 69 = intended noindex), LCP 2.0s; Instagram in-app test pending on a real phone after deploy |
 
 Dropped from DESIGN §10 by decision: sticky mobile CTA, lead form, "Fio B incluso" note.
 
