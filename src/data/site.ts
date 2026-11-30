@@ -1,7 +1,7 @@
 export const site = {
   name: 'Viktra',
-  // TODO(conteudo): confirmar o domínio oficial.
-  url: 'https://viktra.com.br',
+  // Canonical domain (the apex 301-redirects here). Every absolute URL on the site is built from this.
+  url: 'https://www.viktra.com.br',
   // Adds <meta name="robots" content="noindex"> while false, so the provisional .pages.dev URL isn't
   // indexed. Set to true when the final domain is connected and the page is ready to launch.
   allowIndexing: false,

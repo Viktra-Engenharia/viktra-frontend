@@ -205,11 +205,11 @@ Defined in `:root` in `global.css`. **Always use the variables**, never raw hex 
   Obra sem `autorizacaoImagem: true` não é publicada; itens com `draft: true` não entram nas rotas.
 - **Landings indexáveis** por cidade/serviço (ex.: `/energia-solar-sao-carlos/`) × **variantes de campanha**
   em `/lp/...` com `noindex` e `canonical` apontando para a página principal.
+- **Domínio canônico:** `https://www.viktra.com.br` (o domínio sem www faz 301 para ele). URLs absolutas
+  saem sempre de `site.url` em `src/data/site.ts`; `site` no `astro.config.mjs` deve ser igual.
 - **Dados reaproveitáveis** (obras, FAQ, empresa) nunca ficam presos dentro de um componente: vão para
   `src/data/` ou `src/content/`.
 - **Pendências futuras:**
   - rotas de blog/obras/serviços (só quando houver conteúdo real — página vazia não vai ao ar);
-  - revisar `@astrojs/sitemap` e `site` no `astro.config.mjs` (hoje `www.viktra.com.br`, enquanto
-    `site.url` usa `viktra.com.br`);
   - redirects 301 do site antigo (vetoratecnologia.com.br);
   - unificar o SEO da landing (`BaseLayout`) com o `Seo.astro`, provando com diff do `dist/`.
