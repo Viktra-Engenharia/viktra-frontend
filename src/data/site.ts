@@ -46,6 +46,7 @@ export const site = {
  * pre-filled message so the team can tell which part of the page produced the lead.
  */
 export type CtaLocation =
+  | 'nav'
   | 'hero'
   | 'calculator'
   | 'how-it-works'
@@ -57,6 +58,7 @@ export type CtaLocation =
 
 // TODO(conteudo): revisar o texto das mensagens com a equipe que atende o WhatsApp.
 export const whatsappMessages: Record<CtaLocation, string> = {
+  nav: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
   hero: 'Olá! Vi o site da Viktra e quero saber quanto posso economizar com energia solar.',
   calculator: 'Olá! Fiz a simulação no site da Viktra e quero a proposta detalhada.',
   'how-it-works': 'Olá! Quero entender como funciona a instalação de energia solar.',

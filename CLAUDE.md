@@ -21,6 +21,7 @@
 - Goal: get visitors to message Viktra on WhatsApp. No lead form for now (reconfirmed 2026-11-30, despite the briefing).
 - Visual direction "Obra em campo" approved (docs/design/DESIGN.md); brand orange `#fc6e00` (2026-11-30).
 - Footer: DESIGN navy 4-column footer with data from `site.ts`; no blog/social links yet (2026-11-30).
+- Every section (hero included) is at least 100svh tall, content centred; all widths (2026-11-30).
 - No sticky WhatsApp bar on mobile (removed 2026-11-26); in-page CTAs only.
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
