@@ -1,0 +1,70 @@
+---
+import BlogHeader from '../../components/blog/BlogHeader.astro';
+import PostGrid from '../../components/blog/PostGrid.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCategories, getPosts } from '../../lib/blog';
+
+const posts = await getPosts();
+const categories = getCategories(posts);
+const empty = posts.length === 0;
+---
+
+<SiteLayout
+  title="Blog de energia solar | Viktra"
+  description="Artigos da Viktra sobre energia solar, instalação, regras e manutenção, explicados por quem instala em São Carlos e região."
+  noindex={empty}
+>
+  <BlogHeader
+    title="Blog de energia solar"
+    lead="Bastidores, regras e cuidados, contados por quem instala."
+    categories={categories}
+  />
+
+  {
+    empty ? (
+      <section class="blog-empty band--paper">
+        <div class="container blog-empty__inner">
+          <h2 class="blog-empty__title">Ainda não publicamos artigos</h2>
+          <p>
+            Estamos preparando os primeiros conteúdos. Enquanto isso, se você tem uma dúvida sobre energia solar,
+            fale com a gente no WhatsApp.
+          </p>
+        </div>
+      </section>
+    ) : (
+      <PostGrid posts={posts} featureFirst />
+    )
+  }
+
+  <CtaBand
+    title="Dúvida sobre energia solar?"
+    text="Mande uma mensagem e a equipe da Viktra responde pelo WhatsApp."
+    location="cta-band"
+  />
+</SiteLayout>
+
+<style>
+  .blog-empty {
+    padding-block: var(--space-section);
+  }
+
+  .blog-empty__inner {
+    display: grid;
+    gap: var(--gap-m);
+    max-width: 40em;
+  }
+
+  .blog-empty__title {
+    margin: 0;
+    font-family: var(--f-display);
+    font-size: var(--fs-h2-sm);
+    font-weight: 700;
+    line-height: var(--lh-display);
+    text-transform: uppercase;
+  }
+
+  .blog-empty p {
+    margin: 0;
+  }
+</style>

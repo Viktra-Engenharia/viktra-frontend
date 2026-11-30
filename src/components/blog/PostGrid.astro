@@ -1,0 +1,74 @@
+---
+import PostCard from './PostCard.astro';
+import type { BlogPost } from '../../lib/blog';
+
+interface Props {
+  posts: BlogPost[];
+  /** Render the first post as a wide featured story. */
+  featureFirst?: boolean;
+  /** Optional h2 above the grid (cards then use h3). */
+  heading?: string;
+}
+
+const { posts, featureFirst = false, heading } = Astro.props;
+const [first, ...rest] = posts;
+const featured = featureFirst ? first : undefined;
+const grid = featureFirst ? rest : posts;
+const cardLevel = heading ? 3 : 2;
+---
+
+<section class="post-grid band--paper">
+  <div class="container post-grid__inner">
+    {featured && <PostCard post={featured} featured />}
+    {
+      grid.length > 0 && (
+        <>
+          {heading && <h2 class="display post-grid__heading">{heading}</h2>}
+          <ul class="post-grid__list">
+            {grid.map((post) => (
+              <li>
+                <PostCard post={post} headingLevel={cardLevel} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .post-grid {
+    padding-block: var(--space-section);
+  }
+
+  .post-grid__inner {
+    display: grid;
+    gap: var(--gap-xl);
+  }
+
+  .post-grid__heading {
+    margin: 0;
+    font-size: var(--fs-h2-sm);
+  }
+
+  .post-grid__list {
+    display: grid;
+    gap: var(--gap-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 640px) {
+    .post-grid__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .post-grid__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

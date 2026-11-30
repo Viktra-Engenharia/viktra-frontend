@@ -1,0 +1,116 @@
+---
+import type { BlogCategory } from '../../lib/blog';
+
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  categories?: BlogCategory[];
+  activeSlug?: string;
+}
+
+const { title, lead, eyebrow = 'Blog', categories = [], activeSlug } = Astro.props;
+---
+
+<header class="blog-header band--navy cut-bottom">
+  <div class="container blog-header__inner">
+    <span class="eyebrow eyebrow--index">{eyebrow}</span>
+    <h1 class="display blog-header__title">{title}</h1>
+    {lead && <p class="blog-header__lead">{lead}</p>}
+    {
+      categories.length > 0 && (
+        <nav class="blog-header__cats" aria-label="Categorias">
+          <ul class="blog-header__list">
+            <li>
+              <a class="blog-header__chip" href="/blog/" aria-current={activeSlug ? undefined : 'page'}>
+                Tudo
+              </a>
+            </li>
+            {categories.map((category) => (
+              <li>
+                <a
+                  class="blog-header__chip"
+                  href={`/blog/categoria/${category.slug}/`}
+                  aria-current={category.slug === activeSlug ? 'page' : undefined}
+                >
+                  {category.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .blog-header {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--space-section);
+  }
+
+  /* Decorative watermark: generated content is never read by assistive tech. */
+  .blog-header::before {
+    content: 'BLOG';
+    position: absolute;
+    right: -2vw;
+    bottom: 2vw;
+    font-family: var(--f-display);
+    font-size: 28vw;
+    font-weight: 700;
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--c-line-dark);
+    pointer-events: none;
+  }
+
+  .blog-header__inner {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: var(--gap-m);
+  }
+
+  .blog-header__title {
+    font-size: var(--fs-h2);
+    overflow-wrap: anywhere;
+  }
+
+  .blog-header__lead {
+    max-width: 34em;
+    margin: 0;
+    color: var(--c-muted-dark);
+    font-size: var(--fs-lead);
+  }
+
+  .blog-header__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-s);
+    margin: var(--gap-s) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blog-header__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 2px solid var(--c-orange);
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-small);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .blog-header__chip:hover,
+  .blog-header__chip[aria-current='page'] {
+    background-color: var(--c-orange);
+    color: var(--c-navy);
+  }
+</style>

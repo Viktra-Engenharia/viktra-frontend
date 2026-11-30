@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ObraTile from '../../components/obras/ObraTile.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+// Publishable = image authorized, not a draft, has at least one photo. Dev also shows drafts to preview the layout.
+const obras = (await getCollection('obras'))
+  .filter(({ data }) =>
+    import.meta.env.DEV ? true : data.autorizacaoImagem && !data.draft && data.fotos.length > 0,
+  )
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+
+const empty = obras.length === 0;
+---
+
+<SiteLayout
+  title="Obras de energia solar em São Carlos | Viktra"
+  description="Instalações de energia solar entregues pela Viktra em São Carlos e região: cidade, potência e segmento de cada obra."
+  noindex={empty}
+>
+  <div class="obras-page">
+    <div class="obras band--paper">
+      <div class="container obras__inner">
+        <Breadcrumbs
+          items={[
+            { name: 'Início', path: '/' },
+            { name: 'Obras', path: '/obras/' },
+          ]}
+        />
+        <h1 class="obras__title display">Obras <span class="obras__hl">entregues</span></h1>
+        {
+          empty ? (
+            <p class="obras__empty">
+              Estamos reunindo as obras com autorização dos clientes para mostrar aqui. Enquanto isso, fale com a
+              equipe pelo WhatsApp e peça referências de instalações na sua região.
+            </p>
+          ) : (
+            <div class="obras__grid">
+              {obras.map((obra) => (
+                <ObraTile obra={obra} />
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+    <CtaBand
+      title={empty ? 'Quer ver uma obra de perto?' : 'Seu telhado pode ser a próxima'}
+      text="Mande a conta de luz e receba uma proposta sem compromisso."
+      location="cta-band"
+    />
+  </div>
+</SiteLayout>
+
+<style>
+  .obras {
+    padding-block: var(--space-7) var(--space-section);
+  }
+
+  .obras__inner {
+    display: grid;
+    gap: var(--gap-l);
+  }
+
+  .obras__title {
+    font-size: var(--fs-h2);
+    color: var(--c-navy);
+  }
+
+  .obras__hl {
+    color: var(--hl-color);
+  }
+
+  .obras__empty {
+    max-width: 38em;
+    margin: 0;
+    font-size: var(--fs-lead);
+  }
+
+  .obras__grid {
+    display: grid;
+    gap: var(--gap-m);
+  }
+
+  @media (min-width: 640px) {
+    .obras__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .obras__grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .obras__grid > :global(*) {
+      grid-column: span 4;
+      min-height: 22rem;
+    }
+
+    .obras__grid > :global(:nth-child(6n + 1)) {
+      grid-column: span 7;
+      grid-row: span 2;
+      min-height: 44rem;
+    }
+
+    .obras__grid > :global(:nth-child(6n + 2)),
+    .obras__grid > :global(:nth-child(6n + 3)) {
+      grid-column: span 5;
+    }
+  }
+</style>

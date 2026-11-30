@@ -1,0 +1,287 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PostGrid from '../../components/blog/PostGrid.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import JsonLd from '../../components/seo/JsonLd.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { formatDate, getPosts, readingTime, relatedPosts } from '../../lib/blog';
+import { blogPosting, faqPage } from '../../lib/schema';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, related: relatedPosts(posts, post) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, cover, coverAlt, faq, autor, draft } = post.data;
+const path = `/blog/${post.id}/`;
+const minutes = readingTime(post.body);
+
+const graph = [
+  blogPosting({ title, description, path, pubDate, updatedDate, image: cover?.src }),
+  ...(faq.length > 0 ? [faqPage(faq.map((item) => ({ question: item.pergunta, answer: item.resposta })))] : []),
+];
+---
+
+<SiteLayout title={title} description={description} ogType="article" ogImage={cover?.src} noindex={draft}>
+  <article class="post band--paper">
+    <div class="container post__inner">
+      <Breadcrumbs
+        items={[
+          { name: 'Início', path: '/' },
+          { name: 'Blog', path: '/blog/' },
+          { name: title, path },
+        ]}
+      />
+
+      <header class="post__head">
+        <h1 class="display post__title">{title}</h1>
+        <p class="eyebrow post__meta">
+          {autor ? `${autor} · ` : ''}<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {
+            updatedDate && (
+              <>
+                {' · atualizado em '}
+                <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+              </>
+            )
+          }
+          {` · ${minutes} min de leitura`}
+        </p>
+      </header>
+
+      {
+        cover && (
+          <figure class="post__cover">
+            <Image
+              src={cover}
+              alt={coverAlt ?? ''}
+              widths={[480, 800, 1100]}
+              sizes="(min-width: 960px) 900px, 92vw"
+              loading="eager"
+              fetchpriority="high"
+              class="post__cover-img"
+            />
+          </figure>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        faq.length > 0 && (
+          <section class="post__faq" aria-labelledby="post-faq-title">
+            <h2 id="post-faq-title" class="prose-h2">
+              Perguntas frequentes
+            </h2>
+            <div class="post__faq-list">
+              {faq.map((item) => (
+                <details class="post__faq-item">
+                  <summary class="post__faq-q">{item.pergunta}</summary>
+                  <p class="post__faq-a">{item.resposta}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )
+      }
+    </div>
+  </article>
+
+  {related.length > 0 && <PostGrid posts={related} heading="Leia também" />}
+
+  <CtaBand
+    title="Quer saber quanto você economiza?"
+    text="Mande uma mensagem e a equipe da Viktra responde pelo WhatsApp."
+    location="blog-post"
+  />
+
+  <JsonLd data={graph} />
+</SiteLayout>
+
+<style>
+  .post {
+    padding-block: var(--space-7) var(--space-section);
+  }
+
+  .post__inner {
+    display: grid;
+    gap: var(--gap-l);
+  }
+
+  .post__head {
+    display: grid;
+    gap: var(--gap-m);
+    max-width: 68ch;
+  }
+
+  .post__title {
+    margin: 0;
+    font-size: var(--fs-h2-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .post__meta {
+    margin: 0;
+    color: var(--c-muted);
+    font-weight: 600;
+  }
+
+  .post__cover {
+    margin: 0;
+    max-width: 900px;
+  }
+
+  .post__cover-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .prose {
+    max-width: 68ch;
+    font-size: var(--text-base);
+    line-height: 1.7;
+    color: var(--c-ink);
+  }
+
+  .prose :global(h2),
+  .prose-h2 {
+    margin: var(--space-7) 0 var(--space-4);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .prose :global(h3) {
+    margin: var(--space-6) 0 var(--space-3);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol),
+  .prose :global(blockquote) {
+    margin: 0 0 var(--space-4);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: var(--space-5);
+  }
+
+  .prose :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .prose :global(li)::marker {
+    color: var(--c-orange-ink);
+    font-weight: 700;
+  }
+
+  .prose :global(a) {
+    color: var(--c-orange-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(a:focus-visible) {
+    outline: 3px solid var(--c-navy);
+    outline-offset: 3px;
+  }
+
+  .prose :global(blockquote) {
+    padding: var(--space-3) var(--space-5);
+    border-left: 6px solid var(--c-orange);
+    background-color: var(--c-white);
+    color: var(--c-navy);
+    font-weight: 500;
+  }
+
+  .prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-block: var(--space-5);
+  }
+
+  .post__faq {
+    max-width: 68ch;
+  }
+
+  .post__faq-list {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .post__faq-item {
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .post__faq-q {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-height: 44px;
+    padding-block: var(--space-3);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .post__faq-q::-webkit-details-marker {
+    display: none;
+  }
+
+  .post__faq-q::before {
+    content: '';
+    flex: none;
+    width: 14px;
+    height: 12px;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .post__faq-item[open] > .post__faq-q::before {
+    transform: rotate(180deg);
+  }
+
+  .post__faq-q:focus-visible {
+    outline: 3px solid var(--c-navy);
+    outline-offset: 2px;
+  }
+
+  .post__faq-a {
+    margin: 0 0 var(--space-4);
+    padding-left: calc(14px + var(--space-3));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post__faq-q::before {
+      transition: none;
+    }
+  }
+</style>

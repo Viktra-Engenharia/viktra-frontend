@@ -142,8 +142,9 @@ a {
 
 /* Every landing section fills at least one screen, content centred vertically (decision 2026-11-30).
    min-height, not height: longer sections (calculator, FAQ) grow instead of clipping.
-   svh = small viewport height, stable under mobile and in-app browser toolbars. */
-main > section {
+   svh = small viewport height, stable under mobile and in-app browser toolbars.
+   Landing only: the institutional site (SiteLayout, .site-main) uses content-height sections. */
+main:not(.site-main) > section {
   display: grid;
   min-height: 100vh;
   min-height: 100svh;
