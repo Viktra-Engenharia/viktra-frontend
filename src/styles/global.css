@@ -1,14 +1,79 @@
+/* Fonts: latin + latin-ext only (pt-BR), weights in use only. Oswald 700 is preloaded in the layouts. */
+@import "@fontsource/oswald/latin-500.css";
+@import "@fontsource/oswald/latin-ext-500.css";
+@import "@fontsource/oswald/latin-600.css";
+@import "@fontsource/oswald/latin-ext-600.css";
+@import "@fontsource/oswald/latin-700.css";
+@import "@fontsource/oswald/latin-ext-700.css";
+@import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/latin-ext-400.css";
+@import "@fontsource/montserrat/latin-600.css";
+@import "@fontsource/montserrat/latin-ext-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+@import "@fontsource/montserrat/latin-ext-700.css";
+
+/* Design tokens: docs/design/DESIGN.md §2 ("Obra em campo"). Components never use raw hex values.
+   Breakpoints (media queries can't read variables): 640 / 960 / 1240px, mobile-first. */
 :root {
   color-scheme: light;
-  --color-navy: #0e1e48;
-  --color-orange: #F26F21;
-  --color-bg: #f7f7f7;
-  --color-bg-alt: #e8ebf1; /* navy-tinted gray: alternates with white to separate sections */
-  --color-white: #ffffff;
 
-  --font-heading: "Oswald", sans-serif;
-  --font-body: "Montserrat", sans-serif;
+  /* Brand palette */
+  --c-orange: #fc6e00; /* fills, bands, accents on navy — never text on paper */
+  --c-orange-2: #ff8200; /* hover / lighter orange */
+  --c-orange-ink: #b84f00; /* orange TEXT on light backgrounds (4.7:1 on paper) */
+  --c-navy: #0e1e48;
+  --c-navy-2: #0e2855; /* raised surfaces on navy */
+  --c-paper: #f7f7f7;
+  --c-white: #ffffff;
+  --c-ink: #222222; /* body text on paper */
+  --c-gray: #919191; /* decorative only, never text */
+  --c-muted: #5b6275; /* secondary text on paper */
+  --c-muted-dark: #c4cbe0; /* secondary text on navy */
+  --c-line: #dddddd;
+  --c-line-dark: rgb(247 247 247 / 0.15);
 
+  /* Type */
+  --f-display: "Oswald", "Arial Narrow", sans-serif-condensed, sans-serif;
+  --f-body: "Montserrat", system-ui, sans-serif;
+
+  --fs-hero: clamp(3.2rem, 9.4vw, 9.6rem);
+  --fs-h2: clamp(2.6rem, 7vw, 6.4rem);
+  --fs-h2-sm: clamp(2.2rem, 5vw, 4.6rem);
+  --fs-h3: clamp(1.6rem, 2.4vw, 2.2rem);
+  --fs-stat: clamp(2.8rem, 5vw, 4.4rem);
+  --fs-body: 1rem;
+  --fs-lead: 1.1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.85rem;
+
+  --lh-display: 0.9;
+  --lh-body: 1.6;
+  --ls-eyebrow: 0.2em;
+  --ls-button: 0.1em;
+
+  /* Shape */
+  --cut: 7vw;
+  --slant: 14px;
+  --radius: 0;
+
+  /* Layout */
+  --container: min(1240px, 92vw);
+  --page-gutter: 4vw; /* (100vw - --container) / 2 on narrow screens */
+  --space-section: clamp(72px, 10vw, 120px);
+  --gap-s: 8px;
+  --gap-m: 16px;
+  --gap-l: 32px;
+  --gap-xl: 56px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-reveal: 0.9s;
+
+  /* Context colours, overridden by the .band--* classes below */
+  --focus-color: var(--c-navy);
+  --hl-color: var(--c-orange-ink);
+
+  /* Legacy scales still used by sections not yet restyled; remove once every section uses the tokens above. */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -17,7 +82,6 @@
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: clamp(3rem, 7vw, 6rem);
-
   --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
   --text-base: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
@@ -25,9 +89,6 @@
   --text-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
   --text-2xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
   --text-3xl: clamp(2.5rem, 1.75rem + 3.75vw, 4.75rem);
-
-  --content-width: 75rem;
-  --page-gutter: clamp(1rem, 4vw, 2rem);
 }
 
 *,
@@ -42,11 +103,13 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--color-bg);
-  color: var(--color-navy);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  line-height: 1.6;
+  /* clip (not hidden) so V-cuts and the rotated marquee never scroll sideways, without breaking sticky. */
+  overflow-x: clip;
+  background-color: var(--c-paper);
+  color: var(--c-navy);
+  font-family: var(--f-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 img,
@@ -67,30 +130,155 @@ a {
   color: inherit;
 }
 
+/* Navy on light, orange on navy: both ≥ 3:1 against the band (orange on paper is only 2.7:1). */
 :focus-visible {
-  outline: 3px solid var(--color-orange);
+  outline: 3px solid var(--focus-color);
   outline-offset: 3px;
 }
 
 .container {
-  width: min(100% - var(--page-gutter) * 2, var(--content-width));
+  width: var(--container);
   margin-inline: auto;
 }
 
-/* Each section fills the screen on tablet/desktop; mobile keeps natural height for a short scroll. */
-@media (min-width: 768px) {
-  main > section {
-    display: grid;
-    min-height: 100vh;
-    min-height: 100svh;
-    align-content: center;
-  }
+/* ---------- Bands: background + the colours that must change with it ---------- */
+
+.band--paper {
+  background-color: var(--c-paper);
+  color: var(--c-ink);
+  --focus-color: var(--c-navy);
+  --hl-color: var(--c-orange-ink);
 }
 
-/* Section heading with the orange underline from the mockup. */
+.band--navy {
+  background-color: var(--c-navy);
+  color: var(--c-paper);
+  --focus-color: var(--c-orange);
+  --hl-color: var(--c-orange);
+}
+
+.band--orange {
+  background-color: var(--c-orange);
+  color: var(--c-navy);
+  --focus-color: var(--c-navy);
+  --hl-color: var(--c-navy);
+}
+
+/* V-cuts (DESIGN §5). Padding on the cut side keeps content out of the clipped area. */
+.cut-bottom {
+  padding-bottom: calc(var(--cut) + var(--space-section));
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 50% 100%, 0 calc(100% - var(--cut)));
+}
+
+.cut-top-peak {
+  padding-top: calc(var(--cut) + var(--space-section));
+  clip-path: polygon(0 var(--cut), 50% 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.cut-top-notch {
+  padding-top: calc(var(--cut) + var(--space-section));
+  clip-path: polygon(0 0, 50% var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+
+/* Diagonal hatch on orange bands. The host needs position: relative and isolation. */
+.hatch {
+  position: relative;
+  isolation: isolate;
+}
+
+.hatch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background: repeating-linear-gradient(-62deg, transparent 0 46px, var(--c-navy) 46px 48px);
+}
+
+/* ---------- Type ---------- */
+
+.eyebrow {
+  display: block;
+  font-family: var(--f-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 500;
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+/* Section index ("01 / Sobre nós"): orange-ink on paper, orange on navy. */
+.eyebrow--index {
+  color: var(--hl-color);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.display {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: var(--lh-display);
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The one highlighted word per headline. */
+.hl {
+  color: var(--hl-color);
+}
+
+/* On orange: navy word on a skewed paper slab (white/paper text on orange fails contrast). */
+.hl-slab {
+  position: relative;
+  z-index: 0;
+  color: var(--c-navy);
+}
+
+.hl-slab::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.04em -0.12em 0.02em;
+  background-color: var(--c-paper);
+  transform: skewX(-12deg);
+}
+
+/* Decorative/duplicated words and numerals only: outlined text fails contrast. */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--outline-color, currentColor);
+}
+
+/* Inverted-triangle bullets (the logo's V). */
+.tri-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tri-list > li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.tri-list > li::before {
+  content: "";
+  position: absolute;
+  top: 0.25em;
+  left: 0;
+  width: 1.5rem;
+  height: 1.25rem;
+  background-color: var(--c-orange);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Legacy section title; replaced by .display + eyebrow as each section is restyled. */
 .section-title {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--f-display);
   font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1.05;
@@ -104,47 +292,74 @@ a {
   width: 4rem;
   height: 0.3rem;
   margin-top: var(--space-3);
-  background-color: var(--color-orange);
+  background-color: var(--c-orange);
 }
 
-/* Shared WhatsApp CTA: the page's single primary action, styled the same everywhere. */
-.btn-whatsapp {
+/* ---------- Buttons (DESIGN §7) ---------- */
+
+/* Primary: navy fill, paper text, slanted right edge. Hover grows to the right. */
+.btn {
   display: inline-flex;
-  min-height: 3rem;
-  padding: var(--space-3) var(--space-4);
+  min-height: 48px;
+  padding: 0.875rem calc(1.5rem + var(--slant)) 0.875rem 1.5rem;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  text-wrap: balance;
-  background-color: var(--color-orange);
-  color: var(--color-navy);
-  font-size: var(--text-base);
-  font-weight: 700;
-  line-height: 1.25;
+  gap: 0.75rem;
+  border: 0;
+  background-color: var(--c-navy);
+  color: var(--c-paper);
+  font-family: var(--f-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--ls-button);
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  transition:
+    background-color 0.2s ease,
+    padding 0.25s var(--ease-out);
 }
 
-@media (min-width: 640px) {
-  .btn-whatsapp {
-    padding-inline: var(--space-6);
-  }
+.btn:hover {
+  padding-right: calc(2.25rem + var(--slant));
+  background-color: var(--c-ink);
 }
 
-.btn-whatsapp:hover {
-  background-color: var(--color-white);
+/* clip-path clips a normal outline, so focus is drawn inside the button. */
+.btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
 }
 
-/* For use on orange backgrounds. */
-.btn-whatsapp--navy {
-  background-color: var(--color-navy);
-  color: var(--color-orange);
+.btn svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
 }
 
-.btn-whatsapp--navy:hover {
-  background-color: var(--color-white);
-  color: var(--color-navy);
+/* WhatsApp: orange fill + navy text. */
+.btn--whatsapp {
+  background-color: var(--c-orange);
+  color: var(--c-navy);
+}
+
+.btn--whatsapp:hover {
+  background-color: var(--c-orange-2);
+}
+
+/* On orange bands an orange button would vanish: flip to navy fill + paper text. */
+.band--orange .btn--whatsapp,
+.btn--navy {
+  background-color: var(--c-navy);
+  color: var(--c-paper);
+}
+
+.band--orange .btn--whatsapp:hover,
+.btn--navy:hover {
+  background-color: var(--c-ink);
 }
 
 .visually-hidden {

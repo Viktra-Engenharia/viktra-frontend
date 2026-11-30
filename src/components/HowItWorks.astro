@@ -55,7 +55,7 @@ const icons: Record<StepIcon, ImageMetadata> = {
 
     <div class="how__actions">
       <a
-        class="btn-whatsapp"
+        class="btn btn--whatsapp"
         href={whatsappUrl}
         data-track="whatsapp_click"
         data-track-location="how-it-works"
@@ -72,7 +72,7 @@ const icons: Record<StepIcon, ImageMetadata> = {
     --badge-size: 4.5rem;
 
     padding-block: var(--space-8);
-    background-color: var(--color-white);
+    background-color: var(--c-white);
   }
 
   .how__intro {
@@ -96,7 +96,7 @@ const icons: Record<StepIcon, ImageMetadata> = {
     bottom: calc(-1 * var(--space-6));
     left: calc(var(--badge-size) / 2 - 0.25rem);
     width: 0.5rem;
-    background-color: var(--color-orange);
+    background-color: var(--c-orange);
     content: "";
   }
 
@@ -115,12 +115,12 @@ const icons: Record<StepIcon, ImageMetadata> = {
     width: var(--badge-size);
     height: var(--badge-size);
     place-items: center;
-    background-color: var(--color-orange);
-    color: var(--color-white);
+    background-color: var(--c-orange);
+    color: var(--c-white);
   }
 
   .how__item--highlight .how__badge {
-    background-color: var(--color-navy);
+    background-color: var(--c-navy);
   }
 
   /* Source icons are black line art; invert renders them white on the badges. */
@@ -133,14 +133,14 @@ const icons: Record<StepIcon, ImageMetadata> = {
 
   .how__title {
     margin: 0;
-    font-family: var(--font-heading);
+    font-family: var(--f-display);
     font-size: var(--text-lg);
     line-height: 1.2;
     text-transform: uppercase;
   }
 
   .how__number {
-    color: var(--color-navy);
+    color: var(--c-navy);
   }
 
   .how__description {
@@ -152,8 +152,8 @@ const icons: Record<StepIcon, ImageMetadata> = {
     display: inline-block;
     margin: var(--space-2) 0 0;
     padding: var(--space-1) var(--space-2);
-    background-color: var(--color-navy);
-    color: var(--color-white);
+    background-color: var(--c-navy);
+    color: var(--c-white);
     font-size: var(--text-xs);
     font-weight: 700;
   }
@@ -162,12 +162,12 @@ const icons: Record<StepIcon, ImageMetadata> = {
     margin-top: var(--space-7);
   }
 
-  .how__actions .btn-whatsapp {
+  .how__actions .btn--whatsapp {
     width: 100%;
   }
 
   @media (min-width: 640px) {
-    .how__actions .btn-whatsapp {
+    .how__actions .btn--whatsapp {
       width: auto;
     }
   }
@@ -193,7 +193,7 @@ const icons: Record<StepIcon, ImageMetadata> = {
       right: 0;
       left: 0;
       height: 1rem;
-      background-color: var(--color-orange);
+      background-color: var(--c-orange);
       content: "";
     }
 

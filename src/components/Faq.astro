@@ -30,7 +30,7 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
 
         <p class="faq__more">Ficou com alguma dúvida?</p>
         <a
-          class="btn-whatsapp faq__cta"
+          class="btn btn--whatsapp faq__cta"
           href={whatsappUrl}
           data-track="whatsapp_click"
           data-track-location="faq"
@@ -46,7 +46,7 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
 <style>
   .faq {
     padding-block: var(--space-8);
-    background-color: var(--color-white);
+    background-color: var(--c-white);
   }
 
   .faq__inner {
@@ -55,11 +55,11 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
 
   .faq__list {
     margin-top: var(--space-6);
-    border-top: 2px solid var(--color-navy);
+    border-top: 2px solid var(--c-navy);
   }
 
   .faq__item {
-    border-bottom: 2px solid var(--color-navy);
+    border-bottom: 2px solid var(--c-navy);
   }
 
   .faq__question {
@@ -86,8 +86,8 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
     height: 2rem;
     flex: 0 0 auto;
     place-items: center;
-    background-color: var(--color-orange);
-    color: var(--color-navy);
+    background-color: var(--c-orange);
+    color: var(--c-navy);
     font-size: 1.5rem;
     line-height: 1;
     content: "+";
