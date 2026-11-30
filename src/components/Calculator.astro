@@ -330,6 +330,11 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     text-transform: uppercase;
   }
 
+  /* A legend sits outside the fieldset's grid, so it needs its own gap. */
+  .calculator__fieldset > .calculator__label {
+    margin-bottom: var(--gap-s);
+  }
+
   .calculator__hint {
     margin: 0;
     color: var(--c-muted-dark);
@@ -383,8 +388,10 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     border-radius: 0;
     background-color: var(--c-paper);
     color: var(--c-navy);
-    font-size: 1.125rem;
+    /* 16px minimum: smaller makes iOS zoom into the field. */
+    font-size: 1rem;
     font-weight: 600;
+    text-overflow: ellipsis;
   }
 
   .calculator__input::placeholder {
@@ -551,8 +558,9 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     /* Not uppercase: units ("kWp") must keep their case. */
   }
 
+  /* Sized so "R$ 1.020 a R$ 1.140" stays on one line from 390px up. */
   .calculator__figure--main dd {
-    font-size: var(--fs-stat);
+    font-size: clamp(2rem, 9vw, 2.8rem);
     line-height: 1;
   }
 
@@ -571,17 +579,52 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
       padding: var(--gap-xl) var(--gap-l);
     }
 
+    .calculator__input {
+      font-size: 1.125rem;
+    }
+
     .calculator__options {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 960px) {
+    /* Header + panel must fit one desktop screen (sections are 100svh). */
+    .calculator {
+      padding-block: var(--gap-xl);
+    }
+
     .calculator__head {
       grid-template-columns: 1.4fr 1fr;
       gap: var(--gap-l);
       align-items: end;
-      margin-bottom: var(--gap-xl);
+    }
+
+    /* Split header (DESIGN §2: --fs-h2-sm for titles inside split layouts): two lines, not three. */
+    .calculator__title {
+      font-size: var(--fs-h2-sm);
+    }
+
+    .calculator__form {
+      gap: var(--gap-m) var(--gap-l);
+    }
+
+    /* One line for "R$ 1.020 a R$ 1.140" in the half-width column. */
+    .calculator__figure--main dd {
+      font-size: clamp(2.2rem, 3.4vw, 3rem);
+    }
+
+    .calculator__result-title,
+    .calculator__preview-title {
+      margin-bottom: var(--gap-m);
+    }
+
+    .calculator__figure {
+      padding-block: var(--gap-s);
+    }
+
+    .calculator__disclaimer {
+      margin: var(--gap-m) 0;
     }
 
     .calculator__options {
@@ -597,7 +640,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     .calculator__main,
     .calculator__preview,
     .calculator__result {
-      padding: var(--gap-xl);
+      padding: var(--gap-l) var(--gap-xl);
     }
 
     .calculator__preview,
@@ -608,8 +651,7 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
     .calculator__preview {
       display: grid;
-      align-self: stretch;
-      align-content: center;
+      align-content: start;
     }
 
     .calculator__preview[hidden] {
