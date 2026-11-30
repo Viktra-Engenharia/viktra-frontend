@@ -7,8 +7,9 @@
 - Project rules (goal, stack, design, SEO, content) live in `AGENTS.md` (imported above). **Don't duplicate**
   them here; if something is a project rule, edit `AGENTS.md`.
 - Talk to the user in **English**, briefly. Site copy stays in pt-BR.
-- Before building a section, **look at its mockup image** in `design/mockup/`. The mockup is the visual
-  reference, but the page structure and conversion rules in `AGENTS.md` win; report deviations in the summary.
+- Before building a section, read its part of `docs/design/DESIGN.md` and open `docs/design/reference/` in the
+  browser. The reference is visual only (placeholder content); the page structure and conversion rules in
+  `AGENTS.md` win. After each section: build, check at 390 and 1440px, report deviations and TODOs, wait for OK.
 - New tasks: start with a short plan and wait for approval.
 - Prefer editing existing files; no extra docs or files unless asked.
 - Validate with `npm run dev -- --host`; always finish with `npm run build`.
@@ -17,8 +18,9 @@
 
 ## Project memory (update when we decide something new)
 
-- Goal: get visitors to message Viktra on WhatsApp. No lead form for now.
-- Footer: keep as is (no blog/other pages yet).
+- Goal: get visitors to message Viktra on WhatsApp. No lead form for now (reconfirmed 2026-11-30, despite the briefing).
+- Visual direction "Obra em campo" approved (docs/design/DESIGN.md); brand orange `#fc6e00` (2026-11-30).
+- Footer: DESIGN navy 4-column footer with data from `site.ts`; no blog/social links yet (2026-11-30).
 - No sticky WhatsApp bar on mobile (removed 2026-11-26); in-page CTAs only.
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.

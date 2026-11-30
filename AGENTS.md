@@ -32,7 +32,7 @@ Site language: **pt-BR**. Code language (identifiers, components, commits, these
 | 5 | `AfterSales` | Warranty and after-sales + short credibility block (USP engineers, CREA-SP, years in business) | `PosInstalacao` + `Sobre` (reduced) |
 | 6 | `Faq` | Real objections (cloudy days, roof type, approval time, financing, maintenance, warranty) | new |
 | 7 | `FinalCta` | Last WhatsApp push + company contact data | `Contato` |
-| — | `Footer` | **Keep as is.** No blog/other pages exist yet | `Footer` |
+| — | `Footer` | Navy, 4 columns (slogan, address, contact, CREA/CNPJ) from `site.ts`. No blog/social links yet | `Footer` |
 
 Shrunk or removed: `Produtos` → at most a small "também fazemos" strip; `OndeEstamos` → one line
 ("atendemos SP e GO" + cities with real installations); `Sobre` → credibility block inside `AfterSales`.
@@ -96,7 +96,11 @@ Run `npm run build` after every relevant change and fix errors/warnings before f
 ## Structure
 
 ```
-design/mockup/     # Canva mockup images (desktop only, institutional version — layout/style reference)
+docs/
+  BRIEFING-LANDING-VIKTRA.md       # conversion briefing (content, structure, legal, performance)
+  design/DESIGN.md                 # approved visual system "Obra em campo" (wins on look and feel)
+  design/reference/                # static HTML concept: visual reference only, placeholder content
+  design/initial-mockup-landing/   # old Canva mockup (institutional, superseded by DESIGN.md)
 public/            # robots.txt, favicon, og-image
 src/
   assets/          # optimizable images and SVGs
@@ -114,37 +118,34 @@ src/
 
 ## Design tokens
 
-Defined in `:root` in `global.css`. **Always use the variables**, never raw hex in components.
+Visual direction: **"Obra em campo"**, fully specified in `docs/design/DESIGN.md` (tokens §2, contrast §3,
+typography §4, shapes §5, components §7, motion §8). Follow it; this section only summarizes.
 
-```css
-:root {
-  --color-navy:   #0e1e48; /* titles, dark backgrounds, main text */
-  --color-orange: #fc4f00; /* CTAs, highlights, icons, bands */
-  --color-bg:     #f7f7f7; /* light background */
-  --color-white:  #ffffff;
-}
-```
+- Tokens from DESIGN §2 in `:root` of `global.css` (`--c-*`, `--f-*`, `--fs-*`, `--cut`, `--slant`, ...).
+  **Always use the variables**, never raw hex in components.
+- Brand orange **`#fc6e00`** (`--c-orange`, decided 2026-11-30). Orange **text** on light backgrounds uses
+  `--c-orange-ink` (`#b84f00`). Navy `#0e1e48`, paper `#f7f7f7`.
+- Headings, buttons, eyebrows, numbers: **Oswald**, uppercase. Body: **Montserrat**. Ship only the weights in use.
+- No rounded corners, no shadows; V-cut bands, slanted buttons, triangle bullets, outlined numerals (decorative only).
+- One consistent CTA style: slanted button; WhatsApp = orange fill + navy text (on orange bands: navy fill + paper text).
+- `clip-path` hides outlines: clipped elements show focus with an inset outline or inset `box-shadow`.
 
-- Headings: **Oswald** (uppercase, bold). Body: **Montserrat**. (Confirm with Canva.)
-- Visual style from the mockup: straight blocks (no big radii), orange bands, orange underline under section
-  titles, orange cards with white icons, navy "ECONOMIA" block. Paper texture optional, never at LCP cost.
-- WhatsApp buttons may use the brand orange (navy text) — keep one consistent CTA style across the page.
-- Spacing and font sizes in variables (`--space-*`, `--text-*`); fluid type with `clamp()`.
-
-### Contrast (approximate — respect it)
+### Contrast (DESIGN §3 — respect it)
 
 | Combination | Ratio | Allowed for |
 |---|---|---|
-| Navy on `#f7f7f7` | ≈ 15:1 | any text |
-| Navy on orange | ≈ 4.8:1 | any text |
-| Orange on navy | ≈ 4.8:1 | any text |
-| White on orange | ≈ 3.4:1 | **large text only** (≥ 24px, or ≥ 18.66px bold) and icons |
-| Orange on `#f7f7f7` | ≈ 3.1:1 | large/decorative elements only, never small text |
+| Navy on paper | 15.1 | any text |
+| Navy on orange | 5.7 | any text (default text colour on orange) |
+| Orange on navy | 5.7 | any text |
+| Orange-ink `#b84f00` on paper | 4.7 | any orange text on light backgrounds |
+| Orange on paper | 2.7 | **never text**: fills, shapes, underlines, icons next to a label |
+| White/paper on orange | 2.7–2.9 | **never text or icons** |
+| Grey `#919191` on paper | 2.9 | never text; use `--c-muted` |
 
 ## Responsive
 
-- **Mobile-first**: base styles for ~320–390px; scale up with `min-width` (640, 768, 1024, 1280px).
-- Content `max-width` ~1200px centered; no horizontal scroll at any width.
+- **Mobile-first**: base styles for ~320–390px; scale up with `min-width` (640, 960, 1240px, per DESIGN §6).
+- Container `--container` (`min(1240px, 92vw)`); no horizontal scroll at any width (`overflow-x: clip` wrapper).
 - Left-aligned text on mobile (the mockup's justified text only on wide screens, if at all).
 - Touch targets ≥ 44×44px.
 - Test at 320, 390, 768, 1024, 1440px — and inside Instagram's in-app browser.
@@ -187,11 +188,13 @@ Defined in `:root` in `global.css`. **Always use the variables**, never raw hex 
 
 ## Workflow
 
-1. Read this file and the relevant mockup in `design/mockup/` before writing code.
+1. Read this file, `docs/design/DESIGN.md` and the matching part of `docs/design/reference/` before writing code.
+   Precedence: user → `docs/BRIEFING-LANDING-VIKTRA.md` (content, structure, legal) → DESIGN.md (look) →
+   reference HTML. Decisions recorded here and in `CLAUDE.md` (no lead form, no sticky bar, Fio B) override the briefing.
 2. Larger tasks: propose a short plan and wait for approval.
 3. One section at a time, mobile-first, without touching files outside the scope.
 4. Run `npm run build` (and `npx astro check`) with no errors.
-5. When done: summarize changes, mockup deviations, and pending `TODO(conteudo)` items.
+5. When done: summarize changes, deviations from DESIGN.md/reference, and pending `TODO(conteudo)` items.
 6. Small commits, Conventional Commits (`feat:`, `fix:`, `style:`, `chore:`, `docs:`).
 7. When unsure about content, design or scope: **ask**, don't assume.
 
