@@ -66,12 +66,14 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
 
 <style>
   .footer {
-    padding-block: var(--gap-xl) var(--gap-l);
+    /* The page uses viewport-fit=cover: keep the last line above the iPhone home indicator. */
+    padding-block: var(--gap-xl) calc(var(--gap-l) + env(safe-area-inset-bottom, 0px));
     color: var(--c-muted-dark);
     font-size: var(--fs-small);
   }
 
-  .footer p {
+  /* Zero specificity, so class rules below (copyright, hours) can still set their own margins. */
+  :where(.footer p) {
     margin: 0;
   }
 
@@ -102,8 +104,10 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
     text-transform: uppercase;
   }
 
+  /* Pull the first 44px tap box up by its padding so its text lines up with the first line of the
+     neighbouring columns. */
   .footer__links {
-    margin: 0;
+    margin: calc((1.6em - 44px) / 2) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -141,7 +145,7 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
   }
 
   .footer__copyright {
-    margin-top: var(--gap-xl);
+    margin-top: var(--gap-l);
     padding-top: var(--gap-m);
     border-top: 1px solid var(--c-line-dark);
   }
@@ -156,6 +160,10 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
     .footer__grid {
       grid-template-columns: 1.5fr 1fr 1fr 1fr;
       gap: 30px;
+    }
+
+    .footer__copyright {
+      margin-top: var(--gap-xl);
     }
   }
 </style>
