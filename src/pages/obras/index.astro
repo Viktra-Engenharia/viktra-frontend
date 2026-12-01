@@ -28,6 +28,7 @@ const empty = obras.length === 0;
           ]}
         />
         <h1 class="display page-title">Obras <span class="hl">entregues</span></h1>
+        <p class="page-lead">Instalações de energia solar entregues pela Viktra em São Carlos e região, com a geração mensal e a economia anual de cada uma.</p>
         {
           empty ? (
             <div class="empty-state">
@@ -47,9 +48,9 @@ const empty = obras.length === 0;
       </div>
     </div>
     <CtaBand
-      title={empty ? 'Quer ver uma obra de perto?' : 'Seu telhado pode ser a próxima'}
+      title={empty ? 'Quer ver uma obra de perto?' : 'A próxima obra pode ser no seu telhado'}
       text="Mande a conta de luz e receba uma proposta sem compromisso."
-      location="cta-band"
+      location="project-page"
     />
   </div>
 </SiteLayout>

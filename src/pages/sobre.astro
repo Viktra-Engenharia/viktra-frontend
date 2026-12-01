@@ -49,11 +49,11 @@ const stats = [
             Engenharia solar em <span class="hl">São Carlos</span>
           </h1>
           <p class="page-lead">
-            Na Viktra, quem projeta o seu sistema é engenheiro: somos engenheiros mecatrônicos formados pela USP.
+            Na Viktra, quem projeta o seu sistema são engenheiros mecatrônicos formados pela USP, com registro no CREA-SP.
           </p>
           <p class="about-hero__copy">
-            Cuidamos de tudo para você: vistoria gratuita, projeto, aprovação na distribuidora e instalação, com o
-            sistema gerando em 30 a 45 dias. Além de energia solar, instalamos carregadores para carro elétrico e
+            Cuidamos de tudo, da vistoria gratuita à aprovação na distribuidora e à instalação, e o seu sistema começa
+            a gerar em 30 a 45 dias. Além de energia solar, instalamos carregadores para carro elétrico e
             boilers.
           </p>
           <p class="about-hero__copy about-hero__copy--strong">Quer saber quanto você pode economizar?</p>
@@ -132,6 +132,11 @@ const stats = [
 </SiteLayout>
 
 <style>
+  /* The next band's top cut overlaps this section by --cut; add it back so the peak doesn't reach the button. */
+  .about-hero {
+    padding-bottom: calc(var(--space-section) + var(--cut));
+  }
+
   .about-hero__inner {
     display: grid;
     gap: var(--gap-l);
@@ -172,8 +177,9 @@ const stats = [
     justify-self: stretch;
   }
 
+  /* Mirrors the top (cut + section space): the CTA band's notch overlaps the bottom by --cut. */
   .founders {
-    padding-bottom: var(--space-section);
+    padding-bottom: calc(var(--space-section) + var(--cut));
   }
 
   .founders__grid {
