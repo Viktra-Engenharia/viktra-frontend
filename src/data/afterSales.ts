@@ -2,13 +2,15 @@ export interface AfterSalesTile {
   title: string;
   /** Short items shown as a hairline list inside the tile. */
   items: string[];
+  /** Flip tile: support icon on the front, the support contact (photo + WhatsApp) on the back. */
+  support?: boolean;
 }
 
 // After-sales services, grouped into service tiles (DESIGN §7). Labels come from the approved mockup list.
 export const afterSalesTiles: AfterSalesTile[] = [
   { title: 'Monitoramento', items: ['Monitoramento do sistema', 'Relatórios mensais'] },
   { title: 'Manutenção', items: ['Equipe de manutenção', 'Acionamento de seguros'] },
-  { title: 'Suporte', items: ['Canal de dúvidas', 'Acompanhamento personalizado'] },
+  { title: 'Suporte', items: ['Canal de dúvidas', 'Acompanhamento personalizado'], support: true },
 ];
 
 // Confirmed 2026-11-30 (same terms as the "Qual é a garantia?" FAQ answer); keep both in sync.

@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import andreyImage from '../assets/images/founder-andrey.png';
 import ricardoImage from '../assets/images/founder-ricardo.png';
+import supportImage from '../assets/images/support.png';
 
 export interface Founder {
   name: string;
@@ -31,3 +32,9 @@ export const founders: Founder[] = [
     photo: andreyImage,
   },
 ];
+
+/** After-sales support contact shown on the back of the "Suporte" tile; phone in site.contact. */
+export const support: { name: string; photo: ImageMetadata } = {
+  name: 'João Correia',
+  photo: supportImage,
+};
