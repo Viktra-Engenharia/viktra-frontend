@@ -33,7 +33,7 @@ Carregar o carro em casa, durante a noite, pelo custo da sua energia, sem depend
 - **Proposta.** Você recebe o orçamento com tudo o que será feito.
 - **Instalação e testes.** Montamos o circuito e o carregador e testamos a recarga com o seu carro.
 
-## Prazo, garantia e segurança
+## Segurança da instalação
 
 Um carregador puxa muita potência por horas seguidas. Ligado em fiação comum ou sem proteção, aquece cabos, derruba disjuntores e pode virar risco de incêndio. Por isso cada instalação é dimensionada para o seu imóvel, seguindo as normas técnicas.
 

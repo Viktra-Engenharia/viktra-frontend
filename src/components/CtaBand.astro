@@ -7,9 +7,10 @@ interface Props {
   text?: string;
   location: CtaLocation;
   headingLevel?: 2 | 3;
+  buttonLabel?: string;
 }
 
-const { title, text, location, headingLevel = 2 } = Astro.props;
+const { title, text, location, headingLevel = 2, buttonLabel = 'Pedir orçamento no WhatsApp' } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
@@ -24,7 +25,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
       data-track-location={location}
     >
       <WhatsAppIcon />
-      Pedir orçamento no WhatsApp
+      {buttonLabel}
     </a>
   </div>
 </section>

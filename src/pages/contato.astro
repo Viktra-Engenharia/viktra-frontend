@@ -1,6 +1,5 @@
 ---
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import CtaBand from '../components/CtaBand.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -33,7 +32,7 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
         data-track-location="contact-page"
       >
         <WhatsAppIcon />
-        Chamar no WhatsApp
+        Falar no WhatsApp
       </a>
 
       <address class="contact-page__list">
@@ -78,8 +77,6 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURICompo
       </address>
     </div>
   </section>
-
-  <CtaBand title="Vamos conversar sobre o seu projeto?" location="cta-band" />
 
   <JsonLd data={localBusiness()} />
 </SiteLayout>

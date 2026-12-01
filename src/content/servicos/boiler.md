@@ -33,7 +33,7 @@ draft: false
 - **Proposta.** Você recebe o orçamento com o volume indicado e tudo o que será feito.
 - **Instalação e testes.** Montamos, ligamos e testamos todos os pontos de água quente.
 
-## Prazo, garantia e segurança
+## Segurança da instalação
 
 Um boiler cheio pode pesar centenas de quilos e trabalha com água quente sob pressão. Instalado sem a estrutura, as válvulas ou a proteção elétrica corretas, pode vazar, danificar o forro ou trazer risco de choque. Por isso avaliamos cada local antes de instalar.
 
