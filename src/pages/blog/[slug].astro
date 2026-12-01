@@ -7,7 +7,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import JsonLd from '../../components/seo/JsonLd.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { formatDate, getPosts, readingTime, relatedPosts } from '../../lib/blog';
+import { formatDate, getPosts, readingTime, relatedPosts, wordCount } from '../../lib/blog';
 import { blogPosting, faqPage } from '../../lib/schema';
 
 export const getStaticPaths = (async () => {
@@ -19,18 +19,34 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post, related } = Astro.props;
-const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, cover, coverAlt, faq, autor, draft } = post.data;
+const { Content, headings } = await render(post);
+const { title, seoTitle, description, keyword, resumo, pubDate, updatedDate, cover, coverAlt, tags, faq, fontes, autor, draft } =
+  post.data;
 const path = `/blog/${post.id}/`;
 const minutes = readingTime(post.body);
+// Table of contents only when the article has enough sections to be worth jumping between.
+const toc = headings.filter((heading) => heading.depth === 2);
+const showToc = toc.length >= 3;
 
 const graph = [
-  blogPosting({ title, description, path, pubDate, updatedDate, image: cover?.src }),
+  blogPosting({
+    title,
+    description,
+    path,
+    pubDate,
+    updatedDate,
+    image: cover?.src,
+    author: autor,
+    keyword,
+    section: tags[0],
+    wordCount: wordCount(post.body),
+    citations: fontes.map((fonte) => fonte.url),
+  }),
   ...(faq.length > 0 ? [faqPage(faq.map((item) => ({ question: item.pergunta, answer: item.resposta })))] : []),
 ];
 ---
 
-<SiteLayout title={title} description={description} ogType="article" ogImage={cover?.src} noindex={draft}>
+<SiteLayout title={seoTitle ?? title} description={description} ogType="article" ogImage={cover?.src} noindex={draft}>
   <article class="post page-head band--paper">
     <div class="container post__inner">
       <Breadcrumbs
@@ -73,6 +89,36 @@ const graph = [
         )
       }
 
+      {
+        resumo.length > 0 && (
+          <aside class="post__summary" aria-labelledby="post-summary-title">
+            <p id="post-summary-title" class="post__summary-title">Resposta rápida</p>
+            <ul class="post__summary-list">
+              {resumo.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+
+      {
+        showToc && (
+          <nav class="post__toc" aria-labelledby="post-toc-title">
+            <p id="post-toc-title" class="post__toc-title">Neste artigo</p>
+            <ol class="post__toc-list">
+              {toc.map((heading) => (
+                <li>
+                  <a class="post__toc-link" href={`#${heading.slug}`}>
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
       <div class="prose">
         <Content />
       </div>
@@ -89,6 +135,23 @@ const graph = [
                 </details>
               ))}
             </div>
+          </section>
+        )
+      }
+
+      {
+        fontes.length > 0 && (
+          <section class="post__sources" aria-labelledby="post-sources-title">
+            <h2 id="post-sources-title" class="post__sources-title">Fontes</h2>
+            <ul class="post__sources-list">
+              {fontes.map((fonte) => (
+                <li>
+                  <a class="post__sources-link" href={fonte.url} rel="noopener">
+                    {fonte.titulo}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         )
       }
@@ -206,6 +269,33 @@ const graph = [
     font-weight: 600;
   }
 
+  /* Tables: block + overflow so a wide table scrolls inside itself, never the page. */
+  .prose :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 0 var(--gap-l);
+    border-collapse: collapse;
+    font-size: var(--fs-small);
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: var(--gap-s) var(--gap-m) var(--gap-s) 0;
+    border-bottom: 1px solid var(--c-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    border-bottom: 2px solid var(--c-navy);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
   .prose :global(img) {
     display: block;
     max-width: 100%;
@@ -266,6 +356,83 @@ const graph = [
   .post__faq-a {
     margin: 0 0 var(--gap-m);
     padding-left: calc(24px + var(--gap-m));
+  }
+
+  .post__summary,
+  .post__toc {
+    max-width: 68ch;
+    padding: var(--gap-m) var(--gap-l);
+    background-color: var(--c-white);
+  }
+
+  .post__summary {
+    border-left: 6px solid var(--c-orange);
+  }
+
+  .post__toc {
+    border-left: 6px solid var(--c-navy);
+  }
+
+  .post__summary-title,
+  .post__toc-title,
+  .post__sources-title {
+    margin: 0 0 var(--gap-s);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .post__summary-list,
+  .post__toc-list,
+  .post__sources-list {
+    display: grid;
+    gap: var(--gap-s);
+    margin: 0;
+    padding-left: var(--gap-l);
+  }
+
+  .post__summary-list li::marker,
+  .post__toc-list li::marker {
+    color: var(--c-orange-ink);
+    font-weight: 700;
+  }
+
+  /* Inline links keep the list marker on the first line; the li padding gives a 32px+ tap row. */
+  .post__toc-list li,
+  .post__sources-list li {
+    padding-block: 4px;
+  }
+
+  .post__toc-link,
+  .post__sources-link {
+    color: var(--c-navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .post__toc-link:focus-visible,
+  .post__sources-link:focus-visible {
+    outline: 3px solid var(--c-orange-ink);
+    outline-offset: 2px;
+  }
+
+  .post__sources {
+    max-width: 68ch;
+    font-size: var(--fs-small);
+  }
+
+  .post__sources-link {
+    color: var(--c-muted);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(h2) {
+    scroll-margin-top: var(--gap-xl);
   }
 
   @media (prefers-reduced-motion: reduce) {

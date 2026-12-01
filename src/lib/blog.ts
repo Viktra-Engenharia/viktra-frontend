@@ -54,10 +54,18 @@ export function relatedPosts(posts: BlogPost[], current: BlogPost, limit = 3): B
     .map((item) => item.post);
 }
 
-/** Reading time in minutes from the raw markdown body (about 200 words per minute, minimum 1). */
+/** Word count of the raw markdown body, ignoring code blocks and HTML comments. */
+export function wordCount(body = ''): number {
+  return body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+/** Reading time in minutes (about 200 words per minute, minimum 1). */
 export function readingTime(body = ''): number {
-  const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+  return Math.max(1, Math.round(wordCount(body) / 200));
 }
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

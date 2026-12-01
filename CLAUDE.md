@@ -35,6 +35,8 @@
 - Hosting: Cloudflare Pages (2026-11-30). Domain: www.viktra.com.br.
 - Website approved 2026-11-30: multi-page institutional site at `/`; landing moved to `/energia-solar-sao-carlos/`
   (Instagram bio link must point there). Blog ships with a reusable post template only, no real posts yet.
+- Blog posts are written with the `viktra-blog` skill (`.claude/skills/viktra-blog/`) and always land as
+  `draft: true` until a person reviews them; post model has `seoTitle`, `keyword`, `resumo`, `fontes` (2026-12-01).
 - Blog URL (separate project): _(TBD)_
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
 - Analytics tool: _(TBD — prefer cookieless)_

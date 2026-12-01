@@ -3,12 +3,26 @@
 # /blog/<slug-do-post>/), preencha tudo e troque `draft` para false. Mantido com draft: true, ele aparece
 # só no ambiente de desenvolvimento (npm run dev), nunca no site publicado.
 
-# title: título do artigo (vira o h1). Até 60 caracteres; coloque a palavra-chave principal no começo.
-title: "TODO(conteudo): título com a palavra-chave principal (até 60 caracteres)"
+# title: título do artigo (vira o h1). Escrito como a pessoa pergunta; palavra-chave principal no começo.
+title: "TODO(conteudo): título com a palavra-chave principal"
+
+# seoTitle: opcional. Título da aba e do Google (até 60 caracteres; o build recusa mais). Sem ele, usa `title`.
+# Use quando o `title` passar de 60 caracteres. Termine com " | Viktra" se couber.
+seoTitle: "TODO(conteudo): título curto para o Google | Viktra"
 
 # description: meta description e resumo nos cards. Até 160 caracteres (o build recusa mais que isso).
-# Responda a busca em uma frase e convide para ler.
+# Responda a busca em uma frase, com a palavra-chave, e convide para ler.
 description: "TODO(conteudo): resumo de uma ou duas frases que responde a dúvida do leitor (até 160 caracteres)."
+
+# keyword: a frase de busca principal do post (ex.: "quanto custa energia solar em São Carlos").
+# Deve aparecer no title, na description, na primeira frase do texto e em pelo menos um "##".
+keyword: "TODO(conteudo): palavra-chave principal"
+
+# resumo: "Resposta rápida" no topo do artigo. 2 a 5 frases curtas que respondem a busca sozinhas
+# (é o trecho que o Google costuma destacar). Sem números que a Viktra não comprove.
+resumo:
+  - "TODO(conteudo): resposta direta em uma frase."
+  - "TODO(conteudo): segundo ponto essencial."
 
 # pubDate: data de publicação (AAAA-MM-DD). Troque pela data real.
 pubDate: 2026-01-01
@@ -38,6 +52,12 @@ faq:
   - pergunta: "TODO(conteudo): pergunta real de cliente?"
     resposta: "TODO(conteudo): resposta curta, direta e verdadeira."
 
+# fontes: links públicos que comprovam cada regra, norma ou número geral citado no texto (ANEEL, leis,
+# INMETRO, ABNT, distribuidora, CRESESB...). Aparecem em "Fontes" no fim do artigo e no JSON-LD.
+fontes:
+  - titulo: "TODO(conteudo): nome da fonte (órgão, documento)"
+    url: "https://www.gov.br/aneel/"
+
 # draft: true esconde o post do site publicado. Troque para false só quando o texto estiver completo,
 # sem nenhum TODO(conteudo) restante.
 draft: true
@@ -50,7 +70,10 @@ Apague estes comentários e substitua cada TODO(conteudo) por conteúdo real. N�
 prazos, preços nem economias: só afirme o que a Viktra consegue comprovar.
 -->
 
-TODO(conteudo): Introdução de 2 a 3 linhas que respondem direto a dúvida que levou a pessoa a buscar este assunto. Quem lê só estas linhas já deve sair com a resposta principal.
+TODO(conteudo): Introdução de 2 a 3 linhas que respondem direto a dúvida que levou a pessoa a buscar este assunto, com a palavra-chave na primeira frase. Quem lê só estas linhas já deve sair com a resposta principal.
+
+<!-- "Resposta rápida" (campo `resumo`) e o índice "Neste artigo" (a partir de 3 seções "##") aparecem
+automaticamente acima do texto. Use títulos "##" escritos como perguntas: viram o índice e links diretos. -->
 
 ## TODO(conteudo): Primeira seção (use a pergunta que o leitor faria)
 
