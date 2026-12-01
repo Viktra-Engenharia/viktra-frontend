@@ -4,12 +4,10 @@ import JsonLd from '../components/seo/JsonLd.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { localBusiness } from '../lib/schema';
-import { getWhatsAppCtaUrl, site } from '../data/site';
+import { fullAddress, getWhatsAppCtaUrl, mapsUrl as mapUrl, site } from '../data/site';
 
 const phoneHref = `tel:+${site.contact.whatsappNumber.replace(/\D/g, '')}`;
 const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
-const fullAddress = `${site.address.streetAddress}, ${site.address.locality} - ${site.address.region}`;
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
 ---
 
 <SiteLayout

@@ -1,14 +1,13 @@
 ---
-import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import MapPinIcon from './icons/MapPinIcon.astro';
 import { faq, getAnsweredFaq } from '../data/faq';
-import { getWhatsAppCtaUrl } from '../data/site';
+import { mapsUrl, site } from '../data/site';
 
 // In dev, unanswered questions are shown with a TODO so the layout can be reviewed;
 // in production only answered ones render (and the section disappears if there are none).
 const items = import.meta.env.DEV
   ? faq.map((item) => ({ ...item, answer: item.answer ?? 'TODO(conteudo): resposta pendente.' }))
   : getAnsweredFaq();
-const whatsappUrl = getWhatsAppCtaUrl('faq');
 ---
 
 {
@@ -33,10 +32,10 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
         </div>
 
         <div class="faq__cta">
-          <p class="faq__more">Não achou a sua dúvida? Pergunte direto pra gente.</p>
-          <a class="btn btn--whatsapp" href={whatsappUrl} data-track="whatsapp_click" data-track-location="faq">
-            <WhatsAppIcon />
-            Perguntar no WhatsApp
+          <p class="faq__more">Prefere tirar dúvidas pessoalmente? Passe no nosso escritório em {site.address.locality}.</p>
+          <a class="btn btn--maps" href={mapsUrl} data-track="maps_click" data-track-location="faq">
+            <MapPinIcon />
+            Abrir no Google Maps
           </a>
         </div>
       </div>
@@ -139,12 +138,12 @@ const whatsappUrl = getWhatsAppCtaUrl('faq');
     font-weight: 600;
   }
 
-  .faq__cta .btn--whatsapp {
+  .faq__cta .btn--maps {
     width: 100%;
   }
 
   @media (min-width: 640px) {
-    .faq__cta .btn--whatsapp {
+    .faq__cta .btn--maps {
       width: auto;
     }
   }

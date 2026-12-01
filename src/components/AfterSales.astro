@@ -1,12 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import MapPinIcon from './icons/MapPinIcon.astro';
 import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
 import creaLogo from '../assets/logo/crea-sp-white.png';
 import { founders } from '../data/team';
-import { getWhatsAppCtaUrl, site } from '../data/site';
-
-const whatsappUrl = getWhatsAppCtaUrl('after-sales');
+import { mapsUrl, site } from '../data/site';
 
 // The warranty tile ships only with confirmed warranties; in dev it shows a TODO slot.
 const showWarrantyTile = warranties.length > 0 || import.meta.env.DEV;
@@ -127,13 +125,13 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
 
         <div class="after-sales__actions">
           <a
-            class="btn btn--whatsapp"
-            href={whatsappUrl}
-            data-track="whatsapp_click"
+            class="btn btn--maps"
+            href={mapsUrl}
+            data-track="maps_click"
             data-track-location="after-sales"
           >
-            <WhatsAppIcon />
-            Tirar dúvidas no WhatsApp
+            <MapPinIcon />
+            Ver no Google Maps
           </a>
         </div>
       </div>
@@ -424,7 +422,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     display: grid;
   }
 
-  .after-sales__actions .btn--whatsapp {
+  .after-sales__actions .btn--maps {
     width: 100%;
   }
 
@@ -442,7 +440,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       height: 6.5rem;
     }
 
-    .after-sales__actions .btn--whatsapp {
+    .after-sales__actions .btn--maps {
       width: auto;
     }
   }
@@ -534,7 +532,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       margin-top: auto;
     }
 
-    .after-sales__actions .btn--whatsapp {
+    .after-sales__actions .btn--maps {
       width: 100%;
     }
   }

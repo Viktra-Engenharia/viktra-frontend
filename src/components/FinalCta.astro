@@ -1,11 +1,17 @@
 ---
-import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import MapPinIcon from './icons/MapPinIcon.astro';
 import { getActiveOffer } from '../data/offer';
-import { getWhatsAppCtaUrl, site } from '../data/site';
+import { mapsUrl, site } from '../data/site';
 
-const whatsappUrl = getWhatsAppCtaUrl('final-cta');
 // Same number for WhatsApp and voice calls (confirmed 2026-11-30).
 const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
+
+const visitText = [
+  `Venha conversar com a nossa equipe: o escritório fica na ${site.address.streetAddress}, em ${site.address.locality}.`,
+  site.openingHours && `Atendemos ${site.openingHours.toLowerCase()}.`,
+]
+  .filter(Boolean)
+  .join('\n');
 
 const offer = getActiveOffer();
 // Noon in Brasília keeps the date on the right day whatever the build machine's time zone.
@@ -47,16 +53,16 @@ const offerEndsOn = offer
       Pronto para <span class="hl-slab">reduzir</span> sua conta de luz?
     </h2>
     <p class="final-cta__text">
-      Mande uma mensagem com o valor da sua conta e receba uma proposta sem compromisso.
+      {visitText}
     </p>
     <a
-      class="btn btn--whatsapp final-cta__button"
-      href={whatsappUrl}
-      data-track="whatsapp_click"
+      class="btn btn--maps final-cta__button"
+      href={mapsUrl}
+      data-track="maps_click"
       data-track-location="final-cta"
     >
-      <WhatsAppIcon />
-      Pedir orçamento no WhatsApp
+      <MapPinIcon />
+      Ver como chegar no Google Maps
     </a>
     <p class="final-cta__alt">ou ligue {phoneLabel}</p>
   </div>

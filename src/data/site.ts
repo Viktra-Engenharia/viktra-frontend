@@ -28,7 +28,7 @@ export const site = {
   areaServed: ['São Paulo (SP)'],
   // Year Viktra started operating (confirmed 2026-11-30); null = not shown.
   foundedYear: 2021 as number | null,
-  openingHours: 'Seg. a sex., 7h30 às 17h30' as string | null,
+  openingHours: 'Seg a sex, 7h30 às 17h30' as string | null,
 } as const;
 
 /**
@@ -80,3 +80,8 @@ export function getWhatsAppUrl(message: string): string {
 export function getWhatsAppCtaUrl(location: CtaLocation): string {
   return getWhatsAppUrl(whatsappMessages[location]);
 }
+
+export const fullAddress = `${site.address.streetAddress}, ${site.address.locality} - ${site.address.region}`;
+
+/** Google Maps search link for the office address (opens the Maps app on mobile). */
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
