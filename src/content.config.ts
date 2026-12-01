@@ -45,6 +45,9 @@ const obras = defineCollection({
 const servicos = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/servicos' }),
   // The file id (slug) is the URL segment. The markdown body is the page copy (no H1: the page renders `titulo`).
+  // Every service body uses the same H2s, in order: O que você ganha · O que está incluído (list) ·
+  // Como funciona (list, bold step names) · Prazo, garantia e segurança · O que define o preço ·
+  // Perguntas frequentes (H3 per question) · Peça seu orçamento/proposta (what to send on WhatsApp).
   schema: z.object({
     titulo: z.string(),
     seoTitle: z
