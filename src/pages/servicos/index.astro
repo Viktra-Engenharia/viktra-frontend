@@ -48,8 +48,9 @@ const crumbs = [
 </SiteLayout>
 
 <style>
+  /* Extra bottom padding: the CTA band's notch overlaps this section by --cut. */
   .svc-list {
-    padding-block: var(--space-section);
+    padding-block: var(--space-section) calc(var(--space-section) + var(--cut));
   }
 
   .svc-list__inner {

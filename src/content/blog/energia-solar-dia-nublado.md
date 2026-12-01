@@ -35,7 +35,7 @@ fontes:
     url: "https://cresesb.cepel.br/sundata/index.php"
   - titulo: "Click Petróleo e Gás — geração de energia solar em dias de chuva: o que muda na prática"
     url: "https://clickpetroleoegas.com.br/geracao-de-energia-solar-em-dias-de-chuva-o-que-muda-na-pratica/"
-draft: true
+draft: false
 ---
 
 Sim, **energia solar funciona em dia nublado**. As placas continuam gerando com a luz que atravessa as nuvens, só que menos do que em um dia de sol. E como o sistema é calculado pela média do ano inteiro, os dias nublados já estão previstos na conta.

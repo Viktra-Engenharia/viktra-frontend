@@ -41,7 +41,7 @@ fontes:
     url: "https://canalsolar.com.br/acidentes-origem-eletrica-superam-2-mil-casos-brasil/"
   - titulo: "Olhar Digital — Abracopel recomenda testar o DR uma vez por mês"
     url: "https://olhardigital.com.br/curiosidades/?p=36610"
-draft: true
+draft: false
 ---
 
 **DR e DPS** são dois dispositivos do quadro de luz que protegem coisas diferentes: o DR protege as pessoas contra choque elétrico, e o DPS protege os aparelhos contra surtos de tensão, como os causados por raios. Junto com os disjuntores e o aterramento, eles formam a proteção básica de uma casa segura.
