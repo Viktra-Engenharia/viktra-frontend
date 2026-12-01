@@ -46,7 +46,7 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 | W3 | Landing moved to `/energia-solar-sao-carlos/`, placeholder home | ✅ | |
 | W4 | Service content (`src/content/servicos/*.md`) + schema | ✅ | |
 | W5 | Serviços index + detail pages | ✅ | |
-| W6 | Sobre | ✅ | |
+| W6 | Sobre | ✅ | Simplified 2026-12-01: sales intro + WhatsApp CTA, founders cut-out with credentials beside it; values block cut |
 | W7 | Obras index (authorized only) | ✅ | Simplified 2026-12-01: photo + geração mensal + economia anual per obra; no detail pages |
 | W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | ✅ | |
 | W9 | Contato | ✅ | |

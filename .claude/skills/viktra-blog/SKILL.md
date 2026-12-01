@@ -11,16 +11,18 @@ Each post must **rank for one real search**, **answer it better than the pages a
 understood by **any reader** (from someone who has never seen a solar panel to an engineer), and lead
 naturally to a WhatsApp conversation.
 
-Output: one file `src/content/blog/<slug>.md`, built from `src/content/blog/modelo-de-post.md`, with
+Output: one file `src/content/blog/<slug>.md`, built from `src/content/blog/_modelo-de-post.md` (the `_` keeps it off the site), with
 `draft: true`. A human reviews it and switches `draft` off. Never publish it yourself.
 
 ## Ground rules (non-negotiable)
 
 - **pt-BR**, correct accents, Brazilian terms ("conta de luz", "placa solar", "disjuntor", "chuveiro").
 - **Never invent anything about Viktra**: prices, deadlines, savings, number of installations, clients,
-  brands, warranties or certifications. Use only what is in `src/data/site.ts`, `src/data/faq.ts`,
-  `src/content/servicos/*.md`, `CLAUDE.md` and `AGENTS.md`. Anything else Viktra-specific →
-  `TODO(conteudo): what is needed` in the text.
+  brands, services, warranties or certifications. Use only what is in `src/data/site.ts`, `src/data/faq.ts`,
+  `src/content/servicos/*.md`, `CLAUDE.md` and `AGENTS.md`.
+- **No `TODO`s or placeholders in a post, ever.** Write only what you can confirm (from the files above or
+  a public source). If a Viktra fact is not confirmed, leave it out and phrase the text so it reads complete
+  without it; list the missing fact in the report as a question for the team instead.
 - **Every rule, standard, law, tariff or general figure needs a public source**, checked online now, and
   listed in `fontes`. Prefer primary sources: gov.br/aneel, planalto.gov.br (laws), INMETRO, ABNT (cite
   the standard number, e.g. NBR 5410), CRESESB/CEPEL (solar irradiation), EPE, CPFL/Enel/Equatorial
@@ -59,7 +61,7 @@ seoTitle (≤60): ...
 Sections (## as questions): ...
 What we add that competitors don't: ...
 Internal links: ...
-Viktra facts needed (will be TODO): ...
+Viktra facts not confirmed (left out of the text, asked in the report): ...
 ```
 
 If the user is actively in the conversation, post the outline and wait for an OK. If they asked for the
@@ -115,24 +117,60 @@ Readability (most readers are on a phone, coming from Instagram):
 - `faq`: 3–5 questions taken from the research (People Also Ask), **not already answered by a `##`
   heading**, each answer 1–3 sentences and self-contained. They become FAQPage JSON-LD.
 - `pubDate`: today. `autor`: leave commented unless the user names who signs.
-- Images: never invent files. If there is no authorized real photo, leave `cover` commented and list
-  image suggestions in the report (what photo, why). Never text inside images. Every image needs a
-  descriptive `alt`.
+- Inline images: optional; same rules as the cover below, each with a descriptive `alt`.
 
-### 5. Save and verify
+### 5. Cover image (every post has one)
 
-1. Copy the template frontmatter structure; fill every field; delete the template's guidance comments.
+Prefer a real, authorized Viktra photo when the user provides one. Otherwise use a free stock photo:
+
+1. **Sources, in order:** Pexels (pexels.com) or Unsplash (unsplash.com, but **not "Unsplash+"** images,
+   which are paid). Both licenses allow free commercial use without permission. Never use Google Images,
+   other sites, or AI-generated images, and never anything marked editorial-only.
+   Pexels is easiest to search from the browser: collect `a[href*="/photo/"]` links + `img.alt` from the
+   search page, then preview candidates at
+   `https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&w=700`.
+2. **Choose a photo that:**
+   - shows the post's subject literally (cloudy sky + panels; an open breaker panel; an EV plugged in);
+   - is landscape (it's cropped to 16:10 on the page);
+   - has **no text, no prominent brand logos and no recognizable faces**;
+   - doesn't contradict Brazil (no foreign plugs/sockets, no right-hand-drive cars in close-up, no snow
+     on a post about São Carlos) and doesn't show unsafe practice (bare hands on live parts, no PPE);
+   - isn't presented as Viktra's work: it illustrates the topic, nothing more.
+3. **Confirm the license on the photo page** (Pexels shows "Free to use"; Unsplash shows "Free to use under
+   the Unsplash License") and note the photographer's name and the photo page URL.
+4. **Download** at ~1600px wide into `src/assets/blog/<slug>.jpg`:
+   - Pexels: `curl -sSfL -o src/assets/blog/<slug>.jpg "https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=1600"`
+   - Unsplash: the photo's `images.unsplash.com/photo-...` URL with `?w=1600&q=80&fm=jpg`.
+   Check it is a real JPEG of the expected size (`file src/assets/blog/<slug>.jpg`). Astro converts it
+   to AVIF/WebP at build time; don't commit anything above ~600 KB.
+5. **Frontmatter:**
+   ```yaml
+   cover: ../../assets/blog/<slug>.jpg
+   coverAlt: "objective pt-BR description of what is in the photo"
+   coverCredito:
+     autor: "Photographer name"
+     fonte: "Pexels"   # or "Unsplash"
+     url: "https://www.pexels.com/photo/..."
+   ```
+   The credit is shown under the cover ("Foto: autor / fonte").
+
+### 6. Save and verify
+
+1. Copy the template frontmatter structure; fill every field; delete the template's guidance comments
+   and every `TODO(conteudo)` (`grep TODO` on the file must return nothing).
 2. Keep `draft: true`.
 3. Run `npm run build` and fix any schema errors (title/description length, URL format).
 4. Optionally open `/blog/<slug>/` in the dev server (`npm run dev -- --host`) at 390px to check headings,
    "Resposta rápida", table of contents and FAQ.
 
-### 6. Report to the user (in English, short)
+### 7. Report to the user (in English, short)
 
 - File path and URL, keyword, seoTitle, description, word count.
-- Remaining `TODO(conteudo)` items (the Viktra facts the team must confirm).
+- Viktra facts left out because they aren't confirmed, as questions for the team (they could strengthen
+  the post once answered).
 - Sources used (one line each).
-- Suggested photos.
+- Cover photo used (photographer, source, license) and, if useful, a suggestion for a real Viktra photo
+  that could replace it later.
 - Claims an engineer should double-check before publishing.
 
 ## Updating an existing post
