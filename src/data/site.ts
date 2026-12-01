@@ -10,6 +10,8 @@ export const site = {
   themeColor: '#fc6e00',
   contact: {
     whatsappNumber: '+55 (16) 98163-9383',
+    // After-sales support line (João Correia, see `support` in team.ts).
+    supportWhatsappNumber: '+55 (16) 99793-9264',
     instagramHandle: '@viktra.sc',
     instagramUrl: 'https://www.instagram.com/viktra.sc/',
     email: 'contato@viktra.com.br',
@@ -42,6 +44,7 @@ export type CtaLocation =
   | 'how-it-works'
   | 'social-proof'
   | 'after-sales'
+  | 'after-sales-support'
   | 'faq'
   | 'final-cta'
   | 'offer'
@@ -60,6 +63,7 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   'how-it-works': 'Olá! Quero entender como funciona a instalação de energia solar.',
   'social-proof': 'Olá! Vi as obras da Viktra e quero um orçamento de energia solar.',
   'after-sales': 'Olá! Quero saber mais sobre a garantia e o pós-venda da Viktra.',
+  'after-sales-support': 'Olá! Sou cliente Viktra e preciso de suporte com o meu sistema.',
   faq: 'Olá! Tenho uma dúvida sobre energia solar.',
   'final-cta': 'Olá! Quero um orçamento de energia solar.',
   offer: 'Olá! Quero aproveitar a oferta do site da Viktra.',
@@ -72,8 +76,8 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   'blog-post': 'Olá! Li um artigo no blog da Viktra e quero tirar uma dúvida.',
 };
 
-export function getWhatsAppUrl(message: string): string {
-  const phoneNumber = site.contact.whatsappNumber.replace(/\D/g, '');
+export function getWhatsAppUrl(message: string, number: string = site.contact.whatsappNumber): string {
+  const phoneNumber = number.replace(/\D/g, '');
   return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 }
 

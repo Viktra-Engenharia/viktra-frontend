@@ -3,8 +3,13 @@ import { Image } from 'astro:assets';
 import MapPinIcon from './icons/MapPinIcon.astro';
 import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
 import creaLogo from '../assets/logo/crea-sp-white.png';
-import { founders } from '../data/team';
-import { mapsUrl, site } from '../data/site';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { founders, support } from '../data/team';
+import { getWhatsAppUrl, mapsUrl, site, whatsappMessages } from '../data/site';
+
+const supportUrl = getWhatsAppUrl(whatsappMessages['after-sales-support'], site.contact.supportWhatsappNumber);
+// "+55 (16) 99793-9264" → "(16) 99793-9264": the country code is noise for local visitors.
+const supportPhone = site.contact.supportWhatsappNumber.replace(/^\+55\s*/, '');
 
 // The warranty tile ships only with confirmed warranties; in dev it shows a TODO slot.
 const showWarrantyTile = warranties.length > 0 || import.meta.env.DEV;
@@ -46,17 +51,57 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
         )
       }
       {
-        afterSalesTiles.map((tile, index) => (
-          <li class="tile">
-            <span class="tile__number outline-text" aria-hidden="true" data-text={numeral(index + tileOffset)} />
-            <h3 class="tile__title">{tile.title}</h3>
-            <ul class="tile__list">
-              {tile.items.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </li>
-        ))
+        afterSalesTiles.map((tile, index) =>
+          tile.support ? (
+            <li class="tile-flip">
+              <div class="tile-flip__inner">
+                <div class="tile tile--front">
+                  <span class="tile__number outline-text" aria-hidden="true" data-text={numeral(index + tileOffset)} />
+                  <h3 class="tile__title">{tile.title}</h3>
+                  <ul class="tile__list">
+                    {tile.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <span class="tile__icon" aria-hidden="true" />
+                </div>
+                <div class="tile tile--back">
+                  <Image
+                    class="tile__photo"
+                    src={support.photo}
+                    alt={`Foto de ${support.name}`}
+                    width={120}
+                    height={120}
+                    densities={[1, 2]}
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <p class="tile__contact-name">{support.name}</p>
+                  <a
+                    class="tile__contact-link"
+                    href={supportUrl}
+                    data-track="whatsapp_click"
+                    data-track-location="after-sales-support"
+                    aria-label={`Falar com ${support.name} no WhatsApp: ${supportPhone}`}
+                  >
+                    <WhatsAppIcon />
+                    {supportPhone}
+                  </a>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li class="tile">
+              <span class="tile__number outline-text" aria-hidden="true" data-text={numeral(index + tileOffset)} />
+              <h3 class="tile__title">{tile.title}</h3>
+              <ul class="tile__list">
+                {tile.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ),
+        )
       }
     </ul>
 
@@ -258,35 +303,126 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
 
   /* Hover fills the whole tile orange; every colour on it switches to navy (no paper on orange). */
   @media (hover: hover) {
-    .tile:hover {
+    .after-sales__tiles > .tile:hover {
       --outline-color: var(--c-navy);
 
       background-color: var(--c-orange);
     }
 
-    .tile:hover::before {
+    .after-sales__tiles > .tile:hover::before {
       background-color: var(--c-navy);
       opacity: 0.35;
       transform: translate(-20px, 20px);
     }
 
-    .tile:hover .tile__list {
+    .after-sales__tiles > .tile:hover .tile__list {
       border-color: rgb(14 30 72 / 0.25);
     }
 
-    .tile:hover .tile__title,
-    .tile:hover .tile__list li {
+    .after-sales__tiles > .tile:hover .tile__title,
+    .after-sales__tiles > .tile:hover .tile__list li {
       color: var(--c-navy);
     }
 
-    .tile:hover .tile__list li::before {
+    .after-sales__tiles > .tile:hover .tile__list li::before {
       background-color: var(--c-navy);
+    }
+  }
+
+  /* ---------- Support flip tile ----------
+     Touch screens (no hover) show both faces stacked, so the contact is never hidden behind a gesture.
+     With a mouse the tile turns over on hover, and on keyboard focus of the WhatsApp link. */
+
+  .tile-flip {
+    display: grid;
+    perspective: 1200px;
+  }
+
+  .tile-flip__inner {
+    display: grid;
+    gap: 4px;
+  }
+
+  .tile__icon {
+    grid-column: 1 / -1;
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    margin-top: var(--gap-m);
+    background-color: var(--c-paper);
+    -webkit-mask: url('../assets/icons/support.png') center / contain no-repeat;
+    mask: url('../assets/icons/support.png') center / contain no-repeat;
+  }
+
+  /* Doubled class so the desktop `.tile { align-items: stretch }` rule can't left-align the contact. */
+  .tile.tile--back {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-s);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tile__photo {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+  }
+
+  .tile__contact-name {
+    margin: 0;
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .tile__contact-link {
+    display: inline-flex;
+    gap: var(--gap-s);
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-orange);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tile__contact-link:focus-visible {
+    outline: 3px solid var(--c-orange);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) {
+    .tile-flip__inner {
+      gap: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .tile--front,
+    .tile--back {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+    }
+
+    .tile--back {
+      transform: rotateY(180deg);
+    }
+
+    .tile-flip:hover .tile-flip__inner,
+    .tile-flip:focus-within .tile-flip__inner {
+      transform: rotateY(180deg);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .tile,
-    .tile::before {
+    .tile::before,
+    .tile-flip__inner {
       transition: none;
     }
   }
