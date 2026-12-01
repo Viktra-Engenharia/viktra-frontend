@@ -4,20 +4,30 @@ import ricardoImage from '../assets/images/founder-ricardo.png';
 
 export interface Founder {
   name: string;
+  shortName: string;
   role: string;
+  degree: string;
+  /** What the founder is responsible for, in one short line. */
+  focus: string;
   /** Photo only with the person's authorization (both founders confirmed 2026-11-30). */
   photo?: ImageMetadata;
 }
 
 export const founders: Founder[] = [
   {
-    name: 'Andrey Martins',
-    role: 'CEO',
-    photo: andreyImage,
+    name: 'Ricardo Peixoto',
+    shortName: 'Ricardo',
+    role: 'CTO',
+    degree: 'Engenheiro Mecatrônico',
+    focus: 'Desenvolvimento e validação técnica',
+    photo: ricardoImage,
   },
   {
-    name: 'Ricardo Peixoto',
-    role: 'CTO',
-    photo: ricardoImage,
+    name: 'Andrey Martins',
+    shortName: 'Andrey',
+    role: 'CEO',
+    degree: 'Engenheiro de Controle e Automação',
+    focus: 'Responsável técnico e atuação em campo',
+    photo: andreyImage,
   },
 ];
