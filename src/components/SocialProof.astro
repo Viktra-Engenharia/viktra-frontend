@@ -5,9 +5,13 @@ import ObraTile from './obras/ObraTile.astro';
 import { getWhatsAppCtaUrl } from '../data/site';
 
 // Publishable = image authorized and not a draft (same rule as /obras/).
+// The landing shows 4 obras; cliente1 stays on /obras/ only.
+const EXCLUDED = new Set(['cliente1']);
+const MAX_OBRAS = 4;
 const obras = (await getCollection('obras'))
-  .filter(({ data }) => data.autorizacaoImagem && !data.draft)
-  .sort((a, b) => a.data.ordem - b.data.ordem);
+  .filter(({ id, data }) => data.autorizacaoImagem && !data.draft && !EXCLUDED.has(id))
+  .sort((a, b) => a.data.ordem - b.data.ordem)
+  .slice(0, MAX_OBRAS);
 
 const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 ---
@@ -26,16 +30,35 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
       </p>
     </header>
 
-    <!-- Phones: swipe row with CSS scroll-snap (focusable so keyboard users can scroll it). Desktop: 3 columns. -->
-    <ul class="proof__photos" role="region" aria-label="Obras entregues" tabindex="0">
-      {
-        obras.map((obra) => (
-          <li class="proof__item">
-            <ObraTile obra={obra} />
-          </li>
-        ))
-      }
-    </ul>
+    <!-- Below 960px: one whole obra per view (scroll-snap) with prev/next arrows. Desktop: grid. -->
+    <div class="proof__carousel" data-carousel>
+      <ul class="proof__photos" role="region" aria-label="Obras entregues" tabindex="0" data-carousel-track>
+        {
+          obras.map((obra, i) => (
+            <li class="proof__item" aria-label={`${i + 1} de ${obras.length}`}>
+              <ObraTile obra={obra} sizes="(min-width: 1240px) 620px, (min-width: 960px) 46vw, 92vw" />
+            </li>
+          ))
+        }
+      </ul>
+
+      <!-- Arrows need JS; without it the row still swipes. -->
+      <div class="proof__nav" data-carousel-nav hidden>
+        <button class="proof__arrow" type="button" aria-label="Obra anterior" data-carousel-prev>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" />
+          </svg>
+        </button>
+        <p class="proof__count" aria-live="polite">
+          <span data-carousel-current>1</span> / {obras.length}
+        </p>
+        <button class="proof__arrow" type="button" aria-label="Próxima obra" data-carousel-next>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" />
+          </svg>
+        </button>
+      </div>
+    </div>
 
     <div class="proof__actions">
       <a
@@ -85,7 +108,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 
   .proof__photos {
     display: grid;
-    grid-auto-columns: 82%;
+    grid-auto-columns: 100%;
     grid-auto-flow: column;
     gap: var(--gap-tile);
     margin: 0;
@@ -107,6 +130,57 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 
   .proof__item {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* ---------- Arrows ---------- */
+
+  .proof__nav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-m);
+    margin-top: var(--gap-m);
+  }
+
+  .proof__arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid var(--c-navy);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--c-navy);
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .proof__arrow:hover:not(:disabled) {
+    background-color: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .proof__arrow:disabled {
+    border-color: var(--c-line);
+    color: var(--c-muted);
+    cursor: default;
+  }
+
+  .proof__count {
+    margin: 0;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: var(--ls-label);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proof__arrow {
+      transition: none;
+    }
   }
 
   /* ---------- CTA ---------- */
@@ -120,10 +194,6 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
   }
 
   @media (min-width: 640px) {
-    .proof__photos {
-      grid-auto-columns: 56%;
-    }
-
     .proof__actions .btn--whatsapp {
       width: auto;
     }
@@ -144,12 +214,81 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
       font-size: var(--fs-h2-sm);
     }
 
-    /* Three per row, no scrolling. */
+    /* 2 × 2 grid, no scrolling, no arrows. */
     .proof__photos {
       grid-auto-columns: auto;
       grid-auto-flow: row;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       overflow: visible;
+    }
+
+    .proof__nav:not([hidden]) {
+      display: none;
+    }
+
+    /* Big photos, quieter numbers. */
+    .proof__photos :global(.obra-tile__stats) {
+      padding: var(--gap-s) var(--gap-m);
+      border-top-width: 4px;
+    }
+
+    .proof__photos :global(.obra-tile__label) {
+      font-size: 0.75rem;
+    }
+
+    .proof__photos :global(.obra-tile__value) {
+      font-size: 1.35rem;
     }
   }
 </style>
+
+<script>
+  // Prev/next arrows for the phone carousel (the track itself is CSS scroll-snap).
+  for (const root of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const nav = root.querySelector<HTMLElement>('[data-carousel-nav]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const current = root.querySelector<HTMLElement>('[data-carousel-current]');
+    if (!track || !nav || !prev || !next || !current) continue;
+
+    const count = track.children.length;
+    if (count < 2) continue;
+    nav.hidden = false;
+
+    // Distance between slide starts (slide width + gap).
+    const slides = track.children as HTMLCollectionOf<HTMLElement>;
+    const stepSize = () => slides[1].offsetLeft - slides[0].offsetLeft || track.clientWidth;
+    const index = () => Math.round(track.scrollLeft / stepSize());
+    // Arrow taps move from the slide they last aimed at, so quick taps during a smooth scroll aren't lost;
+    // once scrolling settles (swipe or arrow) the target re-syncs to what is actually shown.
+    let target = index();
+    let settle: number | undefined;
+    const render = (i: number) => {
+      current.textContent = String(i + 1);
+      prev.disabled = i <= 0;
+      next.disabled = i >= count - 1;
+    };
+    const go = (step: number) => {
+      target = Math.min(count - 1, Math.max(0, target + step));
+      render(target);
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: target * stepSize(), behavior: smooth ? 'smooth' : 'auto' });
+    };
+
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener(
+      'scroll',
+      () => {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          target = index();
+          render(target);
+        }, 120);
+      },
+      { passive: true },
+    );
+    render(target);
+  }
+</script>

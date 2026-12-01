@@ -16,9 +16,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
           Quanto você pode <span class="hl">economizar</span>?
         </h2>
       </div>
-      <p class="calculator__intro">
-        Basta responder 3 perguntas e você verá uma estimativa na hora, sem cadastro.
-      </p>
     </header>
 
     <div class="calculator__panel band--navy">
@@ -317,12 +314,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     /* Room for the Ê of "VOCÊ" and for the Q's tail over the next line, at every width. */
     line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
-  }
-
-  .calculator__intro {
-    max-width: 34em;
-    margin: 0;
-    font-size: var(--fs-lead);
   }
 
   /* Navy panel: the form, then the preview or the result. */
@@ -738,12 +729,6 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
     /* Header + panel must fit one desktop screen (sections are 100svh). */
     .calculator {
       padding-block: var(--gap-xl);
-    }
-
-    .calculator__head {
-      grid-template-columns: 1.4fr 1fr;
-      gap: var(--gap-l);
-      align-items: end;
     }
 
     /* Split header (DESIGN §2: --fs-h2-sm for titles inside split layouts): two lines, not three. */
