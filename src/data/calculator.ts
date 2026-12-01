@@ -3,7 +3,7 @@
 // e validar o modelo com 5–10 propostas reais antes de publicar a calculadora.
 
 export type ConnectionType = 'mono' | 'bi' | 'tri';
-export type StateCode = 'SP' | 'GO';
+export type StateCode = 'SP';
 
 export interface CalculatorRegion {
   id: string;

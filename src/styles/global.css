@@ -192,9 +192,9 @@ main:not(.site-main) > section {
 /* Site pages: top cuts overlap the previous section by --cut, so the clipped area shows that section's
    colour (e.g. navy above the CTA band) instead of the page background. Site sections end with
    --space-section padding (> --cut), which absorbs the overlap. The landing's 100svh sections don't
-   have that padding, and their cut bands always follow paper, so they keep the plain cut. */
-.site-main > .cut-top-peak,
-.site-main > .cut-top-notch {
+   have that padding, and their cut bands always follow paper, so they keep the plain cut.
+   Descendant (not child) selector: some pages wrap their sections in a page div. */
+.site-main :is(.cut-top-peak, .cut-top-notch):not(:first-child) {
   margin-top: calc(var(--cut) * -1);
 }
 

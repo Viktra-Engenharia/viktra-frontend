@@ -9,7 +9,6 @@ export const site = {
   // Browser UI colour (<meta name="theme-color">); keep equal to --c-orange in global.css.
   themeColor: '#fc6e00',
   contact: {
-    // TODO(conteudo): confirmar se há um ou dois números de WhatsApp.
     whatsappNumber: '+55 (16) 98163-9383',
     instagramHandle: '@viktra.sc',
     instagramUrl: 'https://www.instagram.com/viktra.sc/',
@@ -24,22 +23,13 @@ export const site = {
   legal: {
     cnpj: '28.401.566/0001-44',
     creaSp: '5070790300',
-    // TODO(conteudo): confirmar a razão social; o mockup informa "Vector A tecnologia".
-    legalName: null,
+    legalName: 'Viktra',
   },
-  // TODO(conteudo): confirmar o atendimento nos dois estados antes de publicar.
-  areaServed: ['São Paulo (SP)', 'Goiás (GO)'],
-  // TODO(conteudo): confirmar a abrangência antes de publicar esta afirmação.
-  coverageStatement: '2 estados + de 20 cidades e sempre expandindo',
+  areaServed: ['São Paulo (SP)'],
   // Year Viktra started operating (confirmed 2026-11-30); null = not shown.
   foundedYear: 2021 as number | null,
-  // TODO(conteudo): horário de atendimento, ex. "Seg. a sex., 8h às 18h"; null = não exibir.
-  openingHours: null as string | null,
-  // TODO(conteudo): prazo real de resposta no WhatsApp, ex. "1 hora útil"; null = não exibir.
-  responseTime: null as string | null,
+  openingHours: 'Seg. a sex., 7h30 às 17h30' as string | null,
 } as const;
-
-// TODO(conteudo): confirmar os dados de contato, endereço e registros legais do mockup.
 
 /**
  * Where a WhatsApp CTA lives on the page. Each location sends a slightly different
@@ -63,7 +53,6 @@ export type CtaLocation =
   | 'project-page'
   | 'blog-post';
 
-// TODO(conteudo): revisar o texto das mensagens com a equipe que atende o WhatsApp.
 export const whatsappMessages: Record<CtaLocation, string> = {
   nav: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
   hero: 'Olá! Vi o site da Viktra e quero saber quanto posso economizar com energia solar.',

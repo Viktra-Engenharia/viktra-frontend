@@ -34,11 +34,15 @@
 - Full landing (2026-11-30, local preview): 99/100/100/69 (SEO only `noindex` while `allowIndexing` is false), LCP 2.0s, CLS 0.012.
 - Hosting: Cloudflare Pages (2026-11-30). Domain: www.viktra.com.br.
 - Website approved 2026-11-30: multi-page institutional site at `/`; landing moved to `/energia-solar-sao-carlos/`
-  (Instagram bio link must point there). Blog ships with a reusable post template only, no real posts yet.
+  (Instagram bio link must point there). Blog ships with a reusable post template and the first reviewed posts.
 - Blog posts are written with the `viktra-blog` skill (`.claude/skills/viktra-blog/`) and always land as
   `draft: true` until a person reviews them, with no TODOs in the text (only confirmed facts); post model has `seoTitle`, `keyword`, `resumo`, `fontes` (2026-12-01).
 - Blog URL (separate project): _(TBD)_
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
 - Analytics tool: _(TBD — prefer cookieless)_
-- Open content questions: offer, calculator parameters, real installations/testimonials, legal name,
-  single vs two WhatsApp numbers, response time, segments (residential only?), photos and SVG logo.
+- v1.0 decisions (2026-12-01): one WhatsApp number; legal name "Viktra"; serves **SP only** (ignore Goiás
+  everywhere); no coverage claim ("2 estados + de 20 cidades" removed); hours "Seg. a sex., 7h30 às 17h30";
+  no response-time line; address/CNPJ/CREA and WhatsApp messages approved; hero title and supporting text
+  approved; landing social proof = authorized obras via `ObraTile` (testimonials concept dropped); the two
+  first blog posts reviewed and published. Lead times, offer and service-page TODOs: ignored for v1.0.
+- Open content questions: calculator parameters, real team photo for the hero, segments, SVG logo.

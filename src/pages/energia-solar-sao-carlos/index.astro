@@ -9,9 +9,10 @@ import Faq from '../../components/Faq.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import Footer from '../../components/Footer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects } from '../../data/projects';
+import { getCollection } from 'astro:content';
 
-const showSocialProof = projects.length > 0;
+const obras = (await getCollection('obras')).filter(({ data }) => data.autorizacaoImagem && !data.draft);
+const showSocialProof = obras.length > 0;
 ---
 
 <BaseLayout

@@ -1,8 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { projects } from '../data/projects';
+import ObraTile from './obras/ObraTile.astro';
 import { getWhatsAppCtaUrl } from '../data/site';
+
+// Publishable = image authorized and not a draft (same rule as /obras/).
+const obras = (await getCollection('obras'))
+  .filter(({ data }) => data.autorizacaoImagem && !data.draft)
+  .sort((a, b) => a.data.ordem - b.data.ordem);
 
 const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 ---
@@ -22,18 +27,11 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
     </header>
 
     <!-- Phones: swipe row with CSS scroll-snap (focusable so keyboard users can scroll it). Desktop: 3 columns. -->
-    <ul class="proof__photos" role="region" aria-label="Fotos de obras entregues" tabindex="0">
+    <ul class="proof__photos" role="region" aria-label="Obras entregues" tabindex="0">
       {
-        projects.map((project) => (
+        obras.map((obra) => (
           <li class="proof__item">
-            <Image
-              class="proof__photo"
-              src={project.photo}
-              alt={project.photoAlt}
-              widths={[360, 540, 720, 1080]}
-              sizes="(min-width: 1240px) 410px, (min-width: 960px) 31vw, (min-width: 640px) 56vw, 82vw"
-              loading="lazy"
-            />
+            <ObraTile obra={obra} />
           </li>
         ))
       }
@@ -83,7 +81,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
     font-size: var(--fs-lead);
   }
 
-  /* ---------- Photos ---------- */
+  /* ---------- Obras ---------- */
 
   .proof__photos {
     display: grid;
@@ -108,32 +106,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
   }
 
   .proof__item {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 1;
-    background-color: var(--c-navy);
     scroll-snap-align: start;
-  }
-
-  /* Orange base bar ties the photos to the band language without covering the printed figures. */
-  .proof__item::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 6px;
-    background-color: var(--c-orange);
-  }
-
-  .proof__photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s var(--ease-out);
-  }
-
-  .proof__item:hover .proof__photo {
-    transform: scale(1.04);
   }
 
   /* ---------- CTA ---------- */
@@ -171,27 +144,12 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
       font-size: var(--fs-h2-sm);
     }
 
-    /* All three fit: a plain row of touching panels (DESIGN §6), no scrolling. */
+    /* Three per row, no scrolling. */
     .proof__photos {
       grid-auto-columns: auto;
       grid-auto-flow: row;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       overflow: visible;
-    }
-
-    /* Keep the row inside one desktop screen together with the header and CTA. */
-    .proof__photos {
-      max-width: min(100%, calc((100svh - 22rem) * 3));
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .proof__photo {
-      transition: none;
-    }
-
-    .proof__item:hover .proof__photo {
-      transform: none;
     }
   }
 </style>
