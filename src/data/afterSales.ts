@@ -8,7 +8,7 @@ export interface AfterSalesTile {
 export const afterSalesTiles: AfterSalesTile[] = [
   { title: 'Monitoramento', items: ['Monitoramento do sistema', 'Relatórios mensais'] },
   { title: 'Manutenção', items: ['Equipe de manutenção', 'Acionamento de seguros'] },
-  { title: 'Suporte', items: ['Central de dúvidas'] },
+  { title: 'Suporte', items: ['Central de dúvidas', 'Acompanhamento pós-venda'] },
 ];
 
 // Confirmed 2026-11-30 (same terms as the "Qual é a garantia?" FAQ answer); keep both in sync.

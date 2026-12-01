@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
+import creaLogo from '../assets/logo/crea-sp-white.png';
 import { founders } from '../data/team';
 import { getWhatsAppCtaUrl, site } from '../data/site';
 
@@ -16,12 +17,10 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
 <section class="after-sales band--navy cut-top-peak" id="pos-venda" aria-labelledby="after-sales-title">
   <div class="container">
     <header class="after-sales__head">
-      <div>
-        <p class="eyebrow eyebrow--index after-sales__eyebrow">04 / Garantia e pós-venda</p>
-        <h2 class="display after-sales__title" id="after-sales-title">
-          <span class="hl">Instalou!</span> E agora?
-        </h2>
-      </div>
+      <p class="eyebrow eyebrow--index after-sales__eyebrow">04 / Garantia e pós-venda</p>
+      <h2 class="display after-sales__title" id="after-sales-title">
+        <span class="hl">Instalou!</span> E agora?
+      </h2>
       <p class="after-sales__intro">
         Energia solar é um investimento de longo prazo. A Viktra responde pelo sistema inteiro e segue com você
         depois da instalação.
@@ -65,11 +64,23 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
 
     <div class="after-sales__foot">
       <div class="after-sales__trust">
-        <h3 class="eyebrow after-sales__label">Quem cuida do seu sistema</h3>
-        <p class="after-sales__about">
-          Engenheiros mecatrônicos formados pela USP, com registro no CREA-SP nº {site.legal.creaSp} e
-          <strong> mais de 150 projetos concluídos</strong>.{site.foundedYear && <> Desde {site.foundedYear}.</>}
-        </p>
+        <h3 class="after-sales__label after-sales__label--lg">Quem cuida do seu sistema</h3>
+        <div class="after-sales__badge">
+          <Image
+            class="after-sales__crea"
+            src={creaLogo}
+            alt={`CREA-SP, registro nº ${site.legal.creaSp}`}
+            width={72}
+            height={70}
+            densities={[1, 2]}
+            format="webp"
+            loading="lazy"
+          />
+          <p class="after-sales__about">
+            Engenheiros formados pela USP, com registro no CREA-SP e
+            <strong> mais de 150 projetos concluídos</strong>.{site.foundedYear && <> Desde {site.foundedYear}.</>}
+          </p>
+        </div>
         <ul class="after-sales__founders">
           {
             founders.map((founder) => (
@@ -79,16 +90,19 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
                     class="after-sales__founder-photo"
                     src={founder.photo}
                     alt={`Foto de ${founder.name}`}
-                    width={64}
-                    height={64}
+                    width={120}
+                    height={120}
                     densities={[1, 2]}
                     format="webp"
                     loading="lazy"
                   />
                 )}
                 <span class="after-sales__founder-text">
-                  <span class="after-sales__founder-name">{founder.name}</span>
-                  <span class="after-sales__founder-role">{founder.role}</span>
+                  <span class="after-sales__founder-name">
+                    {founder.shortName} – {founder.role}
+                  </span>
+                  <span class="after-sales__founder-degree">{founder.degree}</span>
+                  <span class="after-sales__founder-focus">{founder.focus}</span>
                 </span>
               </li>
             ))
@@ -96,30 +110,32 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
         </ul>
       </div>
 
-      <aside class="after-sales__other" aria-labelledby="other-services-title">
-        <h3 class="eyebrow after-sales__label" id="other-services-title">Também fazemos</h3>
-        <ul class="after-sales__other-list">
-          {
-            otherServices.map((service) => (
-              <li>
-                <span class="after-sales__other-name">{service.label}</span>
-                <span class="after-sales__other-detail">{service.detail}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </aside>
+      <div class="after-sales__side">
+        <aside class="after-sales__other" aria-labelledby="other-services-title">
+          <h3 class="eyebrow after-sales__label" id="other-services-title">Também fazemos</h3>
+          <ul class="after-sales__other-list">
+            {
+              otherServices.map((service) => (
+                <li>
+                  <span class="after-sales__other-name">{service.label}</span>
+                  <span class="after-sales__other-detail">{service.detail}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </aside>
 
-      <div class="after-sales__actions">
-        <a
-          class="btn btn--whatsapp"
-          href={whatsappUrl}
-          data-track="whatsapp_click"
-          data-track-location="after-sales"
-        >
-          <WhatsAppIcon />
-          Tirar dúvidas no WhatsApp
-        </a>
+        <div class="after-sales__actions">
+          <a
+            class="btn btn--whatsapp"
+            href={whatsappUrl}
+            data-track="whatsapp_click"
+            data-track-location="after-sales"
+          >
+            <WhatsAppIcon />
+            Tirar dúvidas no WhatsApp
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -176,7 +192,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     gap: 0 var(--gap-m);
     align-items: center;
     overflow: hidden;
-    padding: var(--gap-l) var(--gap-l) var(--gap-m);
+    padding: var(--gap-m);
     background-color: var(--c-navy-2);
     transition: background-color 0.3s ease;
   }
@@ -216,16 +232,30 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
   .tile__list {
     grid-column: 1 / -1;
     margin: var(--gap-m) 0 0;
-    padding: 0;
+    padding: var(--gap-s) 0 0;
+    border-top: 1px solid var(--c-line-dark);
     list-style: none;
   }
 
   .tile__list li {
-    padding-block: var(--gap-s);
-    border-top: 1px solid var(--c-line-dark);
+    position: relative;
+    padding: 0.35rem 0 0.35rem 1.1rem;
     color: var(--c-paper);
     font-size: var(--fs-small);
     font-weight: 500;
+  }
+
+  /* Inverted-triangle bullet, centred on the first line of text. */
+  .tile__list li::before {
+    content: "";
+    position: absolute;
+    top: calc(0.35rem + 0.75em);
+    left: 0;
+    width: 0.55em;
+    height: 0.5em;
+    background-color: var(--c-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: translateY(-50%);
   }
 
   /* Hover fills the whole tile orange; every colour on it switches to navy (no paper on orange). */
@@ -242,10 +272,17 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       transform: translate(-20px, 20px);
     }
 
+    .tile:hover .tile__list {
+      border-color: rgb(14 30 72 / 0.25);
+    }
+
     .tile:hover .tile__title,
     .tile:hover .tile__list li {
-      border-color: rgb(14 30 72 / 0.25);
       color: var(--c-navy);
+    }
+
+    .tile:hover .tile__list li::before {
+      background-color: var(--c-navy);
     }
   }
 
@@ -279,6 +316,27 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     color: var(--c-orange);
   }
 
+  .after-sales__label--lg {
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: var(--gap-m);
+  }
+
+  .after-sales__badge {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-m);
+  }
+
+  .after-sales__crea {
+    width: auto;
+    height: 3.5rem;
+    flex: none;
+  }
+
   .after-sales__about {
     max-width: 34em;
     margin: 0;
@@ -286,58 +344,66 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     font-size: var(--fs-small);
   }
 
-  .after-sales__founders,
-  .after-sales__other-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gap-s) var(--gap-l);
-    margin: var(--gap-m) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .after-sales__other-list {
-    margin-top: 0;
-  }
-
   .after-sales__about strong {
     color: var(--c-orange);
     font-weight: 600;
   }
 
+  .after-sales__founders {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--gap-m);
+    margin: var(--gap-m) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Subgrid keeps photo, name, degree and focus rows aligned across both cards. */
   .after-sales__founder {
-    display: flex;
-    align-items: center;
-    gap: var(--gap-m);
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0.2rem;
+  }
+
+  .after-sales__founder-text {
+    display: contents;
   }
 
   /* The portraits ship as circles with the brand ring baked in; the radius only trims their edge halo. */
   .after-sales__founder-photo {
-    width: 4rem;
-    height: 4rem;
-    flex: none;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-bottom: var(--gap-s);
     border-radius: 50%;
-  }
-
-  .after-sales__founder-text,
-  .after-sales__other-list li {
-    display: grid;
   }
 
   .after-sales__founder-name,
   .after-sales__other-name {
     color: var(--c-paper);
     font-family: var(--f-display);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 600;
     line-height: 1.15;
     text-transform: uppercase;
   }
 
-  .after-sales__founder-role,
+  .after-sales__founder-degree {
+    color: var(--c-paper);
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .after-sales__founder-focus,
   .after-sales__other-detail {
     color: var(--c-muted-dark);
     font-size: var(--fs-small);
+  }
+
+  .after-sales__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-l);
   }
 
   .after-sales__other {
@@ -345,6 +411,18 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     border-top: 1px solid var(--c-line-dark);
   }
 
+  .after-sales__other-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-s) var(--gap-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .after-sales__other-list li {
+    display: grid;
+  }
 
   .after-sales__actions .btn--whatsapp {
     width: 100%;
@@ -355,23 +433,24 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .tile {
+      padding: var(--gap-l) var(--gap-l) var(--gap-m);
+    }
+
+    .after-sales__founder-photo {
+      width: 6.5rem;
+      height: 6.5rem;
+    }
+
     .after-sales__actions .btn--whatsapp {
       width: auto;
     }
   }
 
   @media (min-width: 960px) {
-    /* Header + tiles + credibility + CTA fit one desktop screen (sections are 100svh). */
     .after-sales {
       padding-top: calc(var(--cut) + var(--gap-xl));
       padding-bottom: var(--gap-xl);
-    }
-
-    .after-sales__head {
-      grid-template-columns: 2fr 1fr;
-      margin-bottom: var(--gap-l);
-      gap: var(--gap-l);
-      align-items: end;
     }
 
     .after-sales__title {
@@ -389,47 +468,81 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      padding-top: var(--gap-m);
+      padding: var(--gap-l);
     }
 
     .tile__title {
       margin-block: var(--gap-s) var(--gap-m);
     }
 
-    /* Lists sit on the tile floor so hairlines line up across tiles. */
+    /* Narrow desktops: long titles can wrap, so reserve two lines to keep the lists level. */
+    @media (max-width: 1239px) {
+      .tile__title {
+        min-height: calc(1.15em * 2);
+      }
+    }
+
     .tile__list,
     .tile__todo {
-      margin-top: auto;
+      margin-top: 0;
     }
 
-    /* Credibility on the left; "também fazemos" with the CTA under it on the right. */
+    /* Narrower trust column below 1240px so the CTA label stays on one line in the side panel. */
     .after-sales__foot {
-      grid-template-areas:
-        "trust other"
-        "trust actions";
-      grid-template-columns: 1.4fr 1fr;
-      gap: var(--gap-m) var(--gap-l);
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--gap-l);
+      align-items: stretch;
     }
 
-    .after-sales__trust {
-      grid-area: trust;
+    .after-sales__founders {
+      max-width: 44rem;
+      margin-top: var(--gap-l);
+      column-gap: var(--gap-l);
     }
 
-    .after-sales__other {
-      grid-area: other;
+    .after-sales__founder-photo {
+      width: 7.5rem;
+      height: 7.5rem;
     }
 
-    .after-sales__actions {
-      grid-area: actions;
-      padding-left: var(--gap-l);
+    .after-sales__crea {
+      height: 4.5rem;
+    }
+
+    .after-sales__side {
+      padding: var(--gap-l);
+      background-color: var(--c-navy-2);
     }
 
     .after-sales__other {
       padding-top: 0;
-      padding-left: var(--gap-l);
       border-top: 0;
-      border-left: 1px solid var(--c-line-dark);
+    }
+
+    .after-sales__other-list {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+
+    .after-sales__other-list li {
+      padding-block: var(--gap-s);
+      border-top: 1px solid var(--c-line-dark);
+    }
+
+    .after-sales__actions {
+      margin-top: auto;
+    }
+
+    .after-sales__actions .btn--whatsapp {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 1240px) {
+    .after-sales__foot {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      column-gap: var(--gap-xl);
     }
   }
 </style>
