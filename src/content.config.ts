@@ -5,7 +5,8 @@ import { z } from 'astro/zod';
 // Collections start empty; routes (/blog/, /obras/, /servicos/) are created only once there is real content.
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  // Files starting with "_" (the post template) are never loaded, not even in dev.
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: ({ image }) =>
     z
       .object({
@@ -19,6 +20,8 @@ const blog = defineCollection({
         updatedDate: z.coerce.date().optional(),
         cover: image().optional(),
         coverAlt: z.string().optional(),
+        // Stock/free photo provenance (author + photo page with its license); shown under the cover.
+        coverCredito: z.object({ autor: z.string(), fonte: z.string(), url: z.string().url() }).optional(),
         tags: z.array(z.string()).default([]),
         autor: z.string().optional(),
         faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),

@@ -20,8 +20,8 @@ const { name, posts, categories } = Astro.props;
 ---
 
 <SiteLayout
-  title={`${name}: artigos de energia solar | Viktra`}
-  description={`Artigos da Viktra sobre ${name.toLowerCase()} em energia solar, explicados por quem instala.`}
+  title={`${name}: artigos do blog | Viktra`}
+  description={`Artigos da Viktra sobre ${name.toLowerCase()}, explicados por quem instala.`}
 >
   <BlogHeader title={`Categoria: ${name}`} eyebrow="Blog" categories={categories} activeSlug={tag} />
 
@@ -40,7 +40,7 @@ const { name, posts, categories } = Astro.props;
   <PostGrid posts={posts} joined />
 
   <CtaBand
-    title="Dúvida sobre energia solar?"
+    title="Ficou com alguma dúvida?"
     text="Mande uma mensagem e a equipe da Viktra responde pelo WhatsApp."
     location="cta-band"
   />

@@ -184,13 +184,25 @@ main:not(.site-main) > section {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 50% 100%, 0 calc(100% - var(--cut)));
 }
 
-.cut-top-peak {
+.cut-top-peak,
+.cut-top-notch {
   padding-top: calc(var(--cut) + var(--space-section));
+}
+
+/* Site pages: top cuts overlap the previous section by --cut, so the clipped area shows that section's
+   colour (e.g. navy above the CTA band) instead of the page background. Site sections end with
+   --space-section padding (> --cut), which absorbs the overlap. The landing's 100svh sections don't
+   have that padding, and their cut bands always follow paper, so they keep the plain cut. */
+.site-main > .cut-top-peak,
+.site-main > .cut-top-notch {
+  margin-top: calc(var(--cut) * -1);
+}
+
+.cut-top-peak {
   clip-path: polygon(0 var(--cut), 50% 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 
 .cut-top-notch {
-  padding-top: calc(var(--cut) + var(--space-section));
   clip-path: polygon(0 0, 50% var(--cut), 100% 0, 100% 100%, 0 100%);
 }
 

@@ -9,6 +9,12 @@ resumo:
   - "O sistema é dimensionado pela média do ano, então dias nublados já entram na conta."
   - "À noite as placas não geram. Você usa a energia da rede e paga com os créditos que sobraram durante o dia."
 pubDate: 2026-12-01
+cover: ../../assets/blog/energia-solar-dia-nublado.jpg
+coverAlt: "Casa de madeira com três placas solares no telhado sob um céu com muitas nuvens brancas"
+coverCredito:
+  autor: "Piotrek Wilk"
+  fonte: "Pexels"
+  url: "https://www.pexels.com/photo/eco-friendly-wooden-house-with-solar-panels-34452902/"
 tags:
   - "Energia solar"
 faq:

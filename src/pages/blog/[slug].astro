@@ -20,8 +20,23 @@ export const getStaticPaths = (async () => {
 
 const { post, related } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, seoTitle, description, keyword, resumo, pubDate, updatedDate, cover, coverAlt, tags, faq, fontes, autor, draft } =
-  post.data;
+const {
+  title,
+  seoTitle,
+  description,
+  keyword,
+  resumo,
+  pubDate,
+  updatedDate,
+  cover,
+  coverAlt,
+  coverCredito,
+  tags,
+  faq,
+  fontes,
+  autor,
+  draft,
+} = post.data;
 const path = `/blog/${post.id}/`;
 const minutes = readingTime(post.body);
 // Table of contents only when the article has enough sections to be worth jumping between.
@@ -85,6 +100,11 @@ const graph = [
               fetchpriority="high"
               class="post__cover-img"
             />
+            {coverCredito && (
+              <figcaption class="post__cover-credit">
+                Foto: <a href={coverCredito.url} rel="noopener">{coverCredito.autor} / {coverCredito.fonte}</a>
+              </figcaption>
+            )}
           </figure>
         )
       }
@@ -191,6 +211,23 @@ const graph = [
   .post__cover {
     margin: 0;
     max-width: 900px;
+  }
+
+  .post__cover-credit {
+    margin-top: var(--gap-s);
+    color: var(--c-muted);
+    font-size: var(--fs-small);
+  }
+
+  .post__cover-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .post__cover-credit a:focus-visible {
+    outline: 3px solid var(--c-orange-ink);
+    outline-offset: 2px;
   }
 
   .post__cover-img {

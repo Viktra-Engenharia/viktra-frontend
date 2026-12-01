@@ -1,7 +1,7 @@
 ---
 # MODELO DE POST. Copie este arquivo para src/content/blog/<slug-do-post>.md (o nome do arquivo vira a URL:
-# /blog/<slug-do-post>/), preencha tudo e troque `draft` para false. Mantido com draft: true, ele aparece
-# só no ambiente de desenvolvimento (npm run dev), nunca no site publicado.
+# /blog/<slug-do-post>/; sem "_" no começo), preencha tudo e troque `draft` para false. Este modelo não
+# aparece no site: arquivos que começam com "_" são ignorados pelo blog.
 
 # title: título do artigo (vira o h1). Escrito como a pessoa pergunta; palavra-chave principal no começo.
 title: "TODO(conteudo): título com a palavra-chave principal"
@@ -39,12 +39,17 @@ pubDate: 2026-01-01
 tags:
   - "TODO(conteudo): categoria"
 
-# cover + coverAlt: imagem de capa, opcional. REGRA: se houver cover, coverAlt é obrigatório e deve
-# descrever a foto de verdade (o que se vê, onde), nunca texto genérico. Só use foto real e autorizada,
-# nunca texto dentro da imagem. Coloque o arquivo em src/assets/blog/ e aponte o caminho relativo.
-# Proporção recomendada 16:10, no mínimo 1100px de largura. Descomente as duas linhas.
-# cover: ../../assets/blog/TODO-arquivo.jpg
-# coverAlt: "TODO(conteudo): descrição objetiva da foto"
+# cover + coverAlt + coverCredito: imagem de capa (todo post deve ter uma). REGRAS: coverAlt é obrigatório
+# e descreve a foto de verdade (o que se vê), nunca texto genérico. Use foto real da Viktra (autorizada) ou
+# foto livre de direitos (Pexels ou Unsplash, licença gratuita para uso comercial). Nada de texto dentro da
+# imagem, marcas em destaque ou rostos reconhecíveis. Para foto de banco de imagens, preencha coverCredito
+# com o autor e o link da página da foto. Arquivo em src/assets/blog/<slug>.jpg, paisagem, ~1600px de largura.
+cover: ../../assets/blog/TODO-arquivo.jpg
+coverAlt: "TODO(conteudo): descrição objetiva da foto"
+coverCredito:
+  autor: "TODO(conteudo): nome do fotógrafo"
+  fonte: "Pexels"
+  url: "https://www.pexels.com/photo/TODO"
 
 # faq: opcional. Cada item vira uma pergunta em "Perguntas frequentes" no fim do artigo e entra no
 # JSON-LD (FAQPage). Escreva só perguntas reais de clientes e respostas confirmadas pela engenharia.
