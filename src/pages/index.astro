@@ -19,12 +19,10 @@ const services = (await getCollection('servicos', ({ data }) => import.meta.env.
   (a, b) => a.data.ordem - b.data.ordem,
 );
 
-// Publishable = image authorized, not a draft, has at least one photo (dev shows everything to preview the layout).
+// Publishable = image authorized and not a draft.
 const obras = (await getCollection('obras'))
-  .filter(({ data }) =>
-    import.meta.env.DEV ? true : data.autorizacaoImagem && !data.draft && data.fotos.length > 0,
-  )
-  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .filter(({ data }) => data.autorizacaoImagem && !data.draft)
+  .sort((a, b) => a.data.ordem - b.data.ordem)
   .slice(0, 3);
 
 const posts = (await getPosts()).slice(0, 3);
