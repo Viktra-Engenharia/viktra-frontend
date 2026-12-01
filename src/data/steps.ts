@@ -13,7 +13,7 @@ export const steps: Step[] = [
     title: 'Orçamento e proposta',
     marqueeLabels: ['Orçamento'],
     description:
-      'Atendimento rápidoe sem compromisso: Mande o valor da sua conta pelo WhatsApp e receba a proposta certa para o seu consumo.',
+      'Atendimento rápido e sem compromisso: Mande o valor da sua conta pelo WhatsApp e receba a proposta certa para o seu consumo.',
     leadTime: null,
   },
   {
