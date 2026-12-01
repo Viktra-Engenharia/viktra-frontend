@@ -9,8 +9,12 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z
       .object({
-        title: z.string(),
+        title: z.string(), // h1; may be longer and more natural than seoTitle
+        seoTitle: z.string().max(60).optional(), // <title> and og:title; falls back to title
         description: z.string().max(160),
+        keyword: z.string(), // main search phrase the post targets
+        // "Resposta rápida": 2 to 5 one-line answers shown above the text (featured-snippet friendly).
+        resumo: z.array(z.string()).max(5).default([]),
         pubDate: z.coerce.date(),
         updatedDate: z.coerce.date().optional(),
         cover: image().optional(),
@@ -18,6 +22,8 @@ const blog = defineCollection({
         tags: z.array(z.string()).default([]),
         autor: z.string().optional(),
         faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
+        // Public sources for every rule, standard or general figure cited in the text.
+        fontes: z.array(z.object({ titulo: z.string(), url: z.string().url() })).default([]),
         draft: z.boolean().default(false),
       })
       .refine((post) => !post.cover || Boolean(post.coverAlt), {

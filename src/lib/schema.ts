@@ -74,19 +74,29 @@ export function blogPosting(input: {
   pubDate: Date | string;
   updatedDate?: Date | string;
   image?: string;
+  author?: string;
+  keyword?: string;
+  section?: string;
+  wordCount?: number;
+  citations?: string[];
 }): SchemaNode {
   const organization = { '@type': 'Organization', name: site.name, url: site.url };
   return {
     '@type': 'BlogPosting',
     headline: input.title,
     description: input.description,
+    inLanguage: 'pt-BR',
     mainEntityOfPage: absoluteUrl(input.path),
     url: absoluteUrl(input.path),
     datePublished: isoDate(input.pubDate),
     dateModified: isoDate(input.updatedDate ?? input.pubDate),
-    ...(input.image ? { image: absoluteUrl(input.image) } : {}),
-    author: organization,
+    image: absoluteUrl(input.image ?? '/og-image.png'),
+    author: input.author ? { '@type': 'Person', name: input.author, worksFor: organization } : organization,
     publisher: organization,
+    ...(input.keyword ? { keywords: input.keyword } : {}),
+    ...(input.section ? { articleSection: input.section } : {}),
+    ...(input.wordCount ? { wordCount: input.wordCount } : {}),
+    ...(input.citations && input.citations.length > 0 ? { citation: input.citations } : {}),
   };
 }
 

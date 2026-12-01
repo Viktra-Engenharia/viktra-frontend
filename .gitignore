@@ -27,6 +27,7 @@ PLANO-ESTRUTURA-SITE.md
 .local
 
 # Claude Code: personal skills and settings (launch.json stays tracked)
-.claude/skills/
+.claude/skills/*
+!.claude/skills/viktra-blog/
 .claude/settings.local.json
 skills-lock.json
