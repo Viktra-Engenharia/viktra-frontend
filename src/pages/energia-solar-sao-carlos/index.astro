@@ -9,14 +9,9 @@ import Faq from '../../components/Faq.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import Footer from '../../components/Footer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishableProjects } from '../../data/projects';
-import { getPublishableTestimonials } from '../../data/testimonials';
+import { projects } from '../../data/projects';
 
-// Social proof ships only with real, authorized content; in dev it also shows its TODO slots.
-const showSocialProof =
-  import.meta.env.DEV ||
-  getPublishableProjects().length > 0 ||
-  getPublishableTestimonials().length > 0;
+const showSocialProof = projects.length > 0;
 ---
 
 <BaseLayout
