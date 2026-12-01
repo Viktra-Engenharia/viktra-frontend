@@ -5,19 +5,17 @@ import CtaBand from '../../components/CtaBand.astro';
 import ObraTile from '../../components/obras/ObraTile.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-// Publishable = image authorized, not a draft, has at least one photo. Dev also shows drafts to preview the layout.
+// Publishable = image authorized and not a draft.
 const obras = (await getCollection('obras'))
-  .filter(({ data }) =>
-    import.meta.env.DEV ? true : data.autorizacaoImagem && !data.draft && data.fotos.length > 0,
-  )
-  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+  .filter(({ data }) => data.autorizacaoImagem && !data.draft)
+  .sort((a, b) => a.data.ordem - b.data.ordem);
 
 const empty = obras.length === 0;
 ---
 
 <SiteLayout
   title="Obras de energia solar em São Carlos | Viktra"
-  description="Instalações de energia solar entregues pela Viktra em São Carlos e região: cidade, potência e segmento de cada obra."
+  description="Instalações de energia solar entregues pela Viktra em São Carlos e região: geração mensal e economia anual de cada obra."
   noindex={empty}
 >
   <div class="obras-page">
@@ -75,23 +73,8 @@ const empty = obras.length === 0;
 
   @media (min-width: 960px) {
     .obras__grid {
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
-    .obras__grid > :global(*) {
-      grid-column: span 4;
-      min-height: 22rem;
-    }
-
-    .obras__grid > :global(:nth-child(6n + 1)) {
-      grid-column: span 7;
-      grid-row: span 2;
-      min-height: 44rem;
-    }
-
-    .obras__grid > :global(:nth-child(6n + 2)),
-    .obras__grid > :global(:nth-child(6n + 3)) {
-      grid-column: span 5;
-    }
   }
 </style>

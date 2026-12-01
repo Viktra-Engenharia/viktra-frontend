@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 
 /**
  * True when a collection folder has at least one entry that ships in production. Mirrors the page filters:
- * drafts never ship; obras also need image authorization and at least one photo. While a collection is
+ * drafts never ship; obras also need image authorization. While a collection is
  * empty its index page renders an empty state with noindex, so it must stay out of the sitemap too.
  */
 /**
@@ -24,7 +24,7 @@ const emptySections = /** @type {string[]} */ ([
   !hasPublishedEntries('./src/content/blog') && '/blog/',
   !hasPublishedEntries(
     './src/content/obras',
-    (text) => /^autorizacaoImagem:\s*true\s*$/m.test(text) && /^fotos:\s*\n\s+-/m.test(text),
+    (text) => /^autorizacaoImagem:\s*true\s*$/m.test(text),
   ) && '/obras/',
 ].filter(Boolean));
 

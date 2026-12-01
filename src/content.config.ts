@@ -29,17 +29,13 @@ const blog = defineCollection({
 const obras = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/obras' }),
   schema: ({ image }) =>
+    // One photo per delivered project with the two figures Viktra publishes for it. No detail page.
     z.object({
-      titulo: z.string(),
-      cidade: z.string(),
-      estado: z.enum(['SP', 'GO']), // TODO(conteudo): confirmar se atendem outros estados.
-      segmento: z.enum(['residencial', 'comercial', 'industrial', 'rural', 'especial']),
-      potenciaKwp: z.number().positive(),
-      paineis: z.number().int().positive().optional(),
-      economiaMensal: z.number().positive().optional(), // TODO(conteudo): só com dado real de conta.
-      data: z.coerce.date(),
-      fotos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
-      depoimento: z.object({ nome: z.string(), texto: z.string() }).optional(), // TODO(conteudo): só com autorização.
+      foto: image(),
+      alt: z.string(),
+      geracaoMensalKwh: z.number().positive(),
+      economiaAnual: z.number().positive(), // R$
+      ordem: z.number().int(), // display order, ascending
       // Obra sem autorização de imagem não deve ser publicada (filtrar nas rotas).
       autorizacaoImagem: z.boolean(),
       draft: z.boolean().default(false),

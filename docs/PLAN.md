@@ -47,7 +47,7 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 | W4 | Service content (`src/content/servicos/*.md`) + schema | ✅ | |
 | W5 | Serviços index + detail pages | ✅ | |
 | W6 | Sobre | ✅ | |
-| W7 | Obras index + detail (authorized only) | ✅ | |
+| W7 | Obras index (authorized only) | ✅ | Simplified 2026-12-01: photo + geração mensal + economia anual per obra; no detail pages |
 | W8 | Blog index, tag pages, article page + reusable post template (no real posts yet) | ✅ | |
 | W9 | Contato | ✅ | |
 | W10 | Home (reference `index.html`) | ✅ | |
