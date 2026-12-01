@@ -367,24 +367,28 @@ main:not(.site-main) > section {
   height: 1.25em;
 }
 
-/* WhatsApp: orange fill + navy text. */
-.btn--whatsapp {
+/* WhatsApp (and Google Maps): orange fill + navy text. */
+.btn--whatsapp,
+.btn--maps {
   background-color: var(--c-orange);
   color: var(--c-navy);
 }
 
-.btn--whatsapp:hover {
+.btn--whatsapp:hover,
+.btn--maps:hover {
   background-color: var(--c-orange-2);
 }
 
 /* On orange bands an orange button would vanish: flip to navy fill + paper text. */
 .band--orange .btn--whatsapp,
+.band--orange .btn--maps,
 .btn--navy {
   background-color: var(--c-navy);
   color: var(--c-paper);
 }
 
 .band--orange .btn--whatsapp:hover,
+.band--orange .btn--maps:hover,
 .btn--navy:hover {
   background-color: var(--c-ink);
 }

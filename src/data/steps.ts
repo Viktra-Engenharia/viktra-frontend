@@ -13,33 +13,34 @@ export const steps: Step[] = [
     title: 'Orçamento e proposta',
     marqueeLabels: ['Orçamento'],
     description:
-      'Você envia o valor da sua conta pelo WhatsApp e recebe uma proposta com o sistema ideal para o seu consumo.',
+      'Atendimento rápidoe sem compromisso: Mande o valor da sua conta pelo WhatsApp e receba a proposta certa para o seu consumo.',
     leadTime: null,
   },
   {
     title: 'Vistoria técnica',
     marqueeLabels: ['Vistoria'],
     description:
-      'Nossa equipe visita o imóvel para avaliar o telhado, o padrão de entrada e o sombreamento.',
+      'Um técnico da Viktra visita o seu imóvel, avalia telhado e padrão de entrada com cuidado e tira todas as suas dúvidas.',
     leadTime: null,
   },
   {
     title: 'Projeto e aprovação',
     marqueeLabels: ['Projeto', 'Aprovação'],
-    description: 'Fazemos o projeto e cuidamos de toda a aprovação junto à distribuidora.',
+    description:
+      'Cuidamos de tudo: projeto, documentação e aprovação na distribuidora. Você não precisa se preocupar com nada.',
     leadTime: null,
   },
   {
     title: 'Instalação do sistema',
     marqueeLabels: ['Instalação'],
-    description: 'Instalamos os painéis e o inversor e deixamos tudo funcionando.',
+    description: 'Equipe 100% própria e local, sem terceirizados, instalamos o sistema e entregamos tudo funcionando.',
     leadTime: null,
   },
   {
     title: 'Economia',
     marqueeLabels: ['Economia'],
     description:
-      'Com o sistema homologado, você passa a gerar a própria energia e a conta de luz cai.',
+      'Com o sistema homologado, você passa a produzir sua própria energia elétrica, reduzindo seus gastos.',
     leadTime: null,
   },
 ];

@@ -6,6 +6,7 @@ export type TrackEvent =
   | 'calculator_start'
   | 'calculator_result'
   | 'whatsapp_click'
+  | 'maps_click'
   | 'phone_click'
   | 'email_click';
 

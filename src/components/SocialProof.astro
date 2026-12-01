@@ -19,15 +19,10 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 <section class="proof band--paper" id="obras" aria-labelledby="proof-title">
   <div class="container">
     <header class="proof__head">
-      <div>
-        <p class="eyebrow eyebrow--index proof__eyebrow">03 / Obras</p>
-        <h2 class="display proof__title" id="proof-title">
-          Obras <span class="hl">entregues</span>
-        </h2>
-      </div>
-      <p class="proof__intro">
-        Instalações reais, com resultados reais.
-      </p>
+      <p class="eyebrow eyebrow--index proof__eyebrow">03 / Obras</p>
+      <h2 class="display proof__title" id="proof-title">
+        Obras <span class="hl">entregues</span>
+      </h2>
     </header>
 
     <!-- Below 960px: one whole obra per view (scroll-snap) with prev/next arrows. Desktop: grid. -->
@@ -82,8 +77,6 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
   }
 
   .proof__head {
-    display: grid;
-    gap: var(--gap-m);
     margin-bottom: var(--gap-l);
   }
 
@@ -96,12 +89,6 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
     font-size: var(--fs-h2);
     line-height: var(--lh-display-accents);
     overflow-wrap: anywhere;
-  }
-
-  .proof__intro {
-    max-width: 34em;
-    margin: 0;
-    font-size: var(--fs-lead);
   }
 
   /* ---------- Obras ---------- */
@@ -132,6 +119,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
+
 
   /* ---------- Arrows ---------- */
 
@@ -204,17 +192,11 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
       padding-block: var(--gap-xl);
     }
 
-    .proof__head {
-      grid-template-columns: 1.4fr 1fr;
-      gap: var(--gap-l);
-      align-items: end;
-    }
-
     .proof__title {
       font-size: var(--fs-h2-sm);
     }
 
-    /* 2 × 2 grid, no scrolling, no arrows. */
+    /* 2 × 2 grid, no scrolling, no arrows; full container width so it lines up with the title and button. */
     .proof__photos {
       grid-auto-columns: auto;
       grid-auto-flow: row;
