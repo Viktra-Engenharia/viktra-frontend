@@ -29,12 +29,9 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
       <div>
         <p class="eyebrow eyebrow--index how__eyebrow">02 / Como funciona</p>
         <h2 class="display how__title" id="how-title">
-          Do orçamento à conta <span class="hl">menor</span>
+          Sem dor de cabeça, do <span class="hl">início</span> ao fim.
         </h2>
       </div>
-      <p class="how__intro">
-        Você chama a gente no WhatsApp e a Viktra cuida do resto, até a aprovação na distribuidora.
-      </p>
     </header>
 
     <ol class="how__list">
@@ -144,12 +141,6 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
     overflow-wrap: anywhere;
   }
 
-  .how__intro {
-    max-width: 34em;
-    margin: 0;
-    font-size: var(--fs-lead);
-  }
-
   /* One row per step, hairlines between them. */
   .how__list {
     margin: 0;
@@ -228,12 +219,6 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
       padding-block: var(--gap-xl);
     }
 
-    .how__head {
-      grid-template-columns: 1.4fr 1fr;
-      gap: var(--gap-l);
-      align-items: end;
-    }
-
     /* Split header (DESIGN §2: --fs-h2-sm for titles inside split layouts). */
     .how__title {
       font-size: var(--fs-h2-sm);
@@ -247,11 +232,28 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
       border-bottom: 0;
     }
 
+    /* Subgrid: number, title, text and chip rows are shared by all five columns, so a one-line title
+       ("Economia") and a two-line one ("Orçamento e proposta") start their text on the same line. */
     .how__item {
+      grid-row: span 4;
       grid-template-columns: 1fr;
-      gap: var(--gap-m);
+      grid-template-rows: subgrid;
+      gap: 0;
+      align-content: start;
       padding-block: var(--gap-m) 0;
       border-top: 4px solid var(--c-navy);
+    }
+
+    .how__body {
+      display: contents;
+    }
+
+    .how__number {
+      margin-bottom: var(--gap-m);
+    }
+
+    .how__chip {
+      justify-self: start;
     }
 
     .how__number {
