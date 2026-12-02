@@ -21,10 +21,19 @@ function isoDate(date: Date | string): string {
 
 export function localBusiness(): SchemaNode {
   return {
-    '@type': 'LocalBusiness',
+    '@type': 'ElectricalContractor',
+    '@id': absoluteUrl('/#business'),
     name: site.name,
     url: site.url,
-    telephone: site.contact.whatsappNumber,
+    logo: absoluteUrl('/apple-touch-icon.png'),
+    image: absoluteUrl('/android-chrome-512x512.png'),
+    telephone: `+${site.contact.whatsappNumber.replace(/\D/g, '')}`,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: site.openingHoursSpec.days.map((day) => `https://schema.org/${day}`),
+      opens: site.openingHoursSpec.opens,
+      closes: site.openingHoursSpec.closes,
+    },
     email: site.contact.email,
     sameAs: [site.contact.instagramUrl],
     address: {
@@ -34,10 +43,13 @@ export function localBusiness(): SchemaNode {
       addressRegion: site.address.region,
       addressCountry: site.address.country,
     },
-    areaServed: site.areaServed.map((area) => ({
-      '@type': 'AdministrativeArea',
-      name: area,
-    })),
+    areaServed: [
+      ...site.areaServed.map((area) => ({
+        '@type': 'AdministrativeArea',
+        name: area,
+      })),
+      { '@type': 'City', name: site.address.locality },
+    ],
   };
 }
 

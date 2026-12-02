@@ -34,6 +34,12 @@ export const site = {
   // Year Viktra started operating (confirmed 2026-11-30); null = not shown.
   foundedYear: 2021 as number | null,
   openingHours: 'Seg a sex, 7h30 às 17h30' as string | null,
+  // Structured form of `openingHours` for JSON-LD (keep in sync).
+  openingHoursSpec: {
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '07:30',
+    closes: '17:30',
+  },
 } as const;
 
 /**
