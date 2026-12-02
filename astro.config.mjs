@@ -1,7 +1,35 @@
 // @ts-check
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { site } from './src/data/site.ts';
+
+const LANDING_PATH = '/energia-solar-sao-carlos/';
+// Pages that ship even before the institutional website launches (see site.websiteLive).
+const LANDING_ONLY_KEEP = new Set(['energia-solar-sao-carlos', 'lp', '404', 'robots.txt']);
+
+/**
+ * While site.websiteLive is false, production ships only the landing: every other route under src/pages
+ * is deleted from dist/ after the build and / redirects to the landing (Cloudflare Pages _redirects).
+ * Driven by the folder listing so pages added later are hidden too, without editing this list.
+ * @type {import('astro').AstroIntegration}
+ */
+const landingOnly = {
+  name: 'landing-only',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      if (site.websiteLive) return;
+      const routes = readdirSync(new URL('./src/pages', import.meta.url))
+        .map((entry) => entry.replace(/\.(astro|ts)$/, ''))
+        .filter((name) => !LANDING_ONLY_KEEP.has(name));
+      for (const name of routes) {
+        rmSync(new URL(name === 'index' ? 'index.html' : name, dir), { recursive: true, force: true });
+      }
+      // 302, not 301: / becomes the institutional home page at website launch.
+      writeFileSync(new URL('_redirects', dir), `/ ${LANDING_PATH} 302\n`);
+    },
+  },
+};
 
 /**
  * True when a collection folder has at least one entry that ships in production. Mirrors the page filters:
@@ -31,11 +59,13 @@ const emptySections = /** @type {string[]} */ ([
 export default defineConfig({
   site: 'https://www.viktra.com.br', // Keep in sync with site.url in src/data/site.ts.
   integrations: [
+    landingOnly,
     sitemap({
       filter: (page) => {
         const { pathname } = new URL(page);
         // Campaign variants under /lp/ are noindex and never belong in the sitemap.
         if (pathname.startsWith('/lp/')) return false;
+        if (!site.websiteLive) return pathname === LANDING_PATH;
         return !emptySections.some((section) => pathname.startsWith(section));
       },
     }),
