@@ -33,6 +33,10 @@
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
 - Full landing (2026-11-30, local preview): 99/100/100/69 (SEO only `noindex` while `allowIndexing` is false), LCP 2.0s, CLS 0.012.
 - Hosting: Cloudflare Pages (2026-11-30). Domain: www.viktra.com.br.
+- Launched 2026-12-02: landing only (`site.websiteLive: false` strips other pages; `/` 302 → landing), indexing on.
+  DNS on Cloudflare (nameservers changed in Hostnet's Registro panel; registrar is Hostnet, not editable in registro.br).
+  E-mail stays at Hostnet: keep MX/SPF/DKIM/DMARC and mail hosts DNS-only. Apex = proxied `192.0.2.1` + Redirect Rule
+  → www (301). Domain expires 2027-01-04: confirm renewal.
 - Website approved 2026-11-30: multi-page institutional site at `/`; landing moved to `/energia-solar-sao-carlos/`
   (Instagram bio link must point there). Blog ships with a reusable post template and the first reviewed posts.
 - Blog posts are written with the `viktra-blog` skill (`.claude/skills/viktra-blog/`) and always land as
