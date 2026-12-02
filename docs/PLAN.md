@@ -32,6 +32,8 @@ Band rhythm: orange hero → paper → paper → navy → paper → orange → n
 | 9 | Footer (navy, 4 columns from `site.ts`) | ✅ | No blog/social links yet; restores CNPJ, CREA-SP, address and white logo |
 | 10 | Landing QA: Lighthouse mobile ≥ 95, LCP < 2.5s, CLS ≈ 0, keyboard pass, Instagram in-app browser, 320–1440px | ✅ automated | Lighthouse 99/100/100 (SEO 69 = intended noindex), LCP 2.0s; Instagram in-app test pending on a real phone after deploy |
 
+| 11 | Launch on www.viktra.com.br (landing only, `site.websiteLive: false`) | ✅ 2026-12-02 `bd9b068` | DNS moved Hostnet → Cloudflare; apex 301 → www; `/` 302 → landing; indexing on. Pending: Instagram in-app test, Lighthouse on live URL, Search Console + sitemap |
+
 Dropped from DESIGN §10 by decision: sticky mobile CTA, lead form, "Fio B incluso" note.
 
 ## Website (approved 2026-11-30; multi-page, SEO-first)
@@ -52,6 +54,7 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 | W9 | Contato | ✅ | |
 | W10 | Home (reference `index.html`) | ✅ | |
 | W12 | QA: headings, metadata, JSON-LD, links, Lighthouse | ✅ automated | 1 h1 per page, valid JSON-LD, no broken links, no overflow at 375/1440. Lighthouse mobile 100/100/100/69 on /, sobre, servicos/energia-solar, blog, contato (SEO = intended noindex), LCP 1.4–1.9s, CLS 0. Empty sections left out of the sitemap |
+| W13 | Website launch: set `site.websiteLive: true` (restores pages, sitemap, `/` home; drops the `/` redirect) | | |
 | — | 301 redirects from the old site (`public/_redirects`, Cloudflare) | | Needs old URL list |
 
 ## Risks
