@@ -4,7 +4,10 @@ export const site = {
   url: 'https://www.viktra.com.br',
   // Adds <meta name="robots" content="noindex"> while false, so the provisional .pages.dev URL isn't
   // indexed. Set to true when the final domain is connected and the page is ready to launch.
-  allowIndexing: false,
+  allowIndexing: true,
+  // false = production ships only the landing (+ 404); the institutional pages are removed from dist/
+  // and from the sitemap, and / redirects to the landing (public/_redirects). Flip to true at website launch.
+  websiteLive: false,
   slogan: 'Liberdade é produzir a própria energia',
   // Browser UI colour (<meta name="theme-color">); keep equal to --c-orange in global.css.
   themeColor: '#fc6e00',
@@ -54,7 +57,8 @@ export type CtaLocation =
   | 'service-page'
   | 'about-page'
   | 'project-page'
-  | 'blog-post';
+  | 'blog-post'
+  | 'not-found';
 
 export const whatsappMessages: Record<CtaLocation, string> = {
   nav: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
@@ -74,6 +78,7 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   'about-page': 'Olá! Conheci a Viktra pelo site e quero conversar sobre energia solar.',
   'project-page': 'Olá! Vi uma obra no site da Viktra e quero um orçamento parecido.',
   'blog-post': 'Olá! Li um artigo no blog da Viktra e quero tirar uma dúvida.',
+  'not-found': 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
 };
 
 export function getWhatsAppUrl(message: string, number: string = site.contact.whatsappNumber): string {

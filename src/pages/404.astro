@@ -1,0 +1,53 @@
+---
+import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
+import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getWhatsAppCtaUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Página não encontrada | Viktra"
+  description="Esta página não existe. Veja como reduzir sua conta de luz com energia solar em São Carlos."
+  noindex
+>
+  <main>
+    <section class="not-found band--navy" aria-labelledby="not-found-title">
+      <div class="container not-found__inner">
+        <p class="eyebrow">Erro 404</p>
+        <h1 class="display not-found__title" id="not-found-title">Página não encontrada</h1>
+        <p class="not-found__text">O endereço pode ter mudado ou estar incorreto.</p>
+        <div class="not-found__actions">
+          <a class="btn btn--paper" href="/energia-solar-sao-carlos/">Ver energia solar</a>
+          <a
+            class="btn btn--whatsapp"
+            href={getWhatsAppCtaUrl('not-found')}
+            data-track="whatsapp_click"
+            data-track-location="not-found"
+          >
+            <WhatsAppIcon />
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found__inner {
+    display: grid;
+    gap: var(--gap-m);
+    justify-items: start;
+  }
+
+  .not-found__text {
+    max-width: 40ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-m);
+  }
+</style>
