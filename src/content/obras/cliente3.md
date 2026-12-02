@@ -6,4 +6,5 @@ geracaoMensalKwh: 1388
 economiaAnual: 14660
 ordem: 5
 autorizacaoImagem: true
+draft: true
 ---

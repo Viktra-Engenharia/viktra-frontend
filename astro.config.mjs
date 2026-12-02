@@ -58,6 +58,7 @@ const emptySections = /** @type {string[]} */ ([
 
 export default defineConfig({
   site: 'https://www.viktra.com.br', // Keep in sync with site.url in src/data/site.ts.
+  trailingSlash: 'always',
   integrations: [
     landingOnly,
     sitemap({

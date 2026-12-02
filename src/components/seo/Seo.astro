@@ -9,14 +9,32 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
 }
 
-const { title, description, canonical, noindex = false, ogImage, ogType = 'website' } = Astro.props;
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  ogImage,
+  ogType = 'website',
+  ogImageWidth,
+  ogImageHeight,
+  ogImageAlt,
+} = Astro.props;
 
 const base = new URL(site.url);
 const canonicalUrl = canonical ? new URL(canonical, base) : new URL(Astro.url.pathname, base);
 // TODO(conteudo): replace /og-image.png with the approved 1200x630 brand artwork.
 const ogImageUrl = new URL(ogImage ?? '/og-image.png', base);
+// Dimensions are only known for the default image (1200x630) or when passed explicitly.
+const isDefaultImage = !ogImage;
+const imgWidth = ogImageWidth ?? (isDefaultImage ? 1200 : undefined);
+const imgHeight = ogImageHeight ?? (isDefaultImage ? 630 : undefined);
+const imgAlt = ogImageAlt ?? (isDefaultImage ? 'Logotipo da Viktra em fundo azul-marinho com detalhe laranja' : undefined);
 // Also noindex while the site as a whole is not cleared for indexing (same flag the landing uses).
 const robots = noindex || !site.allowIndexing ? 'noindex, follow' : null;
 ---
@@ -33,8 +51,12 @@ const robots = noindex || !site.allowIndexing ? 'noindex, follow' : null;
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl.href} />
 <meta property="og:image" content={ogImageUrl.href} />
+{imgWidth && imgHeight && <meta property="og:image:width" content={String(imgWidth)} />}
+{imgWidth && imgHeight && <meta property="og:image:height" content={String(imgHeight)} />}
+{imgAlt && <meta property="og:image:alt" content={imgAlt} />}
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl.href} />
+{imgAlt && <meta name="twitter:image:alt" content={imgAlt} />}
