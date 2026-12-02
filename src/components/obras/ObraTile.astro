@@ -11,9 +11,10 @@ interface Props {
 const {
   sizes = '(min-width: 1240px) 410px, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 92vw',
 } = Astro.props;
-const { foto, alt, geracaoMensalKwh, economiaAnual } = Astro.props.obra.data;
+const { foto, alt, local, geracaoMensalKwh, economiaAnual } = Astro.props.obra.data;
 
 const stats = [
+  ...(local ? [{ label: 'Local', value: local }] : []),
   { label: 'Geração mensal', value: `${geracaoMensalKwh.toLocaleString('pt-BR')} kWh` },
   {
     label: 'Economia anual',
@@ -62,8 +63,9 @@ const stats = [
   /* Orange top rule ties the photo to the navy stats band. */
   .obra-tile__stats {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap-m);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--gap-s);
     padding: var(--gap-m);
     border-top: 6px solid var(--c-orange);
   }
@@ -85,9 +87,8 @@ const stats = [
 
   .obra-tile__value {
     font-family: var(--f-display);
-    font-size: var(--fs-h3);
+    font-size: var(--fs-lead);
     font-weight: 700;
-    line-height: 1.1;
-    white-space: nowrap;
+    line-height: 1.2;
   }
 </style>
