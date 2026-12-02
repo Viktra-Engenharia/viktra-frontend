@@ -42,6 +42,7 @@ const obras = defineCollection({
     z.object({
       foto: image(),
       alt: z.string(),
+      local: z.string().optional(), // neighbourhood/condo shown on the tile
       geracaoMensalKwh: z.number().positive(),
       economiaAnual: z.number().positive(), // R$
       ordem: z.number().int(), // display order, ascending
