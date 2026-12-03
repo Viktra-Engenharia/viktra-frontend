@@ -76,6 +76,23 @@ const stats = [
     margin: 0;
   }
 
+  /* Mobile: two-line labels push their values down; share label/value rows across columns so values line up. */
+  @media (max-width: 639px) {
+    .obra-tile__stats {
+      grid-template-rows: auto auto;
+      row-gap: 4px;
+    }
+
+    .obra-tile__stat {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+
+    /* Bottom-align labels so a one-line label sits just above its value, like the two-line ones. */
+    .obra-tile__label {
+      align-self: end;
+    }  }
+
   .obra-tile__label {
     color: var(--c-orange);
     font-family: var(--f-display);
