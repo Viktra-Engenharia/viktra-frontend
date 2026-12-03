@@ -65,7 +65,8 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
                   </ul>
                   <span class="tile__icon" aria-hidden="true" />
                 </div>
-                <div class="tile tile--back">
+                {/* Mouse: back face of the flip. Touch: hidden; the <details> below reveals a copy. */}
+                <div class="tile tile--back tile--flip-back">
                   <Image
                     class="tile__photo"
                     src={support.photo}
@@ -88,6 +89,45 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
                     {supportPhone}
                   </a>
                 </div>
+                <details class="tile-reveal">
+                  <summary class="btn btn--whatsapp tile-reveal__btn">
+                    <Image
+                      class="tile-reveal__avatar"
+                      src={support.photo}
+                      alt=""
+                      width={40}
+                      height={40}
+                      densities={[1, 2]}
+                      format="webp"
+                      loading="lazy"
+                    />
+                    Falar com o suporte
+                    <span class="tile-reveal__chevron" aria-hidden="true" />
+                  </summary>
+                  <div class="tile tile--back">
+                    <Image
+                      class="tile__photo"
+                      src={support.photo}
+                      alt={`Foto de ${support.name}`}
+                      width={120}
+                      height={120}
+                      densities={[1, 2]}
+                      format="webp"
+                      loading="lazy"
+                    />
+                    <p class="tile__contact-name">{support.name}</p>
+                    <a
+                      class="tile__contact-link"
+                      href={supportUrl}
+                      data-track="whatsapp_click"
+                      data-track-location="after-sales-support"
+                      aria-label={`Falar com ${support.name} no WhatsApp: ${supportPhone}`}
+                    >
+                      <WhatsAppIcon />
+                      {supportPhone}
+                    </a>
+                  </div>
+                </details>
               </div>
             </li>
           ) : (
@@ -330,7 +370,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
   }
 
   /* ---------- Support flip tile ----------
-     Touch screens (no hover) show both faces stacked, so the contact is never hidden behind a gesture.
+     Touch screens (no hover) fold the contact behind a "Falar com o suporte" button (see .tile-reveal).
      With a mouse the tile turns over on hover, and on keyboard focus of the WhatsApp link. */
 
   .tile-flip {
@@ -396,7 +436,79 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     outline-offset: 2px;
   }
 
+  /* Touch: the contact stays folded behind a button; tapping it swaps the button for the card (no JS). */
+  .tile.tile--flip-back {
+    display: none;
+  }
+
+  .tile-reveal > summary {
+    width: 100%;
+    list-style: none;
+  }
+
+  .tile-reveal > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tile-reveal[open] > summary {
+    display: none;
+  }
+
+  .tile-reveal[open] > .tile {
+    animation: tile-reveal-down 0.5s var(--ease-out);
+  }
+
+  .tile-reveal__avatar {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--c-navy);
+    border-radius: 50%;
+  }
+
+  /* Brand triangle pointing down, nudging the visitor to open. */
+  .tile-reveal__chevron {
+    flex: none;
+    width: 0.75em;
+    height: 0.6em;
+    background-color: var(--c-navy);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    animation: tile-reveal-nudge 1.6s ease-in-out infinite;
+  }
+
+  @keyframes tile-reveal-down {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-0.75rem);
+    }
+
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: none;
+    }
+  }
+
+  @keyframes tile-reveal-nudge {
+    0%,
+    100% {
+      transform: translateY(-2px);
+    }
+
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
   @media (hover: hover) {
+    .tile.tile--flip-back {
+      display: flex;
+    }
+
+    .tile-reveal {
+      display: none;
+    }
     .tile-flip__inner {
       gap: 0;
       transform-style: preserve-3d;
@@ -424,6 +536,11 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
     .tile::before,
     .tile-flip__inner {
       transition: none;
+    }
+
+    .tile-reveal[open] > .tile,
+    .tile-reveal__chevron {
+      animation: none;
     }
   }
 
