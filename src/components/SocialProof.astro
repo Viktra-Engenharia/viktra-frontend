@@ -27,7 +27,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
 
     <!-- Below 960px: one whole obra per view (scroll-snap) with prev/next arrows. Desktop: grid. -->
     <div class="proof__carousel" data-carousel>
-      <ul class="proof__photos" role="region" aria-label="Obras entregues" tabindex="0" data-carousel-track>
+      <ul class="proof__photos" aria-label="Obras entregues" tabindex="0" data-carousel-track>
         {
           obras.map((obra, i) => (
             <li class="proof__item" aria-label={`${i + 1} de ${obras.length}`}>
