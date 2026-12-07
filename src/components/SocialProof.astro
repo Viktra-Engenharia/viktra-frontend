@@ -244,7 +244,9 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
     const index = () => Math.round(track.scrollLeft / stepSize());
     // Arrow taps move from the slide they last aimed at, so quick taps during a smooth scroll aren't lost;
     // once scrolling settles (swipe or arrow) the target re-syncs to what is actually shown.
-    let target = index();
+    // Starts at 0 instead of measuring: reading layout right after un-hiding the nav forces a reflow on
+    // load. If the browser restores a scrolled track, the scroll handler below re-syncs it.
+    let target = 0;
     let settle: number | undefined;
     const render = (i: number) => {
       current.textContent = String(i + 1);
