@@ -45,6 +45,10 @@
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
 - Analytics: Cloudflare Web Analytics (cookieless, injected by Cloudflare, page views only) kept on (2026-12-07);
   `track()` events still a no-op until a tool with custom events is chosen.
+- GTM `GTM-N2KNF99T` + GA4 `G-2QPMRNMPBE` (CEO request, 2026-12-07): GA4 lives inside the GTM container
+  (`docs/analytics/gtm-container.json`), never loaded by the site. `track()` pushes to `dataLayer` (no personal data).
+  Consent Mode v2 defaults to denied; banner + `/privacidade/`; GTM loads on first interaction or 4s after load, only on
+  `site.analytics.hosts`. WhatsApp messages get "(origem: source/medium)" from stored UTMs.
 - Cloudflare e-mail obfuscation is off (2026-12-07): its script blocked rendering and hid the e-mail from crawlers.
 - v1.0 decisions (2026-12-01): one WhatsApp number; legal name "Viktra"; serves **SP only** (ignore Goiás
   everywhere); no coverage claim ("2 estados + de 20 cidades" removed); hours "Seg. a sex., 7h30 às 17h30";

@@ -1,0 +1,97 @@
+
+<!-- Shown by JS only when the visitor has not chosen yet. Without JS nothing is stored or measured. -->
+<div class="consent band--navy" role="region" aria-label="Privacidade e cookies" data-consent-banner hidden>
+  <div class="container consent__inner">
+    <p class="consent__text">
+      Usamos cookies para medir o uso do site e a origem dos acessos. Não coletamos nome, telefone nem
+      e-mail. <a href="/privacidade/">Política de privacidade</a>.
+    </p>
+    <div class="consent__actions">
+      <button class="btn btn--whatsapp consent__btn" type="button" data-consent-choice="granted">Aceitar</button>
+      <button class="btn btn--paper consent__btn" type="button" data-consent-choice="denied">Recusar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { getConsent, setConsent } from '../lib/consent';
+
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+
+  if (banner) {
+    const show = (focus: boolean) => {
+      banner.hidden = false;
+      if (focus) banner.querySelector<HTMLElement>('[data-consent-choice]')?.focus();
+    };
+
+    // Delayed so the banner text can never become the page's largest paint (LCP).
+    if (getConsent() === null) {
+      const arm = () => window.setTimeout(() => show(false), 1500);
+      if (document.readyState === 'complete') arm();
+      else window.addEventListener('load', arm, { once: true });
+    }
+
+    document.querySelectorAll('[data-consent-open]').forEach((button) => {
+      button.addEventListener('click', () => show(true));
+    });
+
+    banner.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLElement>('[data-consent-choice]');
+      if (!button) return;
+      setConsent(button.dataset.consentChoice === 'granted' ? 'granted' : 'denied');
+      banner.hidden = true;
+    });
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    padding-block: var(--gap-m) calc(var(--gap-m) + env(safe-area-inset-bottom, 0px));
+    border-top: 4px solid var(--c-orange);
+    font-size: var(--fs-small);
+  }
+
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent__inner {
+    display: grid;
+    gap: var(--gap-m);
+    align-items: center;
+  }
+
+  .consent__text {
+    margin: 0;
+    color: var(--c-paper);
+  }
+
+  .consent__text a {
+    color: var(--c-paper);
+    text-underline-offset: 0.2em;
+  }
+
+  .consent__actions {
+    display: flex;
+    gap: var(--gap-m);
+  }
+
+  .consent__btn {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  @media (min-width: 960px) {
+    .consent__inner {
+      grid-template-columns: 1fr auto;
+      gap: var(--gap-l);
+    }
+
+    .consent__btn {
+      flex: none;
+    }
+  }
+</style>

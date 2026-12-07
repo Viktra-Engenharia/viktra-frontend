@@ -1,5 +1,7 @@
-// Measurement helper. No analytics tool is chosen yet, so `track` only logs in dev.
-// When one is chosen (prefer cookieless: Plausible/Umami), forward events here — nowhere else.
+// Measurement helper: pushes events to the GTM dataLayer. GTM (loaded by Analytics.astro) turns them into
+// GA4 events. Never put personal data here (no names, phones, e-mails, bill amounts or message text).
+
+import { tagWhatsAppLink } from './utm';
 
 export type TrackEvent =
   | 'hero_view'
@@ -13,6 +15,7 @@ export type TrackEvent =
 export type TrackData = Record<string, string | number | boolean>;
 
 export function track(event: TrackEvent, data: TrackData = {}): void {
+  (window.dataLayer ??= []).push({ event, ...data });
   if (import.meta.env.DEV) {
     console.debug('[track]', event, data);
   }
@@ -32,6 +35,7 @@ export function initClickTracking(): void {
 
     const event = element.dataset.track as TrackEvent;
     const location = element.dataset.trackLocation;
+    if (event === 'whatsapp_click' && element instanceof HTMLAnchorElement) tagWhatsAppLink(element);
     track(event, location ? { location } : {});
   });
 }

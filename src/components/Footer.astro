@@ -60,7 +60,13 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
       </div>
     </div>
 
-    <p class="footer__copyright">© {currentYear} {site.name}. Todos os direitos reservados.</p>
+    <p class="footer__copyright">
+      © {currentYear} {site.name}. Todos os direitos reservados.
+      <span class="footer__privacy">
+        <a href="/privacidade/">Privacidade</a>
+        <button type="button" data-consent-open>Preferências de cookies</button>
+      </span>
+    </p>
   </div>
 </footer>
 
@@ -149,6 +155,28 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
     margin-top: var(--gap-l);
     padding-top: var(--gap-m);
     border-top: 1px solid var(--c-line-dark);
+  }
+
+  .footer__privacy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--gap-m);
+    margin-top: 4px;
+  }
+
+  .footer__privacy a,
+  .footer__privacy button {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-paper);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
   }
 
   @media (min-width: 640px) {

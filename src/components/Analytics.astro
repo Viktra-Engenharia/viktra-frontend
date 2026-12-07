@@ -1,0 +1,65 @@
+---
+// Google Tag Manager, loaded late and only after Consent Mode is set to "denied". GA4 lives inside the
+// GTM container (docs/analytics/gtm-container.json), so the site never loads gtag.js: no duplicate tags.
+---
+
+<script is:inline>
+  // Must stay inline and first: Consent Mode defaults have to exist before any Google tag runs.
+  // localStorage key and values match src/lib/consent.ts.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+  // Keeps gclid / _gl across pages without cookies, and strips ad identifiers from denied requests.
+  gtag('set', 'url_passthrough', true);
+  gtag('set', 'ads_data_redaction', true);
+  try {
+    if (localStorage.getItem('viktra_consent') === 'granted') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+      });
+    }
+  } catch (e) {}
+</script>
+
+<script>
+  import { site } from '../data/site';
+  import { captureUtm } from '../lib/utm';
+
+  captureUtm();
+
+  const { gtmId, hosts } = site.analytics;
+
+  function loadGtm() {
+    if (document.querySelector('script[data-gtm]')) return;
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
+    script.dataset.gtm = '';
+    document.head.append(script);
+  }
+
+  if (gtmId && hosts.includes(location.hostname)) {
+    // Off the critical path: on the first interaction, or 4s after the page has loaded, whichever is first.
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    const start = () => {
+      events.forEach((name) => window.removeEventListener(name, start));
+      loadGtm();
+    };
+    events.forEach((name) => window.addEventListener(name, start, { once: true, passive: true }));
+    const arm = () => window.setTimeout(start, 4000);
+    if (document.readyState === 'complete') arm();
+    else window.addEventListener('load', arm, { once: true });
+  }
+</script>

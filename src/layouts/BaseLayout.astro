@@ -3,6 +3,8 @@ import '../styles/global.css';
 // Preload only the hero headline face (DESIGN §4); the rest load on demand via font-display: swap.
 import oswald700Url from '@fontsource/oswald/files/oswald-latin-700-normal.woff2?url';
 
+import Analytics from '../components/Analytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import Seo from '../components/seo/Seo.astro';
 import { getAnsweredFaq } from '../data/faq';
@@ -36,9 +38,11 @@ const structuredData = answeredFaq.length > 0 ? [localBusiness(), faqPage(answer
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Seo {...seo} />
     <JsonLd data={structuredData} />
+    <Analytics />
   </head>
   <body>
     <slot />
+    <ConsentBanner />
     <script>
       import { initClickTracking } from '../lib/track';
       initClickTracking();

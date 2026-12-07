@@ -6,7 +6,7 @@ import { site } from './src/data/site.ts';
 
 const LANDING_PATH = '/energia-solar-sao-carlos/';
 // Pages that ship even before the institutional website launches (see site.websiteLive).
-const LANDING_ONLY_KEEP = new Set(['energia-solar-sao-carlos', 'lp', '404', 'robots.txt']);
+const LANDING_ONLY_KEEP = new Set(['energia-solar-sao-carlos', 'lp', 'privacidade', '404', 'robots.txt']);
 
 /**
  * While site.websiteLive is false, production ships only the landing: every other route under src/pages

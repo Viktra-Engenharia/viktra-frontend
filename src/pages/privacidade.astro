@@ -1,0 +1,104 @@
+---
+import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Política de privacidade | Viktra"
+  description="Como a Viktra trata dados e cookies no site, em conformidade com a LGPD."
+>
+  <main class="band--paper privacy">
+    <div class="container privacy__inner">
+      <a class="privacy__back" href="/energia-solar-sao-carlos/">← Voltar ao site</a>
+      <h1 class="display privacy__title">Política de privacidade</h1>
+
+      <h2>Quem somos</h2>
+      <p>
+        {site.name}, CNPJ {site.legal.cnpj}, {site.address.streetAddress}, {site.address.locality} - {site.address.region}.
+        Contato sobre privacidade: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+
+      <h2>O que este site faz com seus dados</h2>
+      <ul>
+        <li>
+          <strong>Simulador de economia:</strong> os valores que você digita são calculados no seu navegador. Nada é
+          enviado a nós nem a terceiros. Se você tocar em "Receber proposta", a mensagem é aberta no WhatsApp e só
+          chega até nós se você a enviar.
+        </li>
+        <li>
+          <strong>WhatsApp, telefone e e-mail:</strong> se você entrar em contato, usamos os dados que você nos der
+          apenas para responder e preparar sua proposta.
+        </li>
+        <li>
+          <strong>Medição de audiência (só com o seu consentimento):</strong> usamos o Google Tag Manager e o Google
+          Analytics para saber quais páginas e botões são mais usados e de onde vêm os acessos (por exemplo,
+          Instagram). Enviamos eventos como "clique no WhatsApp" e a página em que ocorreu. Não enviamos nome,
+          telefone, e-mail nem o conteúdo das mensagens.
+        </li>
+        <li>
+          <strong>Medição de anúncios (só com o seu consentimento):</strong> o mesmo consentimento permite medir
+          resultados de anúncios do Google, quando houver campanhas.
+        </li>
+        <li>
+          <strong>Estatísticas sem cookies:</strong> a hospedagem (Cloudflare) registra visitas de forma agregada,
+          sem cookies e sem identificar você.
+        </li>
+      </ul>
+
+      <h2>Cookies e seu consentimento</h2>
+      <p>
+        Enquanto você não aceitar, os cookies de medição e de anúncios ficam bloqueados. Você pode aceitar ou recusar
+        no aviso que aparece no site e mudar de ideia a qualquer momento:
+      </p>
+      <p>
+        <button class="btn btn--navy privacy__btn" type="button" data-consent-open>Preferências de cookies</button>
+      </p>
+
+      <h2>Seus direitos (LGPD)</h2>
+      <p>
+        Você pode pedir confirmação de tratamento, acesso, correção, anonimização ou exclusão dos seus dados, e
+        revogar o consentimento, escrevendo para <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+
+      <h2>Mudanças nesta política</h2>
+      <p>Se algo mudar, atualizamos esta página.</p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .privacy {
+    padding-block: var(--gap-xl);
+  }
+
+  .privacy__inner {
+    max-width: 46rem;
+  }
+
+  .privacy__back {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--c-orange-ink);
+    font-weight: 600;
+  }
+
+  .privacy__title {
+    margin-block: var(--gap-m) var(--gap-l);
+  }
+
+  .privacy h2 {
+    margin-block: var(--gap-l) var(--gap-s);
+    font-size: 1.4rem;
+  }
+
+  .privacy a:not(.privacy__back) {
+    color: var(--c-orange-ink);
+  }
+
+  .privacy__btn {
+    min-height: 44px;
+  }
+</style>

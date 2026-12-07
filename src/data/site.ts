@@ -30,6 +30,14 @@ export const site = {
     creaSp: '5070790300',
     legalName: 'Viktra',
   },
+  // Public IDs (they are visible in any page source). GA4 is configured inside the GTM container,
+  // never loaded directly by the site, so there is no duplicate tag.
+  analytics: {
+    gtmId: 'GTM-N2KNF99T',
+    ga4Id: 'G-2QPMRNMPBE',
+    // GTM only loads on these hosts, so localhost and *.pages.dev previews never pollute GA4.
+    hosts: ['www.viktra.com.br'] as readonly string[],
+  },
   areaServed: ['São Paulo (SP)'],
   // Year Viktra started operating (confirmed 2026-11-30); null = not shown.
   foundedYear: 2021 as number | null,
