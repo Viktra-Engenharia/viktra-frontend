@@ -43,7 +43,9 @@
   `draft: true` until a person reviews them, with no TODOs in the text (only confirmed facts); post model has `seoTitle`, `keyword`, `resumo`, `fontes` (2026-12-01).
 - Blog URL (separate project): _(TBD)_
 - Final Canva fonts: _(confirm Oswald/Montserrat)_
-- Analytics tool: _(TBD — prefer cookieless)_
+- Analytics: Cloudflare Web Analytics (cookieless, injected by Cloudflare, page views only) kept on (2026-12-07);
+  `track()` events still a no-op until a tool with custom events is chosen.
+- Cloudflare e-mail obfuscation is off (2026-12-07): its script blocked rendering and hid the e-mail from crawlers.
 - v1.0 decisions (2026-12-01): one WhatsApp number; legal name "Viktra"; serves **SP only** (ignore Goiás
   everywhere); no coverage claim ("2 estados + de 20 cidades" removed); hours "Seg. a sex., 7h30 às 17h30";
   no response-time line; address/CNPJ/CREA and WhatsApp messages approved; hero title and supporting text
