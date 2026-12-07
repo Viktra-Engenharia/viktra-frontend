@@ -50,7 +50,11 @@
     document.head.append(script);
   }
 
-  if (gtmId && hosts.includes(location.hostname)) {
+  // Tag Assistant / GTM preview opens the page with ?gtm_debug=...: load at once so the debugger
+  // connects before its timeout (only testers use this URL, so visitors keep the lazy load).
+  if (gtmId && hosts.includes(location.hostname) && new URLSearchParams(location.search).has('gtm_debug')) {
+    loadGtm();
+  } else if (gtmId && hosts.includes(location.hostname)) {
     // Off the critical path: on the first interaction, or 4s after the page has loaded, whichever is first.
     const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
     const start = () => {
