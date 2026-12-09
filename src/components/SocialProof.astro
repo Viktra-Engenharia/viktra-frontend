@@ -31,7 +31,7 @@ const whatsappUrl = getWhatsAppCtaUrl('social-proof');
         {
           obras.map((obra, i) => (
             <li class="proof__item" aria-label={`${i + 1} de ${obras.length}`}>
-              <ObraTile obra={obra} sizes="(min-width: 1240px) 620px, (min-width: 960px) 46vw, 92vw" />
+              <ObraTile obra={obra} showQuote={false} sizes="(min-width: 1240px) 620px, (min-width: 960px) 46vw, 92vw" />
             </li>
           ))
         }

@@ -38,18 +38,39 @@ const blog = defineCollection({
 const obras = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/obras' }),
   schema: ({ image }) =>
-    // One photo per delivered project with the two figures Viktra publishes for it. No detail page.
-    z.object({
-      foto: image(),
-      alt: z.string(),
-      local: z.string().optional(), // neighbourhood/condo shown on the tile
-      geracaoMensalKwh: z.number().positive(),
-      economiaAnual: z.number().positive(), // R$
-      ordem: z.number().int(), // display order, ascending
-      // Obra sem autorização de imagem não deve ser publicada (filtrar nas rotas).
-      autorizacaoImagem: z.boolean(),
-      draft: z.boolean().default(false),
-    }),
+    // One photo per delivered project. Solar obras publish two figures (kWh and savings); other
+    // categories show their local and service instead. No detail page.
+    z
+      .object({
+        foto: image(),
+        alt: z.string(),
+        local: z.string().optional(), // neighbourhood/condo shown on the tile
+        // Same values as `servicos.categoria`; /obras/ groups the tiles by it.
+        categoria: z.enum(['solar', 'carregador', 'boiler']).default('solar'),
+        geracaoMensalKwh: z.number().positive().optional(), // required when categoria is solar
+        economiaAnual: z.number().positive().optional(), // R$; required when categoria is solar
+        // Client testimonial. Rendered only when `autorizado` is true (written authorization on file).
+        depoimento: z
+          .object({
+            texto: z.string(),
+            nome: z.string(),
+            local: z.string().optional(),
+            autorizado: z.boolean(),
+          })
+          .optional(),
+        ordem: z.number().int(), // display order, ascending
+        // Obra sem autorização de imagem não deve ser publicada (filtrar nas rotas).
+        autorizacaoImagem: z.boolean(),
+        draft: z.boolean().default(false),
+      })
+      .refine((obra) => obra.categoria !== 'solar' || obra.geracaoMensalKwh !== undefined, {
+        message: 'geracaoMensalKwh é obrigatório em obras de energia solar.',
+        path: ['geracaoMensalKwh'],
+      })
+      .refine((obra) => obra.categoria !== 'solar' || obra.economiaAnual !== undefined, {
+        message: 'economiaAnual é obrigatório em obras de energia solar.',
+        path: ['economiaAnual'],
+      }),
 });
 
 const servicos = defineCollection({

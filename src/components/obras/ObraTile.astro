@@ -6,44 +6,87 @@ interface Props {
   obra: CollectionEntry<'obras'>;
   /** Override when the tile sits in a different grid than the default 3-column one. */
   sizes?: string;
+  /** Set to false where the tile must stay light (home, landing): an authorized testimonial is not rendered. */
+  showQuote?: boolean;
 }
 
-const {
-  sizes = '(min-width: 1240px) 410px, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 92vw',
-} = Astro.props;
-const { foto, alt, local, geracaoMensalKwh, economiaAnual } = Astro.props.obra.data;
+// Service labels shown on non-solar tiles (same wording as the /obras/ section chips).
+const CATEGORY_LABELS = {
+  solar: 'Energia solar',
+  carregador: 'Carregador de carro elétrico',
+  boiler: 'Boiler',
+} as const;
 
+const { showQuote = true } = Astro.props;
+const { foto, alt, local, categoria, geracaoMensalKwh, economiaAnual, depoimento } = Astro.props.obra.data;
+
+// A testimonial renders only with explicit authorization.
+const quote = showQuote && depoimento?.autorizado ? depoimento : undefined;
+const wide = Boolean(quote);
+
+const {
+  sizes = wide
+    ? '(min-width: 1240px) 420px, (min-width: 960px) 32vw, (min-width: 640px) 46vw, 92vw'
+    : '(min-width: 1240px) 410px, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 92vw',
+} = Astro.props;
+
+// Never show a metric that is missing; non-solar tiles name the service instead.
 const stats = [
   ...(local ? [{ label: 'Local', value: local }] : []),
-  { label: 'Geração mensal', value: `${geracaoMensalKwh.toLocaleString('pt-BR')} kWh` },
-  {
-    label: 'Economia anual',
-    value: economiaAnual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }),
-  },
+  ...(categoria !== 'solar' ? [{ label: 'Serviço', value: CATEGORY_LABELS[categoria] }] : []),
+  ...(geracaoMensalKwh !== undefined
+    ? [{ label: 'Geração mensal', value: `${geracaoMensalKwh.toLocaleString('pt-BR')} kWh` }]
+    : []),
+  ...(economiaAnual !== undefined
+    ? [
+        {
+          label: 'Economia anual',
+          value: economiaAnual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }),
+        },
+      ]
+    : []),
 ];
+const widths = [400, 500, 640, 800, 1000, 1240];
 ---
 
-<figure class="obra-tile">
-  <Image
-    class="obra-tile__img"
-    src={foto}
-    alt={alt}
-    widths={[400, 500, 640, 800, 1000, 1240]}
-    sizes={sizes}
-    quality={65}
-    loading="lazy"
-  />
-  <figcaption class="obra-tile__stats">
-    {
-      stats.map((stat) => (
-        <p class="obra-tile__stat">
-          <span class="obra-tile__label">{stat.label}</span>
-          <span class="obra-tile__value">{stat.value}</span>
-        </p>
-      ))
-    }
-  </figcaption>
-</figure>
+{
+  quote ? (
+    <article class="obra-tile obra-tile--wide">
+      <Image class="obra-tile__img" src={foto} alt={alt} widths={widths} sizes={sizes} quality={65} loading="lazy" />
+      <div class="obra-tile__body">
+        <div class="obra-tile__stats">
+          {stats.map((stat) => (
+            <p class="obra-tile__stat">
+              <span class="obra-tile__label">{stat.label}</span>
+              <span class="obra-tile__value">{stat.value}</span>
+            </p>
+          ))}
+        </div>
+        <figure class="obra-tile__quote">
+          <blockquote class="obra-tile__text">
+            <p>{quote.texto}</p>
+          </blockquote>
+          <figcaption class="obra-tile__author">
+            <span class="obra-tile__name">{quote.nome}</span>
+            {quote.local && <span class="obra-tile__where">{quote.local}</span>}
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+  ) : (
+    <figure class="obra-tile">
+      <Image class="obra-tile__img" src={foto} alt={alt} widths={widths} sizes={sizes} quality={65} loading="lazy" />
+      <figcaption class="obra-tile__stats">
+        {stats.map((stat) => (
+          <p class="obra-tile__stat">
+            <span class="obra-tile__label">{stat.label}</span>
+            <span class="obra-tile__value">{stat.value}</span>
+          </p>
+        ))}
+      </figcaption>
+    </figure>
+  )
+}
 
 <style>
   .obra-tile {
@@ -92,7 +135,8 @@ const stats = [
     /* Bottom-align labels so a one-line label sits just above its value, like the two-line ones. */
     .obra-tile__label {
       align-self: end;
-    }  }
+    }
+  }
 
   .obra-tile__label {
     color: var(--c-orange);
@@ -108,5 +152,94 @@ const stats = [
     font-size: var(--fs-lead);
     font-weight: 700;
     line-height: 1.2;
+  }
+
+  /* ---------- Wide card (authorized testimonial) ---------- */
+
+  .obra-tile__body {
+    display: grid;
+    align-content: start;
+  }
+
+  .obra-tile__quote {
+    display: grid;
+    gap: var(--gap-s);
+    margin: 0;
+    padding: var(--gap-m);
+    border-top: 1px solid var(--c-muted-dark);
+  }
+
+  .obra-tile__text {
+    margin: 0;
+    quotes: "“" "”";
+  }
+
+  .obra-tile__text p {
+    margin: 0;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+
+  .obra-tile__text p::before {
+    content: open-quote;
+  }
+
+  .obra-tile__text p::after {
+    content: close-quote;
+  }
+
+  .obra-tile__author {
+    display: grid;
+    gap: 2px;
+  }
+
+  .obra-tile__name {
+    font-family: var(--f-display);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+  }
+
+  .obra-tile__where {
+    color: var(--c-muted-dark);
+    font-size: var(--fs-small);
+  }
+
+  /* From 640px the wide card spans two grid columns: photo left, figures and quote right. */
+  @media (min-width: 640px) {
+    .obra-tile--wide {
+      grid-column: span 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .obra-tile--wide .obra-tile__img {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .obra-tile--wide .obra-tile__body {
+      align-content: center;
+      border-left: 6px solid var(--c-orange);
+    }
+
+    .obra-tile--wide .obra-tile__stats {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: var(--gap-m);
+      padding: var(--gap-m);
+      border-top: 0;
+    }
+
+    .obra-tile--wide .obra-tile__stat {
+      grid-row: auto;
+      grid-template-rows: none;
+    }
+
+    .obra-tile--wide .obra-tile__quote {
+      padding: var(--gap-m);
+    }
   }
 </style>

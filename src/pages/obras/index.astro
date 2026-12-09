@@ -11,11 +11,29 @@ const obras = (await getCollection('obras'))
   .sort((a, b) => a.data.ordem - b.data.ordem);
 
 const empty = obras.length === 0;
+
+// One section per service; a category with no publishable obra is not rendered at all.
+const CATEGORIES = [
+  { id: 'solar', label: 'Energia solar' },
+  { id: 'carregador', label: 'Carregador de carro elétrico' },
+  { id: 'boiler', label: 'Boiler' },
+] as const;
+const sections = CATEGORIES.map((category) => ({
+  ...category,
+  obras: obras.filter(({ data }) => data.categoria === category.id),
+})).filter((section) => section.obras.length > 0);
+
+// With a single category (today: solar only) the chips and the generic copy would be noise.
+const multiple = sections.length > 1;
 ---
 
 <SiteLayout
-  title="Obras de energia solar em São Carlos | Viktra"
-  description="Instalações de energia solar entregues pela Viktra em São Carlos e região: geração mensal e economia anual de cada obra."
+  title={multiple ? 'Obras entregues em São Carlos e região | Viktra' : 'Obras de energia solar em São Carlos | Viktra'}
+  description={
+    multiple
+      ? 'Obras entregues pela Viktra em São Carlos e região: energia solar, carregador de carro elétrico e boiler.'
+      : 'Instalações de energia solar entregues pela Viktra em São Carlos e região: geração mensal e economia anual de cada obra.'
+  }
   noindex={empty}
 >
   <div class="obras-page">
@@ -28,7 +46,28 @@ const empty = obras.length === 0;
           ]}
         />
         <h1 class="display page-title">Obras <span class="hl">entregues</span></h1>
-        <p class="page-lead">Instalações de energia solar entregues pela Viktra em São Carlos e região, com a geração mensal e a economia anual de cada uma.</p>
+        <p class="page-lead">
+          {
+            multiple
+              ? 'Instalações entregues pela Viktra em São Carlos e região, separadas por tipo de serviço.'
+              : 'Instalações de energia solar entregues pela Viktra em São Carlos e região, com a geração mensal e a economia anual de cada uma.'
+          }
+        </p>
+        {
+          multiple && (
+            <nav aria-label="Tipos de obra">
+              <ul class="obras__chips">
+                {sections.map((section) => (
+                  <li>
+                    <a class="obras__chip" href={`#${section.id}`}>
+                      {section.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
         {
           empty ? (
             <div class="empty-state">
@@ -38,11 +77,20 @@ const empty = obras.length === 0;
               </p>
             </div>
           ) : (
-            <div class="obras__grid">
-              {obras.map((obra) => (
-                <ObraTile obra={obra} />
-              ))}
-            </div>
+            sections.map((section) => (
+              <section class="obras__section" id={section.id} aria-labelledby={`obras-${section.id}-title`}>
+                <div class="section-head">
+                  <h2 class="display" id={`obras-${section.id}-title`}>
+                    {section.label}
+                  </h2>
+                </div>
+                <div class="obras__grid">
+                  {section.obras.map((obra) => (
+                    <ObraTile obra={obra} />
+                  ))}
+                </div>
+              </section>
+            ))
           )
         }
       </div>
@@ -61,8 +109,47 @@ const empty = obras.length === 0;
     gap: var(--gap-l);
   }
 
+  .obras__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .obras__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--gap-m);
+    border: 2px solid var(--c-orange);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .obras__chip:hover {
+    background-color: var(--c-orange);
+  }
+
+  .obras__section {
+    display: grid;
+    gap: 0;
+  }
+
+  .obras__section .section-head {
+    margin-bottom: var(--gap-m);
+  }
+
+  /* "dense" backfills the empty column next to a wide card (testimonial) with the next regular tile. */
   .obras__grid {
     display: grid;
+    grid-auto-flow: dense;
     gap: var(--gap-m);
   }
 
