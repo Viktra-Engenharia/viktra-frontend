@@ -1,4 +1,7 @@
-import type { CalculatorConfig, ConnectionType, Range } from '../data/calculator';
+import type { SolarConfig } from '../../data/calculators/solar';
+import { connectionLabel, resolveConnection, type ConnectionType } from '../../data/calculators/shared';
+import { decimal, formatRange, money, moneyRange } from './format';
+import type { CalculatorOutcome, FormValues, Range } from './types';
 
 export interface EstimateInput {
   /** Average monthly bill, in R$. */
@@ -17,22 +20,7 @@ export interface Estimate {
   paybackYears: Range;
 }
 
-/**
- * Parses a pt-BR money string ("1.234,56", "R$ 450", "450.5") into a number.
- * Returns NaN when it isn't a valid amount.
- */
-export function parseBill(raw: string): number {
-  let value = raw.replace(/R\$|\s/gi, '');
-  if (value.includes(',')) {
-    value = value.replace(/\./g, '').replace(',', '.');
-  } else if (/^\d{1,3}(\.\d{3})+$/.test(value)) {
-    // "1.200" is a thousands separator, not decimals.
-    value = value.replace(/\./g, '');
-  }
-  return /^\d+(\.\d+)?$/.test(value) ? Number(value) : Number.NaN;
-}
-
-export function estimate(input: EstimateInput, config: CalculatorConfig): Estimate | null {
+export function estimate(input: EstimateInput, config: SolarConfig): Estimate | null {
   const region = config.regions.find((item) => item.id === input.regionId);
   if (!region) return null;
 
@@ -73,12 +61,57 @@ export function estimate(input: EstimateInput, config: CalculatorConfig): Estima
 }
 
 /** Installed price for a system size: base rate up to `baseKwp`, extra rate above it. */
-export function priceFor(kwp: number, config: CalculatorConfig): Range {
+export function priceFor(kwp: number, config: SolarConfig): Range {
   const { baseKwp, basePricePerKwp, extraPricePerKwp } = config.pricing;
   const base = Math.min(kwp, baseKwp);
   const extra = Math.max(kwp - baseKwp, 0);
   return {
     min: base * basePricePerKwp.min + extra * extraPricePerKwp.min,
     max: base * basePricePerKwp.max + extra * extraPricePerKwp.max,
+  };
+}
+
+/** Form values → presentable outcome (the price stays internal: only savings, size and payback are shown). */
+export function evaluateSolar(
+  values: FormValues,
+  config: SolarConfig,
+  emptyMessage: string | null,
+): CalculatorOutcome | null {
+  const bill = Number(values.bill);
+  const regionId = String(values.region);
+  const connectionValue = String(values.connection);
+
+  const figures = estimate({ bill, regionId, connection: resolveConnection(connectionValue) }, config);
+  if (!figures) return null;
+
+  const region = config.regions.find((item) => item.id === regionId);
+  const hasSavings = figures.monthlySavings.max >= 10;
+  const monthly = moneyRange(figures.monthlySavings);
+  const system = formatRange(figures.powerKwp, (value) => decimal.format(value), ' kWp');
+
+  const whatsappLines = [
+    `• Conta média: ${money.format(bill)}`,
+    `• Região: ${region?.label ?? regionId}`,
+    `• Ligação: ${connectionLabel(connectionValue)}`,
+  ];
+  if (hasSavings) {
+    whatsappLines.push(`• Estimativa do site: economia de ${monthly}/mês, sistema de ${system}`);
+  }
+
+  return {
+    hasResult: hasSavings,
+    message: hasSavings ? null : emptyMessage,
+    outputs: hasSavings
+      ? {
+          monthly,
+          yearly: moneyRange(figures.yearlySavings),
+          system: `${system} (${formatRange(figures.panels, String)} painéis)`,
+          payback: Number.isFinite(figures.paybackYears.max)
+            ? formatRange(figures.paybackYears, (value) => decimal.format(value), ' anos')
+            : '—',
+        }
+      : {},
+    whatsappLines,
+    track: { region: regionId, connection: connectionValue, hasSavings },
   };
 }

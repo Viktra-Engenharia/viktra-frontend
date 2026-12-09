@@ -1,99 +1,162 @@
 ---
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { calculatorConfig } from '../data/calculator';
+import { getCalculator, type CalculatorKind } from '../data/calculators';
 import { getWhatsAppCtaUrl } from '../data/site';
 
-const { regions, connectionTypes } = calculatorConfig;
-const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
+interface Props {
+  /** Which calculator to render: its fields, results and WhatsApp message change with the kind. */
+  kind?: CalculatorKind;
+  /** Overrides the definition's eyebrow (the "01 /" index depends on the page order). */
+  eyebrow?: string;
+}
+
+const { kind = 'solar', eyebrow } = Astro.props;
+const definition = getCalculator(kind);
+
+// Parameters not confirmed by the engineer yet: dev only, never in the production build.
+if (!definition.confirmed && import.meta.env.PROD) return;
+
+const { copy, fields, outputs, idPrefix, anchorId } = definition;
+const fallbackWhatsappUrl = getWhatsAppCtaUrl(definition.ctaLocation);
+const id = (name: string) => `${idPrefix}-${name}`;
 ---
 
-<section class="calculator band--paper" id="simulador" aria-labelledby="calculator-title">
+<section class="calculator band--paper" id={anchorId} aria-labelledby={id('title')}>
   <div class="container">
     <header class="calculator__head">
       <div>
-        <p class="eyebrow eyebrow--index calculator__eyebrow">01 / Simulador</p>
-        <h2 class="display calculator__title" id="calculator-title">
-          Quanto você pode <span class="hl">economizar</span>?
+        <p class="eyebrow eyebrow--index calculator__eyebrow">{eyebrow ?? copy.eyebrow}</p>
+        <h2 class="display calculator__title" id={id('title')}>
+          {copy.title.before}<span class="hl">{copy.title.highlight}</span>{copy.title.after}
         </h2>
       </div>
     </header>
 
     <div class="calculator__panel band--navy">
       <div class="calculator__main">
-        <form class="calculator__form" action="#simulador" novalidate data-calculator>
-          <div class="calculator__field">
-            <label class="calculator__label" for="calculator-bill">
-              Valor médio da sua conta de luz
-            </label>
-            <div class="calculator__money">
-              <span class="calculator__currency" aria-hidden="true">R$</span>
-              <input
-                class="calculator__input"
-                id="calculator-bill"
-                name="bill"
-                type="text"
-                inputmode="decimal"
-                autocomplete="off"
-                placeholder="Ex.: 450"
-                required
-                aria-describedby="calculator-bill-hint calculator-bill-error"
-              />
-            </div>
-            <p class="calculator__hint" id="calculator-bill-hint">
-              Se o valor varia, use a média dos últimos meses.
-            </p>
-            <p class="calculator__error" id="calculator-bill-error" data-bill-error></p>
-          </div>
-
-          <div class="calculator__field">
-            <label class="calculator__label" for="calculator-region">Onde fica o imóvel?</label>
-            <div class="calculator__select">
-              <select class="calculator__input" id="calculator-region" name="region">
-                {regions.map((region) => <option value={region.id}>{region.label}</option>)}
-              </select>
-            </div>
-          </div>
-
-          <fieldset class="calculator__field calculator__fieldset">
-            <legend class="calculator__label">Tipo de ligação</legend>
-            <div class="calculator__options">
-              {
-                Object.entries(connectionTypes).map(([value, { label }]) => (
-                  <label class="calculator__option">
-                    <input type="radio" name="connection" value={value} />
-                    <span class="calculator__tile">{label}</span>
-                  </label>
-                ))
-              }
-              <label class="calculator__option">
-                <input type="radio" name="connection" value="unknown" checked />
-                <span class="calculator__tile">Não sei</span>
-              </label>
-            </div>
-
-            <details class="calculator__bill-help" data-bill-help>
-              <summary class="calculator__bill-summary">Onde encontro isso na conta de luz?</summary>
-              <div class="calculator__bill-body">
-                <p class="calculator__bill-text">
-                  Procure o quadro <strong>“Dados da unidade consumidora”</strong>. Na linha{' '}
-                  <strong>“Classificação”</strong> aparece o tipo: Monofásico, Bifásico ou Trifásico.
-                </p>
-                <div class="calculator__bill-mock" aria-hidden="true">
-                  <p class="calculator__bill-mock-bar">Dados da unidade consumidora</p>
-                  <div class="calculator__bill-mock-body">
-                    <span class="calculator__bill-mock-line"></span>
-                    <span class="calculator__bill-mock-line calculator__bill-mock-line--short"></span>
-                    <p class="calculator__bill-mock-class">
-                      <b>Classificação:</b> Convencional B1 Residencial&nbsp;–{' '}
-                      <mark class="calculator__bill-mock-mark">Bifásico</mark> 220 / 127 V
-                    </p>
+        {
+          !definition.confirmed && (
+            <p class="calculator__hint">TODO(conteudo): parâmetros não confirmados</p>
+          )
+        }
+        <form
+          class="calculator__form"
+          action={`#${anchorId}`}
+          novalidate
+          data-calculator
+          data-kind={kind === 'solar' ? undefined : kind}
+        >
+          {
+            fields.map((field) => {
+              if (field.type === 'number') {
+                const describedBy = [field.hint && id(`${field.name}-hint`), id(`${field.name}-error`)]
+                  .filter(Boolean)
+                  .join(' ');
+                const input = (
+                  <input
+                    class="calculator__input"
+                    id={id(field.name)}
+                    name={field.name}
+                    type="text"
+                    inputmode={field.inputmode}
+                    autocomplete="off"
+                    placeholder={field.placeholder}
+                    required={!field.optional}
+                    aria-describedby={describedBy}
+                  />
+                );
+                return (
+                  <div class="calculator__field">
+                    <label class="calculator__label" for={id(field.name)}>
+                      {field.label}
+                    </label>
+                    {field.prefix ? (
+                      <div class="calculator__money">
+                        <span class="calculator__currency" aria-hidden="true">
+                          {field.prefix}
+                        </span>
+                        {input}
+                      </div>
+                    ) : (
+                      input
+                    )}
+                    {field.hint && (
+                      <p class="calculator__hint" id={id(`${field.name}-hint`)}>
+                        {field.hint}
+                      </p>
+                    )}
+                    {/* `data-bill-error` is a legacy hook kept only so the landing markup stays unchanged. */}
+                    {field.limitFormat === 'money' ? (
+                      <p class="calculator__error" id={id(`${field.name}-error`)} data-bill-error />
+                    ) : (
+                      <p class="calculator__error" id={id(`${field.name}-error`)} />
+                    )}
                   </div>
-                </div>
-              </div>
-            </details>
-          </fieldset>
+                );
+              }
 
-          <button class="btn calculator__submit" type="submit">Ver minha economia</button>
+              if (field.type === 'select') {
+                return (
+                  <div class="calculator__field">
+                    <label class="calculator__label" for={id(field.name)}>
+                      {field.label}
+                    </label>
+                    <div class="calculator__select">
+                      <select class="calculator__input" id={id(field.name)} name={field.name}>
+                        {field.options.map((option) => (
+                          <option value={option.value}>{option.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                );
+              }
+
+              return (
+                <fieldset class="calculator__field calculator__fieldset">
+                  <legend class="calculator__label">{field.label}</legend>
+                  <div class="calculator__options">
+                    {field.options.map((option) => (
+                      <label class="calculator__option">
+                        <input
+                          type="radio"
+                          name={field.name}
+                          value={option.value}
+                          checked={option.value === field.defaultValue}
+                        />
+                        <span class="calculator__tile">{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+
+                  {field.help === 'connection-bill' && (
+                    <details class="calculator__bill-help" data-bill-help>
+                      <summary class="calculator__bill-summary">Onde encontro isso na conta de luz?</summary>
+                      <div class="calculator__bill-body">
+                        <p class="calculator__bill-text">
+                          Procure o quadro <strong>“Dados da unidade consumidora”</strong>. Na linha{' '}
+                          <strong>“Classificação”</strong> aparece o tipo: Monofásico, Bifásico ou Trifásico.
+                        </p>
+                        <div class="calculator__bill-mock" aria-hidden="true">
+                          <p class="calculator__bill-mock-bar">Dados da unidade consumidora</p>
+                          <div class="calculator__bill-mock-body">
+                            <span class="calculator__bill-mock-line" />
+                            <span class="calculator__bill-mock-line calculator__bill-mock-line--short" />
+                            <p class="calculator__bill-mock-class">
+                              <b>Classificação:</b> Convencional B1 Residencial&nbsp;–{' '}
+                              <mark class="calculator__bill-mock-mark">Bifásico</mark> 220 / 127 V
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </details>
+                  )}
+                </fieldset>
+              );
+            })
+          }
+
+          <button class="btn calculator__submit" type="submit">{copy.submit}</button>
         </form>
 
         <noscript>
@@ -109,53 +172,36 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 
       <!-- Fills the right column on desktop until the first result replaces it. -->
       <div class="calculator__preview" data-preview>
-        <p class="calculator__preview-title">Sua estimativa vai mostrar</p>
+        <p class="calculator__preview-title">{copy.preview.title}</p>
         <ul class="tri-list calculator__preview-list">
-          <li>Economia por mês e por ano</li>
-          <li>Tamanho do sistema e número de painéis</li>
-          <li>Tempo de retorno do investimento</li>
+          {copy.preview.items.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="calculator__preview-note">
-          Depois, é só pedir a proposta detalhada no WhatsApp.
-        </p>
+        <p class="calculator__preview-note">{copy.preview.note}</p>
       </div>
 
       <div class="calculator__result" data-result hidden>
-        <h3 class="calculator__result-title" tabindex="-1" data-result-title>Sua estimativa</h3>
-        <p class="calculator__empty" data-result-empty hidden>
-          Com esse valor de conta, a economia seria pequena. Fale com a gente para avaliar o seu caso.
-        </p>
+        <h3 class="calculator__result-title" tabindex="-1" data-result-title>{copy.resultTitle}</h3>
+        <p class="calculator__empty" data-result-empty hidden>{copy.emptyMessage}</p>
         <dl class="calculator__figures" data-result-figures>
-          <div class="calculator__figure calculator__figure--main">
-            <dt>Economia por mês</dt>
-            <dd data-out="monthly"></dd>
-          </div>
-          <div class="calculator__figure">
-            <dt>Economia por ano</dt>
-            <dd data-out="yearly"></dd>
-          </div>
-          <div class="calculator__figure">
-            <dt>Sistema sugerido</dt>
-            <dd data-out="system"></dd>
-          </div>
-          <div class="calculator__figure">
-            <dt>Retorno do investimento</dt>
-            <dd data-out="payback"></dd>
-          </div>
+          {
+            outputs.map((output) => (
+              <div class:list={['calculator__figure', { 'calculator__figure--main': output.main }]}>
+                <dt>{output.label}</dt>
+                <dd data-out={output.key}></dd>
+              </div>
+            ))
+          }
         </dl>
-        <p class="calculator__disclaimer">
-          Estimativa aproximada, sem compromisso. O valor final depende de vistoria técnica e do projeto
-          do seu imóvel.
-        </p>
+        <p class="calculator__disclaimer">{copy.disclaimer}</p>
         <a
           class="btn btn--whatsapp calculator__cta"
           href={fallbackWhatsappUrl}
           data-result-cta
           data-track="whatsapp_click"
-          data-track-location="calculator"
+          data-track-location={definition.ctaLocation}
         >
           <WhatsAppIcon />
-          Receber proposta detalhada no WhatsApp
+          {copy.ctaLabel}
         </a>
       </div>
     </div>
@@ -163,133 +209,9 @@ const fallbackWhatsappUrl = getWhatsAppCtaUrl('calculator');
 </section>
 
 <script>
-  import { calculatorConfig, type ConnectionType, type Range } from '../data/calculator';
-  import { getWhatsAppUrl, whatsappMessages } from '../data/site';
-  import { estimate, parseBill } from '../lib/calculator';
-  import { track } from '../lib/track';
+  import { initCalculators } from '../lib/calculators/client';
 
-  const form = document.querySelector<HTMLFormElement>('[data-calculator]');
-  const result = document.querySelector<HTMLElement>('[data-result]');
-  const preview = document.querySelector<HTMLElement>('[data-preview]');
-
-  if (form && result) {
-    const billInput = form.querySelector<HTMLInputElement>('#calculator-bill')!;
-    const billError = form.querySelector<HTMLElement>('[data-bill-error]')!;
-    const resultTitle = result.querySelector<HTMLElement>('[data-result-title]')!;
-    const resultEmpty = result.querySelector<HTMLElement>('[data-result-empty]')!;
-    const resultFigures = result.querySelector<HTMLElement>('[data-result-figures]')!;
-    const resultCta = result.querySelector<HTMLAnchorElement>('[data-result-cta]')!;
-    const output = (name: string) => result.querySelector<HTMLElement>(`[data-out="${name}"]`)!;
-
-    const money = new Intl.NumberFormat('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      maximumFractionDigits: 0,
-    });
-    const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
-
-    const roundTo10 = (value: number) => Math.round(value / 10) * 10;
-    const formatRange = (range: Range, format: (value: number) => string, unit = '') => {
-      const min = format(range.min);
-      const max = format(range.max);
-      return min === max ? `${min}${unit}` : `${min} a ${max}${unit}`;
-    };
-    const moneyRange = (range: Range) => formatRange(range, (value) => money.format(roundTo10(value)));
-
-    let started = false;
-    form.addEventListener('input', () => {
-      if (started) return;
-      started = true;
-      track('calculator_start');
-    });
-
-    // Picking "Não sei" opens the bill hint; it starts closed because "Não sei" is the default.
-    const billHelp = form.querySelector<HTMLDetailsElement>('[data-bill-help]');
-    form.addEventListener('change', (changeEvent) => {
-      const target = changeEvent.target as HTMLInputElement;
-      if (billHelp && target.name === 'connection' && target.value === 'unknown') billHelp.open = true;
-    });
-
-    billInput.addEventListener('input', () => {
-      if (billInput.getAttribute('aria-invalid') === 'true') setBillError('');
-    });
-
-    function setBillError(message: string) {
-      billError.textContent = message;
-      billInput.setAttribute('aria-invalid', String(Boolean(message)));
-    }
-
-    form.addEventListener('submit', (submitEvent) => {
-      submitEvent.preventDefault();
-
-      const { min, max } = calculatorConfig.billLimits;
-      const bill = parseBill(billInput.value);
-      if (Number.isNaN(bill)) {
-        setBillError('Informe o valor da conta em reais, por exemplo: 450.');
-        billInput.focus();
-        return;
-      }
-      if (bill < min || bill > max) {
-        setBillError(
-          `Informe um valor entre ${money.format(min)} e ${money.format(max)}. Para contas maiores, fale com a gente no WhatsApp.`,
-        );
-        billInput.focus();
-        return;
-      }
-      setBillError('');
-
-      const data = new FormData(form);
-      const regionId = String(data.get('region'));
-      const connectionValue = String(data.get('connection'));
-      const connection: ConnectionType =
-        connectionValue in calculatorConfig.connectionTypes
-          ? (connectionValue as ConnectionType)
-          : calculatorConfig.defaultConnection;
-
-      const figures = estimate({ bill, regionId, connection }, calculatorConfig);
-      if (!figures) return;
-
-      const region = calculatorConfig.regions.find((item) => item.id === regionId);
-      const connectionLabel =
-        connectionValue === 'unknown'
-          ? 'Não sei'
-          : calculatorConfig.connectionTypes[connection].label;
-      const hasSavings = figures.monthlySavings.max >= 10;
-
-      resultEmpty.hidden = hasSavings;
-      resultFigures.hidden = !hasSavings;
-
-      const monthly = moneyRange(figures.monthlySavings);
-      const system = formatRange(figures.powerKwp, (value) => decimal.format(value), ' kWp');
-
-      if (hasSavings) {
-        output('monthly').textContent = monthly;
-        output('yearly').textContent = moneyRange(figures.yearlySavings);
-        output('system').textContent =
-          `${system} (${formatRange(figures.panels, String)} painéis)`;
-        output('payback').textContent = Number.isFinite(figures.paybackYears.max)
-          ? formatRange(figures.paybackYears, (value) => decimal.format(value), ' anos')
-          : '—';
-      }
-
-      const lines = [
-        whatsappMessages.calculator,
-        '',
-        `• Conta média: ${money.format(bill)}`,
-        `• Região: ${region?.label ?? regionId}`,
-        `• Ligação: ${connectionLabel}`,
-      ];
-      if (hasSavings) {
-        lines.push(`• Estimativa do site: economia de ${monthly}/mês, sistema de ${system}`);
-      }
-      resultCta.href = getWhatsAppUrl(lines.join('\n'));
-
-      if (preview) preview.hidden = true;
-      result.hidden = false;
-      resultTitle.focus();
-      track('calculator_result', { region: regionId, connection: connectionValue, hasSavings });
-    });
-  }
+  initCalculators();
 </script>
 
 <style>
