@@ -112,7 +112,17 @@ export function blogPosting(input: {
   };
 }
 
-export function faqPage(items: { question: string; answer: string }[]): SchemaNode {
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+/** Adapter for service pages (`servicos` collection, field `faq`): `{pergunta, resposta}[]` → `FaqEntry[]`. */
+export function fromServiceFaq(faq: { pergunta: string; resposta: string }[]): FaqEntry[] {
+  return faq.map((item) => ({ question: item.pergunta, answer: item.resposta }));
+}
+
+export function faqPage(items: FaqEntry[]): SchemaNode {
   return {
     '@type': 'FAQPage',
     mainEntity: items.map((item) => ({

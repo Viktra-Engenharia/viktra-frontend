@@ -1,10 +1,21 @@
 export interface Step {
   title: string;
-  /** Short words for the decorative steps marquee (one step can show as two words). */
-  marqueeLabels: string[];
+  /** Short words for the decorative steps marquee (one step can show as two words). Absent = the title is used. */
+  marqueeLabels?: string[];
   description: string;
-  /** Typical lead time shown to the visitor, e.g. "até 3 dias úteis". null = not shown. */
-  leadTime: string | null;
+  /** Typical lead time shown to the visitor, e.g. "até 3 dias úteis". null/absent = not shown. */
+  leadTime?: string | null;
+}
+
+/** Steps as written in a service page (`servicos` collection, field `etapas`). */
+export interface ServiceStep {
+  titulo: string;
+  descricao: string;
+}
+
+/** Adapter for service pages: `<HowItWorks steps={fromServiceSteps(servico.data.etapas)} />`. */
+export function fromServiceSteps(etapas: ServiceStep[]): Step[] {
+  return etapas.map((etapa) => ({ title: etapa.titulo, description: etapa.descricao }));
 }
 
 // TODO(conteudo): revisar as descrições e preencher os prazos reais de cada etapa.

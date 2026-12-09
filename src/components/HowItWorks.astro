@@ -1,35 +1,64 @@
 ---
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { steps } from '../data/steps';
-import { getWhatsAppCtaUrl } from '../data/site';
+import { steps as defaultSteps, type Step } from '../data/steps';
+import { getWhatsAppCtaUrl, type CtaLocation } from '../data/site';
 
-const whatsappUrl = getWhatsAppCtaUrl('how-it-works');
-const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
+interface Props {
+  /** Steps to render. Default: the solar landing steps. */
+  steps?: Step[];
+  /** Eyebrow text, numbering included. */
+  eyebrow?: string;
+  /** Show the decorative marquee strip above the section (labels from `marqueeLabels`, else the step title). */
+  marquee?: boolean;
+  /** Which pre-filled WhatsApp message / tracking location the CTA uses. */
+  whatsappLocation?: CtaLocation;
+  /** CTA button text. */
+  ctaLabel?: string;
+  /** Section id. Must be unique on the page. */
+  id?: string;
+  /** Heading id. Default: "how-title" for the default section id, otherwise `${id}-title`. */
+  titleId?: string;
+}
+
+const {
+  steps = defaultSteps,
+  eyebrow = '02 / Como funciona',
+  marquee = true,
+  whatsappLocation = 'how-it-works',
+  ctaLabel = 'Começar pelo orçamento no WhatsApp',
+  id = 'como-funciona',
+  titleId = id === 'como-funciona' ? 'how-title' : `${id}-title`,
+} = Astro.props;
+
+const whatsappUrl = getWhatsAppCtaUrl(whatsappLocation);
+const marqueeLabels = steps.flatMap((step) => step.marqueeLabels ?? [step.title]);
 ---
 
 <!-- Decorative steps strip (DESIGN §7): the real content is the ordered list below. -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    {
-      [0, 1].map(() =>
-        marqueeLabels.map((label) => (
-          <>
-            <span class="marquee__word">{label}</span>
-            <span class="marquee__sep">▼</span>
-          </>
-        )),
-      )
-    }
-  </div>
-</div>
+{
+  marquee && (
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[0, 1].map(() =>
+          marqueeLabels.map((label) => (
+            <>
+              <span class="marquee__word">{label}</span>
+              <span class="marquee__sep">▼</span>
+            </>
+          )),
+        )}
+      </div>
+    </div>
+  )
+}
 
-<section class="how band--paper" id="como-funciona" aria-labelledby="how-title">
+<section class="how band--paper" id={id} aria-labelledby={titleId}>
   <div class="container">
     <header class="how__head">
       <div>
-        <p class="eyebrow eyebrow--index how__eyebrow">02 / Como funciona</p>
-        <h2 class="display how__title" id="how-title">
-          Sem dor de cabeça, do <span class="hl">início</span> ao fim.
+        <p class="eyebrow eyebrow--index how__eyebrow">{eyebrow}</p>
+        <h2 class="display how__title" id={titleId}>
+          <slot name="title">Sem dor de cabeça, do <span class="hl">início</span> ao fim.</slot>
         </h2>
       </div>
     </header>
@@ -59,10 +88,10 @@ const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
         class="btn btn--whatsapp"
         href={whatsappUrl}
         data-track="whatsapp_click"
-        data-track-location="how-it-works"
+        data-track-location={whatsappLocation}
       >
         <WhatsAppIcon />
-        Começar pelo orçamento no WhatsApp
+        {ctaLabel}
       </a>
     </div>
   </div>

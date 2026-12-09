@@ -1,25 +1,67 @@
 ---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import MapPinIcon from './icons/MapPinIcon.astro';
 import { faq, getAnsweredFaq } from '../data/faq';
-import { mapsUrl, site } from '../data/site';
+import { getWhatsAppCtaUrl, mapsUrl, site, type CtaLocation } from '../data/site';
+import type { FaqEntry } from '../lib/schema';
 
-// In dev, unanswered questions are shown with a TODO so the layout can be reviewed;
+interface Props {
+  /** Questions to render. Default: the solar landing FAQ (unanswered ones show as TODO in dev only). */
+  items?: FaqEntry[];
+  /** Eyebrow text, numbering included. */
+  eyebrow?: string;
+  /** Intro paragraph under the heading. */
+  intro?: string;
+  /** Google Maps CTA (landing). When false, a WhatsApp CTA is shown instead. */
+  showMapCta?: boolean;
+  /** Text above the CTA button. Default depends on `showMapCta`. */
+  ctaText?: string;
+  /** WhatsApp CTA text (only used when `showMapCta` is false). */
+  ctaLabel?: string;
+  /** Which pre-filled WhatsApp message / tracking location the WhatsApp CTA uses. */
+  whatsappLocation?: CtaLocation;
+  /** Section id. Must be unique on the page. */
+  id?: string;
+  /** Heading id. Default: "faq-title" for the default section id, otherwise `${id}-title`. */
+  titleId?: string;
+}
+
+const {
+  items: itemsProp,
+  eyebrow = '05 / Dúvidas',
+  intro = 'Respostas diretas sobre conta de luz, telhado, prazos, financiamento e garantia.',
+  showMapCta = true,
+  ctaText = showMapCta
+    ? `Prefere tirar dúvidas pessoalmente? Passe no nosso escritório em ${site.address.locality}.`
+    : 'Ficou com alguma dúvida? Fale com a gente no WhatsApp.',
+  ctaLabel = 'Tirar dúvida no WhatsApp',
+  whatsappLocation = 'faq',
+  id = 'duvidas',
+  titleId = id === 'duvidas' ? 'faq-title' : `${id}-title`,
+} = Astro.props;
+
+// Default data: in dev, unanswered questions are shown with a TODO so the layout can be reviewed;
 // in production only answered ones render (and the section disappears if there are none).
-const items = import.meta.env.DEV
-  ? faq.map((item) => ({ ...item, answer: item.answer ?? 'TODO(conteudo): resposta pendente.' }))
-  : getAnsweredFaq();
+const items: FaqEntry[] =
+  itemsProp ??
+  (import.meta.env.DEV
+    ? faq.map((item) => ({ ...item, answer: item.answer ?? 'TODO(conteudo): resposta pendente.' }))
+    : getAnsweredFaq());
+const whatsappUrl = getWhatsAppCtaUrl(whatsappLocation);
 ---
 
 {
   items.length > 0 && (
-    <section class="faq band--paper" id="duvidas" aria-labelledby="faq-title">
+    <section class="faq band--paper" id={id} aria-labelledby={titleId}>
       <div class="container faq__layout">
         <header class="faq__head">
-          <p class="eyebrow eyebrow--index faq__eyebrow">05 / Dúvidas</p>
-          <h2 class="display faq__title" id="faq-title">
-            Perguntas <span class="hl">frequentes</span>
+          <p class="eyebrow eyebrow--index faq__eyebrow">{eyebrow}</p>
+          <h2 class="display faq__title" id={titleId}>
+            <slot name="title">
+              Perguntas <span class="hl">frequentes</span>
+            </slot>
           </h2>
-          <p class="faq__intro">Respostas diretas sobre conta de luz, telhado, prazos, financiamento e garantia.</p>
+          <p class="faq__intro">{intro}</p>
         </header>
 
         <div class="faq__list">
@@ -32,11 +74,18 @@ const items = import.meta.env.DEV
         </div>
 
         <div class="faq__cta">
-          <p class="faq__more">Prefere tirar dúvidas pessoalmente? Passe no nosso escritório em {site.address.locality}.</p>
-          <a class="btn btn--maps" href={mapsUrl} data-track="maps_click" data-track-location="faq">
-            <MapPinIcon />
-            Abrir no Google Maps
-          </a>
+          <p class="faq__more">{ctaText}</p>
+          {showMapCta ? (
+            <a class="btn btn--maps" href={mapsUrl} data-track="maps_click" data-track-location="faq">
+              <MapPinIcon />
+              Abrir no Google Maps
+            </a>
+          ) : (
+            <a class="btn btn--whatsapp" href={whatsappUrl} data-track="whatsapp_click" data-track-location={whatsappLocation}>
+              <WhatsAppIcon />
+              {ctaLabel}
+            </a>
+          )}
         </div>
       </div>
     </section>
