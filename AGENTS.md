@@ -59,7 +59,7 @@ Shrunk or removed: `Produtos` → at most a small "também fazemos" strip; `Onde
   - savings ≈ (consumption − availability cost of 30/50/100 kWh for mono/bi/tri) × tariff
   - Fio B (Lei 14.300) is **low priority** per the engineers: keep it as an optional config parameter
     (default small/zero), and don't build copy or marketing around it.
-- All parameters (tariffs per utility, sun hours, price per kWp, efficiency) live in `src/data/calculator.ts`,
+- All parameters (tariffs per utility, sun hours, price per kWp, efficiency) live in `src/data/calculators/` (one file per kind),
   editable without touching components. Placeholder values must be marked `TODO(conteudo)`.
 - Always state the estimate is approximate and the final proposal depends on a site visit.
 - Runs fully in the browser (vanilla JS, no backend). Keyboard accessible, labelled inputs, clear errors,
@@ -107,7 +107,7 @@ src/
   components/      # one component per section (see Page structure)
   data/
     site.ts        # SINGLE source for company data (phone, e-mail, address, CNPJ, CREA, socials) + getWhatsAppUrl
-    calculator.ts  # calculator parameters
+    calculators/  # calculator parameters, one file per kind (solar, carregador, boiler)
     offer.ts       # current offer (optional)
     faq.ts, testimonials.ts, projects.ts  # typed content arrays
   lib/track.ts     # measurement helper
