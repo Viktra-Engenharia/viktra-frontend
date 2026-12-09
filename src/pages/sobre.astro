@@ -8,12 +8,12 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import teamImage from '../assets/images/team-viktra.png';
 import foundersImage from '../assets/images/founders-viktra.png';
 import { founders } from '../data/team';
+import { diferenciais, diferenciaisExtras, missao, valores, visao } from '../data/institucional';
 import { getWhatsAppCtaUrl, site } from '../data/site';
 import { localBusiness } from '../lib/schema';
 
-const title = 'Sobre a Viktra | Engenharia solar em São Carlos';
-const description =
-  'Conheça a Viktra: engenheiros mecatrônicos formados pela USP, com registro no CREA-SP, e mais de 150 projetos de energia solar entregues em São Carlos e região desde 2021.';
+const title = 'Sobre a Viktra | Engenharia em energia em São Carlos';
+const description = `Conheça a Viktra, engenharia em energia em São Carlos (SP)${site.foundedYear ? ` desde ${site.foundedYear}` : ''}: energia solar, carregador de carro elétrico e boiler, com engenheiros registrados no CREA-SP.`;
 
 const stats = [
   { label: 'Registro profissional', value: `CREA-SP nº ${site.legal.creaSp}`, isText: true },
@@ -46,17 +46,17 @@ const stats = [
         <div class="about-hero__text">
           <p class="eyebrow eyebrow--index">Sobre nós</p>
           <h1 class="display page-title" id="about-title">
-            Engenharia solar em <span class="hl">São Carlos</span>
+            Engenharia em energia em <span class="hl">São Carlos</span>
           </h1>
           <p class="page-lead">
-            Na Viktra, quem projeta o seu sistema são engenheiros mecatrônicos formados pela USP, com registro no CREA-SP.
+            Na Viktra, quem projeta e instala são engenheiros formados pela USP, com registro no CREA-SP.
           </p>
           <p class="about-hero__copy">
-            Cuidamos de tudo, da vistoria gratuita à aprovação na distribuidora e à instalação, e o seu sistema começa
-            a gerar em 30 a 45 dias. Além de energia solar, instalamos carregadores para carro elétrico e
-            boilers.
+            Cuidamos de tudo, da vistoria gratuita à instalação. Na energia solar, a aprovação na distribuidora também
+            é com a gente e o sistema começa a gerar em 30 a 45 dias. Instalamos ainda carregadores para carro
+            elétrico e boilers.
           </p>
-          <p class="about-hero__copy about-hero__copy--strong">Quer saber quanto você pode economizar?</p>
+          <p class="about-hero__copy about-hero__copy--strong">Quer conversar sobre o seu projeto?</p>
           <a
             class="btn btn--whatsapp about-hero__button"
             href={getWhatsAppCtaUrl('about-page')}
@@ -119,6 +119,99 @@ const stats = [
           </dl>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="history band--paper cut-top-notch" aria-labelledby="history-title">
+    <div class="container history__grid">
+      <div class="history__text">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--index">Nossa trajetória</p>
+          <h2 class="display" id="history-title">
+            Nossa <span class="hl">história</span>
+          </h2>
+        </div>
+        <p>
+          A Viktra é uma empresa de {site.address.locality} ({site.address.region}){
+            site.foundedYear ? ` que atua desde ${site.foundedYear}` : ''
+          }, fundada pelos engenheiros Andrey Martins (CEO, Engenheiro de Controle e Automação) e Ricardo Peixoto
+          (CTO, Engenheiro Mecatrônico), formados pela USP.
+        </p>
+        <p>
+          Somos uma empresa de engenharia em energia: projetamos e instalamos energia solar, carregadores para carro
+          elétrico e boilers, com responsabilidade técnica registrada no CREA-SP. São mais de 150 projetos concluídos.
+        </p>
+      </div>
+      <ul class="history__facts tri-list" aria-label="A Viktra em resumo">
+        {site.foundedYear && <li><span class="history__fact">Desde {site.foundedYear}</span></li>}
+        <li><span class="history__fact">Sede em {site.address.locality}, {site.address.region}</span></li>
+        <li><span class="history__fact">Mais de 150 projetos concluídos</span></li>
+        <li><span class="history__fact">CREA-SP nº {site.legal.creaSp}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="diffs band--navy cut-top-peak" aria-labelledby="diffs-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--index">Por que a Viktra</p>
+        <h2 class="display" id="diffs-title">
+          Nossos <span class="hl">diferenciais</span>
+        </h2>
+      </div>
+      <ol class="diffs__list">
+        {
+          diferenciais.map((item, i) => (
+            <li class="diff">
+              <span class="diff__number outline-text" aria-hidden="true" data-text={String(i + 1).padStart(2, '0')} />
+              <h3 class="diff__title">{item.title}</h3>
+              <p class="diff__text">{item.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <ul class="diffs__extras tri-list">
+        {
+          diferenciaisExtras.map((item) => (
+            <li>
+              <h3 class="diffs__extra-title">{item.title}</h3>
+              <p class="diffs__extra-text">{item.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="mvv band--paper cut-top-notch" aria-labelledby="mvv-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--index">No que acreditamos</p>
+        <h2 class="display" id="mvv-title">
+          Missão, visão e <span class="hl">valores</span>
+        </h2>
+      </div>
+      <div class="mvv__pair">
+        <article class="mvv__card">
+          <h3 class="mvv__title">Missão</h3>
+          <p>{missao}</p>
+        </article>
+        <article class="mvv__card">
+          <h3 class="mvv__title">Visão</h3>
+          <p>{visao}</p>
+        </article>
+      </div>
+      <h3 class="mvv__values-title">Valores</h3>
+      <ul class="mvv__values tri-list">
+        {
+          valores.map((valor) => (
+            <li>
+              <strong class="mvv__value-title">{valor.title}</strong>
+              <p class="mvv__value-text">{valor.description}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -292,14 +385,191 @@ const stats = [
     font-size: var(--fs-h3);
   }
 
+  /* Every band here is followed by a cut band that overlaps its bottom by --cut. */
+  .history,
+  .diffs,
+  .mvv {
+    padding-bottom: calc(var(--space-section) + var(--cut));
+  }
+
+  .history__grid {
+    display: grid;
+    gap: var(--gap-xl);
+    align-items: center;
+  }
+
+  .history__text {
+    display: grid;
+    max-width: 44em;
+    gap: var(--gap-m);
+  }
+
+  .history__text > * {
+    margin-block: 0;
+  }
+
+  .history__text .section-head {
+    margin-bottom: var(--gap-s);
+  }
+
+  .history__facts {
+    display: grid;
+    gap: var(--gap-m);
+  }
+
+  .history__fact {
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .diffs__list {
+    display: grid;
+    gap: var(--gap-tile);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .diff {
+    --outline-color: var(--c-orange);
+
+    display: grid;
+    gap: var(--gap-s);
+    padding: var(--gap-m) var(--gap-l);
+    border-left: 6px solid var(--c-orange);
+  }
+
+  .diff__number {
+    font-family: var(--f-display);
+    font-size: var(--fs-stat);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .diff__title {
+    margin: 0;
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .diff__text,
+  .diffs__extra-text {
+    margin: 0;
+    color: var(--c-muted-dark);
+  }
+
+  .diffs__extras {
+    display: grid;
+    gap: var(--gap-l);
+    margin-top: var(--gap-xl);
+    padding-top: var(--gap-l);
+    border-top: 1px solid var(--c-line-dark);
+  }
+
+  .diffs__extra-title {
+    margin: 0 0 var(--gap-s);
+    color: var(--c-paper);
+    font-family: var(--f-display);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+  }
+
+  .mvv__pair {
+    display: grid;
+    gap: var(--gap-m);
+  }
+
+  .mvv__card {
+    padding: var(--gap-m) var(--gap-l) var(--gap-l);
+    border-top: 6px solid var(--c-orange);
+    background-color: var(--c-white);
+  }
+
+  .mvv__card p {
+    margin: 0;
+    font-size: var(--fs-lead);
+  }
+
+  .mvv__title,
+  .mvv__values-title {
+    margin: 0 0 var(--gap-s);
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .mvv__values-title {
+    margin-top: var(--gap-xl);
+    margin-bottom: var(--gap-m);
+  }
+
+  .mvv__values {
+    display: grid;
+    gap: var(--gap-l) var(--gap-xl);
+  }
+
+  .mvv__value-title {
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    text-transform: uppercase;
+  }
+
+  .mvv__value-text {
+    margin: var(--gap-s) 0 0;
+  }
+
   @media (min-width: 640px) {
     .about-hero__button {
       width: auto;
       justify-self: start;
     }
+
+    .diffs__extras,
+    .mvv__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mvv__values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (min-width: 960px) {
+    .history__grid {
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--gap-xl);
+    }
+
+    .diffs__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap-m);
+    }
+
+    .diff {
+      align-content: start;
+      padding: var(--gap-m) var(--gap-m) var(--gap-l) var(--gap-l);
+    }
+
+    .mvv__values {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .about-hero__grid {
       grid-template-columns: 1.1fr 1fr;
       gap: var(--gap-xl);
