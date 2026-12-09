@@ -1,0 +1,64 @@
+---
+import MapPinIcon from './icons/MapPinIcon.astro';
+import { fullAddress, mapsUrl } from '../data/site';
+
+// Key-less embed: no API key needed. Always visible (no click-to-load facade), lazy-loaded below the fold.
+const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
+---
+
+<div class="map-embed">
+  <div class="map-embed__frame">
+    <iframe
+      src={embedUrl}
+      title={`Mapa: localização da Viktra em ${fullAddress}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  </div>
+  <a class="btn btn--maps map-embed__link" href={mapsUrl} data-track="maps_click" data-track-location="contact-page">
+    <MapPinIcon />
+    Abrir no Google Maps
+  </a>
+</div>
+
+<style>
+  .map-embed {
+    display: grid;
+    gap: var(--gap-m);
+  }
+
+  /* Fixed ratio reserves the space before the iframe loads: zero layout shift. */
+  .map-embed__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: var(--c-line);
+    overflow: hidden;
+  }
+
+  .map-embed__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .map-embed__link {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .map-embed__link {
+      width: auto;
+      justify-self: start;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .map-embed__frame {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>
