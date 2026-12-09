@@ -1,6 +1,5 @@
 ---
-import MapPinIcon from './icons/MapPinIcon.astro';
-import { fullAddress, mapsUrl } from '../data/site';
+import { fullAddress } from '../data/site';
 
 // Key-less embed: no API key needed. Always visible (no click-to-load facade), lazy-loaded below the fold.
 const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
@@ -16,10 +15,6 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress
       allowfullscreen
     ></iframe>
   </div>
-  <a class="btn btn--maps map-embed__link" href={mapsUrl} data-track="maps_click" data-track-location="contact-page">
-    <MapPinIcon />
-    Abrir no Google Maps
-  </a>
 </div>
 
 <style>
@@ -46,14 +41,16 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress
     border: 0;
   }
 
-  .map-embed__link {
-    width: 100%;
-  }
+  /* Desktop: the frame fills the row, so it is as tall as the contact details beside it. */
+  @media (min-width: 960px) {
+    .map-embed,
+    .map-embed__frame {
+      height: 100%;
+    }
 
-  @media (min-width: 640px) {
-    .map-embed__link {
-      width: auto;
-      justify-self: start;
+    .map-embed__frame {
+      aspect-ratio: auto;
+      max-height: none;
     }
   }
 </style>
