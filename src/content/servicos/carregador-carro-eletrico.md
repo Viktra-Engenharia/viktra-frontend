@@ -11,9 +11,24 @@ keyword: "instalação de carregador de carro elétrico em São Carlos"
 # TODO(conteudo): confirmar se atendem residências, condomínios e empresas.
 # TODO(conteudo): prazo médio de instalação e garantia da instalação para este serviço.
 # TODO(conteudo): confirmar se a linha de crédito vale para o carregador.
+etapas:
+  - titulo: "Você conta sobre o carro e o local pelo WhatsApp"
+    descricao: "Modelo do carro, onde ele fica e, se puder, uma foto do quadro de energia."
+  - titulo: "Avaliamos a parte elétrica"
+    descricao: "Verificamos se o padrão de entrada aguenta a nova carga ou se é preciso um aumento de carga na distribuidora."
+  - titulo: "Proposta"
+    descricao: "Você recebe o orçamento com tudo o que será feito."
+  - titulo: "Instalação e testes"
+    descricao: "Montamos o circuito e o carregador e testamos a recarga com o seu carro."
+faq:
+  - pergunta: "Não dá para carregar na tomada comum?"
+    resposta: "Dá, mas é lento e não é o ideal para uso diário: a tomada e a fiação comuns não foram feitas para ficar horas em carga máxima. O carregador dedicado é mais rápido e mais seguro."
+  - pergunta: "Quanto tempo leva para carregar?"
+    resposta: "Depende do carregador e também do carro, porque cada modelo aceita uma potência máxima. Na avaliação indicamos a opção que atende a sua rotina, por exemplo carregar tudo durante a noite."
+  - pergunta: "Combina com energia solar?"
+    resposta: "Combina muito. O carro aumenta o seu consumo de energia, e um sistema solar dimensionado para incluir a recarga faz essa energia sair bem mais barata. Dá para planejar os dois juntos."
 draft: false
 ---
-
 ## O que você ganha
 
 Carregar o carro em casa, durante a noite, pelo custo da sua energia, sem depender de ponto público nem esperar em fila. Um carregador dedicado é bem mais rápido que o cabo ligado na tomada comum e, instalado do jeito certo, funciona com segurança todos os dias.
@@ -26,13 +41,6 @@ Carregar o carro em casa, durante a noite, pelo custo da sua energia, sem depend
 - Montagem do carregador no local onde o carro fica estacionado
 - Testes de funcionamento com o seu carro
 
-## Como funciona
-
-- **Você conta sobre o carro e o local pelo WhatsApp.** Modelo do carro, onde ele fica e, se puder, uma foto do quadro de energia.
-- **Avaliamos a parte elétrica.** Verificamos se o padrão de entrada aguenta a nova carga ou se é preciso um aumento de carga na distribuidora.
-- **Proposta.** Você recebe o orçamento com tudo o que será feito.
-- **Instalação e testes.** Montamos o circuito e o carregador e testamos a recarga com o seu carro.
-
 ## Segurança da instalação
 
 Um carregador puxa muita potência por horas seguidas. Ligado em fiação comum ou sem proteção, aquece cabos, derruba disjuntores e pode virar risco de incêndio. Por isso cada instalação é dimensionada para o seu imóvel, seguindo as normas técnicas.
@@ -42,21 +50,3 @@ Somos engenheiros mecatrônicos formados pela USP, com registro no CREA-SP, e as
 ## O que define o preço
 
 O valor depende principalmente da distância entre o quadro de energia e a vaga do carro, da potência do carregador e de quanto a sua instalação atual precisa de ajustes. Se o padrão de entrada precisar de aumento de carga, isso também entra na conta, e explicamos tudo antes de você decidir.
-
-## Perguntas frequentes
-
-### Não dá para carregar na tomada comum?
-
-Dá, mas é lento e não é o ideal para uso diário: a tomada e a fiação comuns não foram feitas para ficar horas em carga máxima. O carregador dedicado é mais rápido e mais seguro.
-
-### Quanto tempo leva para carregar?
-
-Depende do carregador e também do carro, porque cada modelo aceita uma potência máxima. Na avaliação indicamos a opção que atende a sua rotina, por exemplo carregar tudo durante a noite.
-
-### Combina com energia solar?
-
-Combina muito. O carro aumenta o seu consumo de energia, e um sistema solar dimensionado para incluir a recarga faz essa energia sair bem mais barata. Dá para planejar os dois juntos.
-
-## Peça seu orçamento
-
-Mande no WhatsApp o modelo do seu carro, onde ele fica estacionado e, se puder, uma foto do quadro de energia. Com isso já conseguimos orientar o melhor caminho. O orçamento é sem compromisso.

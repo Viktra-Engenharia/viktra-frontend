@@ -11,9 +11,22 @@ keyword: "instalação de boiler em São Carlos"
 # TODO(conteudo): confirmar se atendem residências, comércios e empresas.
 # TODO(conteudo): prazo médio de instalação e garantia da instalação para este serviço.
 # TODO(conteudo): confirmar se a linha de crédito vale para o boiler.
+etapas:
+  - titulo: "Você conta sobre a casa pelo WhatsApp"
+    descricao: "Quantas pessoas moram, quantos banheiros e onde o boiler pode ficar."
+  - titulo: "Avaliamos o local"
+    descricao: "Conferimos a estrutura, a hidráulica e a parte elétrica."
+  - titulo: "Proposta"
+    descricao: "Você recebe o orçamento com o volume indicado e tudo o que será feito."
+  - titulo: "Instalação e testes"
+    descricao: "Montamos, ligamos e testamos todos os pontos de água quente."
+faq:
+  - pergunta: "Qual tamanho de boiler eu preciso?"
+    resposta: "Depende de quantas pessoas tomam banho, de quantos pontos usam água quente ao mesmo tempo e dos horários da casa. Fazemos esse cálculo para não sobrar nem faltar água quente."
+  - pergunta: "Dá para instalar em casa que já está pronta?"
+    resposta: "Na maioria dos casos, sim. Avaliamos a estrutura e o caminho da tubulação para indicar a solução com menos obra."
 draft: false
 ---
-
 ## O que você ganha
 
 Água quente no chuveiro, na pia da cozinha e no banheiro ao mesmo tempo, sem ficar esperando esquentar. O boiler aquece e guarda a água em um reservatório térmico, então ela fica pronta quando você precisa, com mais conforto do que o chuveiro elétrico.
@@ -26,13 +39,6 @@ draft: false
 - Ligação elétrica em circuito próprio e protegido
 - Testes de funcionamento e orientação de uso
 
-## Como funciona
-
-- **Você conta sobre a casa pelo WhatsApp.** Quantas pessoas moram, quantos banheiros e onde o boiler pode ficar.
-- **Avaliamos o local.** Conferimos a estrutura, a hidráulica e a parte elétrica.
-- **Proposta.** Você recebe o orçamento com o volume indicado e tudo o que será feito.
-- **Instalação e testes.** Montamos, ligamos e testamos todos os pontos de água quente.
-
 ## Segurança da instalação
 
 Um boiler cheio pode pesar centenas de quilos e trabalha com água quente sob pressão. Instalado sem a estrutura, as válvulas ou a proteção elétrica corretas, pode vazar, danificar o forro ou trazer risco de choque. Por isso avaliamos cada local antes de instalar.
@@ -42,17 +48,3 @@ Somos engenheiros mecatrônicos formados pela USP, com registro no CREA-SP, e as
 ## O que define o preço
 
 O valor depende principalmente do volume do boiler, da distância até os pontos de água quente, das adaptações hidráulicas e elétricas que o imóvel precisa e de onde o reservatório vai ficar. Na proposta você vê cada item antes de decidir.
-
-## Perguntas frequentes
-
-### Qual tamanho de boiler eu preciso?
-
-Depende de quantas pessoas tomam banho, de quantos pontos usam água quente ao mesmo tempo e dos horários da casa. Fazemos esse cálculo para não sobrar nem faltar água quente.
-
-### Dá para instalar em casa que já está pronta?
-
-Na maioria dos casos, sim. Avaliamos a estrutura e o caminho da tubulação para indicar a solução com menos obra.
-
-## Peça seu orçamento
-
-Mande no WhatsApp quantas pessoas moram na casa, quantos banheiros ela tem e onde você imagina o boiler. Com isso já conseguimos indicar o tamanho e o melhor caminho. O orçamento é sem compromisso.
