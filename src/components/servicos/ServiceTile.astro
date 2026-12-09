@@ -1,31 +1,77 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import PhotoPlaceholder from '../PhotoPlaceholder.astro';
+
 interface Props {
   id: string;
   titulo: string;
   resumo: string;
+  /** Service photo; missing = red PhotoPlaceholder until Viktra sends it. */
+  imagem?: ImageMetadata;
+  imagemAlt?: string;
+  /** Heading level of the title: 2 on /servicos/ (under the h1), 3 on the home (under the section h2). */
+  headingLevel?: 2 | 3;
 }
 
-const { id, titulo, resumo } = Astro.props;
+const { id, titulo, resumo, imagem, imagemAlt, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
 const headingId = `servico-${id}`;
 ---
 
-<section class="svc-tile" aria-labelledby={headingId}>
-  <h2 class="svc-tile__title" id={headingId}>{titulo}</h2>
-  <p class="svc-tile__text">{resumo}</p>
-  <a class="link-arrow svc-tile__link" href={`/servicos/${id}/`}>
-    Saiba mais<span class="visually-hidden"> sobre {titulo}</span>
-  </a>
-</section>
+<article class="svc-tile" aria-labelledby={headingId}>
+  <div class="svc-tile__media">
+    {
+      imagem ? (
+        <Image
+          class="svc-tile__img"
+          src={imagem}
+          alt={imagemAlt ?? ''}
+          widths={[400, 640, 800]}
+          sizes="(min-width: 1240px) 610px, (min-width: 960px) 46vw, 92vw"
+          format="webp"
+          quality={65}
+          loading="lazy"
+        />
+      ) : (
+        <PhotoPlaceholder aspect="16 / 10" />
+      )
+    }
+  </div>
+  <div class="svc-tile__body">
+    <Heading class="svc-tile__title" id={headingId}>{titulo}</Heading>
+    <p class="svc-tile__text">{resumo}</p>
+    <a class="btn svc-tile__btn" href={`/servicos/${id}/`}>Conhecer {titulo}</a>
+  </div>
+</article>
 
 <style>
-  /* Neighbouring tiles alternate: navy-2 (odd) and paper (even), so each one reads as its own block. */
+  /* Big card: photo on top (left on desktop), navy-2 body with the title, summary and a prominent button.
+     Orange top rule is a fill, not text. */
   .svc-tile {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gap-m);
-    padding: var(--gap-l) var(--gap-m);
+    display: grid;
+    border-top: 6px solid var(--c-orange);
     background-color: var(--c-navy-2);
     color: var(--c-paper);
+  }
+
+  .svc-tile__media {
+    overflow: hidden;
+  }
+
+  .svc-tile__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .svc-tile__body {
+    display: grid;
+    align-content: center;
+    justify-items: stretch;
+    gap: var(--gap-m);
+    padding: var(--gap-l) var(--gap-m);
   }
 
   .svc-tile__title {
@@ -44,55 +90,43 @@ const headingId = `servico-${id}`;
     color: var(--c-muted-dark);
   }
 
-  .svc-tile__link {
-    color: var(--c-orange);
-  }
-
-  .svc-tile__link:focus-visible {
-    outline-color: var(--c-orange);
-  }
-
-  .svc-tile:nth-child(even) {
-    background-color: var(--c-paper);
+  /* Orange fill + navy text (5.7:1) on the navy card. */
+  .svc-tile__btn {
+    margin-top: var(--gap-s);
+    background-color: var(--c-orange);
     color: var(--c-navy);
   }
 
-  .svc-tile:nth-child(even) .svc-tile__text {
-    color: var(--c-ink);
+  .svc-tile__btn:hover {
+    background-color: var(--c-orange-2);
   }
 
-  .svc-tile:nth-child(even) .svc-tile__link {
-    color: var(--c-orange-ink);
-  }
-
-  .svc-tile:nth-child(even) .svc-tile__link:focus-visible {
+  .svc-tile__btn:focus-visible {
     outline-color: var(--c-navy);
+  }
+
+  @media (min-width: 640px) {
+    .svc-tile__body {
+      padding: var(--gap-l);
+    }
+
+    .svc-tile__btn {
+      justify-self: start;
+    }
   }
 
   @media (min-width: 960px) {
     .svc-tile {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-      grid-template-areas:
-        "title text"
-        "title link";
-      grid-template-rows: auto 1fr;
-      align-items: start;
-      column-gap: var(--gap-xl);
-      row-gap: var(--gap-m);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Photo side alternates (left, right, left) so the stack of cards has rhythm. */
+    .svc-tile:nth-child(even) .svc-tile__media {
+      order: 2;
+    }
+
+    .svc-tile__body {
       padding: var(--gap-xl);
-    }
-
-    .svc-tile__title {
-      grid-area: title;
-    }
-
-    .svc-tile__text {
-      grid-area: text;
-    }
-
-    .svc-tile__link {
-      grid-area: link;
     }
   }
 </style>

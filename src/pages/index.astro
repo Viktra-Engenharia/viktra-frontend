@@ -1,16 +1,14 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image, Picture } from 'astro:assets';
-// TODO(conteudo): trocar por foto real da equipe em campo (com autorização); esta é a foto atual de telhado.
-import heroImage from '../assets/images/rooftop-hero.png';
 import teamImage from '../assets/images/team-viktra.png';
+import foundersImage from '../assets/images/founders-viktra.png';
 import CtaBand from '../components/CtaBand.astro';
-import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import PostCard from '../components/blog/PostCard.astro';
 import ObraTile from '../components/obras/ObraTile.astro';
 import JsonLd from '../components/seo/JsonLd.astro';
 import ServiceTile from '../components/servicos/ServiceTile.astro';
-import { site, getWhatsAppCtaUrl } from '../data/site';
+import { site } from '../data/site';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { getPosts } from '../lib/blog';
 import { localBusiness } from '../lib/schema';
@@ -26,11 +24,26 @@ const obras = (await getCollection('obras'))
   .slice(0, 3);
 
 const posts = (await getPosts()).slice(0, 3);
+
+const differentials = [
+  {
+    title: 'Serviço customizado para cada obra',
+    text: 'Cada projeto é pensado para o seu imóvel e a sua necessidade, sem pacote pronto.',
+  },
+  {
+    title: 'Atenção e carinho na instalação',
+    text: 'Cuidamos da sua casa ou empresa como se fosse nossa, do primeiro contato ao último detalhe.',
+  },
+  {
+    title: 'Suporte e manutenção pós-instalação',
+    text: 'Depois da obra entregue, continuamos por perto para tirar dúvidas e cuidar do sistema.',
+  },
+];
 ---
 
 <SiteLayout
-  title="Viktra | Energia solar em São Carlos, SP"
-  description="Instalação de painéis solares, carregador de carro elétrico e boiler em São Carlos e região. Peça seu orçamento pelo WhatsApp."
+  title="Viktra | Energia solar, carregador e boiler em São Carlos"
+  description="Engenharia em energia em São Carlos e região: energia solar, carregador de carro elétrico e boiler, com engenheiros do CREA-SP. Peça seu orçamento."
   canonical="/"
 >
   <JsonLd data={localBusiness()} />
@@ -39,35 +52,59 @@ const posts = (await getPosts()).slice(0, 3);
     <section class="hero band--orange hatch cut-bottom" aria-labelledby="home-hero-title">
       <div class="container hero__inner">
         <div class="hero__text">
-          <h1 class="display hero__title" id="home-hero-title">
-            {site.slogan}<span class="hero__place">Energia solar em São Carlos</span>
-          </h1>
+          <h1 class="display hero__title" id="home-hero-title">{site.motto}</h1>
+          <p class="hero__lead">
+            Somos uma equipe de engenheiros com registro no CREA-SP, atuando desde {site.foundedYear} em São Carlos e
+            região, com mais de 150 projetos concluídos. Fazemos energia solar, carregador para carro elétrico e
+            boiler.
+          </p>
           <div class="hero__actions">
-            <a
-              class="btn btn--whatsapp"
-              href={getWhatsAppCtaUrl('hero')}
-              data-track="whatsapp_click"
-              data-track-location="hero"
-            >
-              <WhatsAppIcon />
-              Pedir orçamento no WhatsApp
-            </a>
-            <a class="btn btn--paper" href="/energia-solar-sao-carlos/#simulador">Simular minha economia</a>
+            <a class="btn" href="#o-que-fazemos">Nossos serviços</a>
+            {
+              obras.length > 0 && (
+                <a class="btn btn--paper" href="#obras">
+                  Nossas obras
+                </a>
+              )
+            }
           </div>
         </div>
         <Image
           class="hero__photo photo-slant"
-          src={heroImage}
-          alt="Telhado com painéis solares instalados"
-          widths={[400, 640, 800]}
+          src={teamImage}
+          alt="Seis integrantes da equipe Viktra, de uniforme, lado a lado"
+          widths={[360, 515]}
           sizes="(min-width: 960px) 40vw, 92vw"
           format="webp"
-          quality={60}
+          quality={70}
           loading="eager"
           fetchpriority="high"
         />
       </div>
     </section>
+
+    {
+      services.length > 0 && (
+        <section class="services band--navy" id="o-que-fazemos" aria-labelledby="home-services-title">
+          <div class="container services__inner">
+            <div class="section-head">
+              <p class="eyebrow eyebrow--index">Serviços</p>
+              <h2 class="display" id="home-services-title">
+                O que fazemos
+              </h2>
+            </div>
+            <div class="services__list">
+              {services.map((service) => (
+                <ServiceTile id={service.id} {...service.data} headingLevel={3} />
+              ))}
+            </div>
+            <a class="btn btn--paper" href="/servicos/">
+              Ver todos os serviços
+            </a>
+          </div>
+        </section>
+      )
+    }
 
     <section class="about band--paper" aria-labelledby="home-about-title">
       <div class="container about__inner">
@@ -76,46 +113,34 @@ const posts = (await getPosts()).slice(0, 3);
             <p class="eyebrow eyebrow--index">Sobre nós</p>
             <h2 class="display" id="home-about-title">Quem é a Viktra</h2>
           </div>
-          <p class="about__text">
-            Somos uma equipe de engenheiros com registro no CREA-SP, atuando desde {site.foundedYear} em São Carlos e
-            região. Já são mais de 150 projetos concluídos.
-          </p>
-          <a class="link-arrow" href="/sobre/">Conheça a Viktra<span class="visually-hidden"> e nossa equipe</span></a>
+          <ul class="tri-list about__list">
+            {
+              differentials.map((item) => (
+                <li>
+                  <strong class="about__item-title">{item.title}</strong>
+                  <span class="about__item-text">{item.text}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="btn" href="/sobre/">Conheça mais</a>
         </div>
         <Picture
           class="about__photo photo-slant"
-          src={teamImage}
+          src={foundersImage}
           formats={['avif', 'webp']}
           fallbackFormat="webp"
-          widths={[360, 515]}
+          widths={[360, 669]}
           sizes="(min-width: 960px) 46vw, 92vw"
-          alt="Seis integrantes da equipe Viktra, de uniforme, lado a lado"
+          alt="Andrey e Ricardo, fundadores da Viktra"
           loading="lazy"
         />
       </div>
     </section>
 
     {
-      services.length > 0 && (
-        <section class="services band--navy" aria-label="O que fazemos">
-          <div class="container services__inner">
-            <p class="eyebrow eyebrow--index">O que fazemos</p>
-            <div class="services__list">
-              {services.map((service) => (
-                <ServiceTile id={service.id} {...service.data} />
-              ))}
-            </div>
-            <a class="btn btn--paper services__more" href="/servicos/">
-              Ver todos os serviços
-            </a>
-          </div>
-        </section>
-      )
-    }
-
-    {
       obras.length > 0 && (
-        <section class="obras band--paper" aria-labelledby="home-obras-title">
+        <section class="obras band--paper" id="obras" aria-labelledby="home-obras-title">
           <div class="container obras__inner">
             <div class="section-head">
               <p class="eyebrow eyebrow--index">Portfólio</p>
@@ -165,6 +190,8 @@ const posts = (await getPosts()).slice(0, 3);
 
 <style>
   .hero {
+    /* Above the navy services band, which slides up under the orange V-cut. */
+    z-index: 1;
     padding-block: var(--gap-l) calc(var(--cut) + var(--gap-l));
   }
 
@@ -176,6 +203,7 @@ const posts = (await getPosts()).slice(0, 3);
   .hero__text {
     display: grid;
     align-content: center;
+    justify-items: start;
     gap: var(--gap-l);
   }
 
@@ -186,29 +214,32 @@ const posts = (await getPosts()).slice(0, 3);
     overflow-wrap: anywhere;
   }
 
-  .hero__place {
-    display: block;
-    margin-top: var(--gap-m);
-    font-size: var(--fs-h3);
-    letter-spacing: var(--ls-eyebrow);
+  .hero__lead {
+    max-width: 38em;
+    margin: 0;
+    font-size: var(--fs-lead);
   }
 
   .hero__actions {
     display: grid;
     gap: var(--gap-m);
+    width: 100%;
   }
 
+  /* Source photo is 515 px wide: never stretch it past that. Natural ratio keeps all six people in frame. */
   .hero__photo {
     width: 100%;
+    max-width: 515px;
     height: auto;
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
   }
 
-  .about {
-    padding-block: var(--space-section);
+  .services {
+    /* Navy slides under the hero's V-cut so no paper wedge shows between the two bands. */
+    margin-top: calc(var(--cut) * -1);
+    padding-block: calc(var(--space-section) + var(--cut)) var(--space-section);
   }
 
+  .services__inner,
   .about__inner,
   .obras__inner,
   .blog__inner {
@@ -217,43 +248,53 @@ const posts = (await getPosts()).slice(0, 3);
     justify-items: start;
   }
 
-  .about__copy {
+  .services__list {
     display: grid;
-    justify-items: start;
-    gap: var(--gap-m);
+    gap: var(--gap-l);
+    width: 100%;
   }
 
+  .services .section-head,
   .about__copy .section-head,
   .obras__inner .section-head,
   .blog__inner .section-head {
     margin-bottom: 0;
   }
 
-  .about__text {
+  .about {
+    padding-block: var(--space-section);
+  }
+
+  .about__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--gap-l);
+  }
+
+  .about__list {
+    display: grid;
+    gap: var(--gap-m);
     max-width: 38em;
-    margin: 0;
-    font-size: var(--fs-lead);
+  }
+
+  .about__item-title {
+    display: block;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-button);
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .about__item-text {
+    display: block;
   }
 
   .about__photo {
     width: 100%;
     height: auto;
-  }
-
-  .services {
-    padding-block: var(--space-section);
-  }
-
-  .services__inner {
-    display: grid;
-    gap: var(--gap-l);
-    justify-items: start;
-  }
-
-  .services__list {
-    display: grid;
-    gap: var(--gap-tile);
-    width: 100%;
   }
 
   .obras__grid,
@@ -266,6 +307,11 @@ const posts = (await getPosts()).slice(0, 3);
   .obras,
   .blog {
     padding-block: var(--space-section);
+  }
+
+  /* About and works are both paper: a hairline separates them. */
+  .obras {
+    border-top: 1px solid var(--c-line);
   }
 
   .obras + .blog {
@@ -310,19 +356,14 @@ const posts = (await getPosts()).slice(0, 3);
       font-size: clamp(2.6rem, min(6.4vw, 10svh), 7rem);
     }
 
-    .hero__place {
-      margin-top: clamp(var(--gap-s), 1.5svh, var(--gap-m));
-      font-size: min(var(--fs-h3), 3.6svh);
-    }
-
-    .hero__photo {
-      max-height: 60svh;
-    }
-
     .about__inner {
       grid-template-columns: 1fr 1fr;
       gap: var(--gap-xl);
       align-items: center;
+    }
+
+    .services__list {
+      gap: var(--gap-xl);
     }
 
     .obras__grid,
