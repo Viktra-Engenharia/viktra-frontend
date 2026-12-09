@@ -91,18 +91,18 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   faq: 'Olá! Tenho uma dúvida sobre energia solar.',
   'final-cta': 'Olá! Quero um orçamento de energia solar.',
   offer: 'Olá! Quero aproveitar a oferta do site da Viktra.',
-  header: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
-  'cta-band': 'Olá! Quero um orçamento de energia solar.',
+  header: 'Olá! Vi o site da Viktra e quero falar sobre um projeto.',
+  'cta-band': 'Olá! Vi o site da Viktra e quero um orçamento.',
   'contact-page': 'Olá! Vim pela página de contato do site da Viktra.',
   'service-page': 'Olá! Vi um serviço no site da Viktra e quero um orçamento.',
   'service-hero': 'Olá! Vi um serviço no site da Viktra e quero um orçamento.',
   'service-faq': 'Olá! Li as perguntas frequentes de um serviço no site da Viktra e tenho uma dúvida.',
   'calculator-charger': 'Olá! Fiz a simulação do carregador no site da Viktra e quero a proposta detalhada.',
   'calculator-boiler': 'Olá! Fiz a simulação do boiler no site da Viktra e quero a proposta detalhada.',
-  'about-page': 'Olá! Conheci a Viktra pelo site e quero conversar sobre energia solar.',
+  'about-page': 'Olá! Conheci a Viktra pelo site e quero conversar sobre um projeto.',
   'project-page': 'Olá! Vi uma obra no site da Viktra e quero um orçamento parecido.',
   'blog-post': 'Olá! Li um artigo no blog da Viktra e quero tirar uma dúvida.',
-  'not-found': 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
+  'not-found': 'Olá! Vi o site da Viktra e quero falar sobre um projeto.',
 };
 
 export function getWhatsAppUrl(message: string, number: string = site.contact.whatsappNumber): string {
