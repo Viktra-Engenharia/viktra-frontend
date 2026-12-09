@@ -5,7 +5,7 @@ import MapEmbed from '../components/MapEmbed.astro';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { localBusiness } from '../lib/schema';
-import { getWhatsAppCtaUrl, mapsUrl as mapUrl, site } from '../data/site';
+import { getWhatsAppCtaUrl, site } from '../data/site';
 
 const phoneHref = `tel:+${site.contact.whatsappNumber.replace(/\D/g, '')}`;
 const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
@@ -34,45 +34,40 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
         Falar no WhatsApp
       </a>
 
-      <address class="contact-page__list">
-        <p class="contact-page__item">
-          <span class="contact-page__label">Telefone</span>
-          <a href={phoneHref} data-track="phone_click" data-track-location="contact-page">{phoneLabel}</a>
-        </p>
-        <p class="contact-page__item">
-          <span class="contact-page__label">E-mail</span>
-          <a
-            href={`mailto:${site.contact.email}`}
-            data-track="email_click"
-            data-track-location="contact-page">{site.contact.email}</a
-          >
-        </p>
-        <p class="contact-page__item">
-          <span class="contact-page__label">Instagram</span>
-          <a href={site.contact.instagramUrl}>{site.contact.instagramHandle}</a>
-        </p>
-        <p class="contact-page__item">
-          <span class="contact-page__label">Endereço</span>
-          {site.address.streetAddress}<br />
-          {site.address.locality} · {site.address.region}<br />
-          <a href={mapUrl}>Ver no mapa</a>
-        </p>
-        {
-          site.openingHours && (
-            <p class="contact-page__item">
-              <span class="contact-page__label">Horário</span>
-              {site.openingHours}
-            </p>
-          )
-        }
-      </address>
-    </div>
-  </section>
-
-  <section class="contact-map band--paper" aria-labelledby="contact-map-title">
-    <div class="container">
-      <h2 class="display contact-map__title" id="contact-map-title">Como <span class="hl">chegar</span></h2>
-      <MapEmbed />
+      <div class="contact-page__layout">
+        <address class="contact-page__list">
+          <p class="contact-page__item">
+            <span class="contact-page__label">Telefone</span>
+            <a href={phoneHref} data-track="phone_click" data-track-location="contact-page">{phoneLabel}</a>
+          </p>
+          <p class="contact-page__item">
+            <span class="contact-page__label">E-mail</span>
+            <a
+              href={`mailto:${site.contact.email}`}
+              data-track="email_click"
+              data-track-location="contact-page">{site.contact.email}</a
+            >
+          </p>
+          <p class="contact-page__item">
+            <span class="contact-page__label">Instagram</span>
+            <a href={site.contact.instagramUrl}>{site.contact.instagramHandle}</a>
+          </p>
+          <p class="contact-page__item">
+            <span class="contact-page__label">Endereço</span>
+            {site.address.streetAddress}<br />
+            {site.address.locality} · {site.address.region}
+          </p>
+          {
+            site.openingHours && (
+              <p class="contact-page__item">
+                <span class="contact-page__label">Horário</span>
+                {site.openingHours}
+              </p>
+            )
+          }
+        </address>
+        <MapEmbed />
+      </div>
     </div>
   </section>
 
@@ -89,14 +84,10 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
     margin-bottom: var(--gap-xl);
   }
 
-  .contact-map {
-    padding-block: var(--gap-xl);
-  }
-
-  .contact-map__title {
-    margin: 0 0 var(--gap-l);
-    font-size: var(--fs-h2);
-    line-height: var(--lh-display-accents);
+  .contact-page__layout {
+    display: grid;
+    gap: var(--gap-l);
+    align-items: start;
   }
 
   .contact-page__list {
@@ -136,10 +127,11 @@ const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
     }
   }
 
+  /* Details on the left, compact map on the right. */
   @media (min-width: 960px) {
-    .contact-page__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--gap-l);
+    .contact-page__layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--gap-xl);
     }
   }
 </style>

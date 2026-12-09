@@ -32,7 +32,8 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress
   .map-embed__frame {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
+    max-height: 320px;
     background-color: var(--c-line);
     overflow: hidden;
   }
@@ -53,12 +54,6 @@ const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress
     .map-embed__link {
       width: auto;
       justify-self: start;
-    }
-  }
-
-  @media (min-width: 960px) {
-    .map-embed__frame {
-      aspect-ratio: 16 / 9;
     }
   }
 </style>
