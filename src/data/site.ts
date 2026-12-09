@@ -9,6 +9,8 @@ export const site = {
   // and from the sitemap, and / redirects to the landing (public/_redirects). Flip to true at website launch.
   websiteLive: false,
   slogan: 'Liberdade é produzir a própria energia',
+  // Company motto for the institutional home (the landing and footer keep `slogan`).
+  motto: 'Engenharia em Energia',
   // Browser UI colour (<meta name="theme-color">); keep equal to --c-orange in global.css.
   themeColor: '#fc6e00',
   contact: {
@@ -69,6 +71,10 @@ export type CtaLocation =
   | 'cta-band'
   | 'contact-page'
   | 'service-page'
+  | 'service-hero'
+  | 'service-faq'
+  | 'calculator-charger'
+  | 'calculator-boiler'
   | 'about-page'
   | 'project-page'
   | 'blog-post'
@@ -89,6 +95,10 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   'cta-band': 'Olá! Quero um orçamento de energia solar.',
   'contact-page': 'Olá! Vim pela página de contato do site da Viktra.',
   'service-page': 'Olá! Vi um serviço no site da Viktra e quero um orçamento.',
+  'service-hero': 'Olá! Vi um serviço no site da Viktra e quero um orçamento.',
+  'service-faq': 'Olá! Li as perguntas frequentes de um serviço no site da Viktra e tenho uma dúvida.',
+  'calculator-charger': 'Olá! Fiz a simulação do carregador no site da Viktra e quero a proposta detalhada.',
+  'calculator-boiler': 'Olá! Fiz a simulação do boiler no site da Viktra e quero a proposta detalhada.',
   'about-page': 'Olá! Conheci a Viktra pelo site e quero conversar sobre energia solar.',
   'project-page': 'Olá! Vi uma obra no site da Viktra e quero um orçamento parecido.',
   'blog-post': 'Olá! Li um artigo no blog da Viktra e quero tirar uma dúvida.',

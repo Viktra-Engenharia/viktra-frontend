@@ -58,19 +58,33 @@ const servicos = defineCollection({
   // Every service body uses the same H2s, in order: O que você ganha · O que está incluído (list) ·
   // Como funciona (list, bold step names) · Prazo, garantia e segurança (or "Segurança da instalação" when prazo/garantia are not confirmed) · O que define o preço ·
   // Perguntas frequentes (H3 per question) · Peça seu orçamento/proposta (what to send on WhatsApp).
-  schema: z.object({
-    titulo: z.string(),
-    seoTitle: z
-      .string()
-      .max(60)
-      .refine((value) => value.endsWith(' | Viktra'), { message: 'seoTitle deve terminar com " | Viktra".' }),
-    descricao: z.string().max(160), // meta description
-    resumo: z.string(), // 1-2 sentences for service tiles
-    ordem: z.number().int(),
-    categoria: z.enum(['solar', 'carregador', 'boiler']),
-    keyword: z.string(), // target search phrase, e.g. "energia solar em São Carlos"
-    draft: z.boolean().default(false),
-  }),
+  // `categoria` also selects the calculator kind on the service page (solar | carregador | boiler).
+  schema: ({ image }) =>
+    z
+      .object({
+        titulo: z.string(),
+        seoTitle: z
+          .string()
+          .max(60)
+          .refine((value) => value.endsWith(' | Viktra'), { message: 'seoTitle deve terminar com " | Viktra".' }),
+        descricao: z.string().max(160), // meta description
+        resumo: z.string(), // 1-2 sentences for service tiles and the page banner
+        ordem: z.number().int(),
+        categoria: z.enum(['solar', 'carregador', 'boiler']),
+        keyword: z.string(), // target search phrase, e.g. "energia solar em São Carlos"
+        // Service photo (tile on the home + page banner). Missing = PhotoPlaceholder until it is sent.
+        imagem: image().optional(),
+        imagemAlt: z.string().optional(),
+        // "Como funciona" section of the service page; empty = the section is not rendered.
+        etapas: z.array(z.object({ titulo: z.string(), descricao: z.string() })).default([]),
+        // Mini FAQ of the service page (also feeds FAQPage JSON-LD); empty = the section is not rendered.
+        faq: z.array(z.object({ pergunta: z.string(), resposta: z.string() })).default([]),
+        draft: z.boolean().default(false),
+      })
+      .refine((servico) => !servico.imagem || Boolean(servico.imagemAlt), {
+        message: 'imagemAlt é obrigatório quando há imagem.',
+        path: ['imagemAlt'],
+      }),
 });
 
 export const collections = { blog, obras, servicos };

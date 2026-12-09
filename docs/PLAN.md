@@ -57,6 +57,35 @@ Routes: `/` home · `/sobre/` · `/servicos/` + `[slug]` · `/obras/` + `[slug]`
 | W13 | Website launch: set `site.websiteLive: true` (restores pages, sitemap, `/` home; drops the `/` redirect) | | |
 | — | 301 redirects from the old site (`public/_redirects`, Cloudflare) | | Needs old URL list |
 
+## Website v2 (approved 2026-12-09; branch `feat/website-v2`, merge only when everything is ready)
+
+Goal: finish the institutional site (generalist, not solar-only) and stop redirecting `/` to the landing.
+**Deploy/launch only when the user says so explicitly** (W13 / WP F). Agents never commit; the orchestrator does.
+
+Decisions (2026-12-09): home hero has no WhatsApp button (two buttons to sections, motto "Engenharia em Energia"); final
+`CtaBand` stays after the blog; solar service page targets service intent ("instalação de energia solar",
+SP region, own FAQ questions, self-canonical), the landing keeps "energia solar em São Carlos" + simulator;
+one reusable `Calculator` whose logic depends on a `kind` prop (`solar` | `carregador` | `boiler`); missing photos
+render a solid red `PhotoPlaceholder` ("PLACEHOLDER", must not ship); Google Maps iframe always visible (lazy-loaded).
+
+Home order: banner → O que fazemos → Sobre nós → Obras → Blog (+ final CtaBand).
+Service page order: banner CTA → calculator → explanation (like "como funciona") → mini FAQ.
+
+| # | Work package | Owner files | Status |
+|---|---|---|---|
+| 0 | Shared contracts: `servicos` schema (`imagem`, `faq`, `etapas`), `site.motto`, new `CtaLocation`s, `PhotoPlaceholder` + `--c-placeholder` | `content.config.ts`, `data/site.ts`, `global.css`, `components/PhotoPlaceholder.astro` | |
+| A | Google Maps embed on `/contato/` (+ privacy page line) | `contato.astro`, `components/MapEmbed.astro`, `privacidade.astro` | |
+| B | Home reorder, generalist banner, service cards with photo | `pages/index.astro`, `servicos/ServiceTile.astro` | |
+| C | Sobre: history, differentiators, mission/vision/values | `pages/sobre.astro`, `data/institucional.ts` | |
+| D | Obras by service + optional depoimentos (layout pending approval) | `obras/index.astro`, `obras/ObraTile.astro`, obras schema | |
+| E1 | Generic `HowItWorks` + `Faq` (props), landing output unchanged | `HowItWorks.astro`, `Faq.astro` | |
+| E2 | Generic `Calculator` with `kind` | `Calculator.astro`, `data/calculators/*`, `lib/calculator*.ts` | |
+| E3 | Service template + migrate the 3 `.md` files | `servicos/[slug].astro`, `content/servicos/*.md` | |
+| F | QA + launch (`websiteLive: true`) — only on explicit user order | `site.ts`, docs | |
+
+Gates for every package: `npm run build`, `npx astro check`, 390/1440px check, one `<h1>` per page, landing `dist/` unchanged
+unless the package is meant to change it, no `TODO(conteudo)` / `PLACEHOLDER` leaking at launch.
+
 ## Risks
 
 - `clip-path` hides focus outlines: use inset outlines everywhere something is clipped.

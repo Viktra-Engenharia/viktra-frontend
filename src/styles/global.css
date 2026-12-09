@@ -27,6 +27,7 @@
   --c-muted-dark: #c4cbe0; /* secondary text on navy */
   --c-line: #dddddd;
   --c-line-dark: rgb(247 247 247 / 0.15);
+  --c-placeholder: #c00000; /* solid red for photos still to come (PhotoPlaceholder); must not ship */
 
   /* Type */
   --f-display: "Oswald", "Arial Narrow", sans-serif-condensed, sans-serif;

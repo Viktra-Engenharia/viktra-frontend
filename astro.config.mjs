@@ -5,6 +5,8 @@ import { defineConfig } from 'astro/config';
 import { site } from './src/data/site.ts';
 
 const LANDING_PATH = '/energia-solar-sao-carlos/';
+// QA only: WEBSITE_PREVIEW=1 builds the full website into dist/ without flipping site.websiteLive.
+const websiteLive = site.websiteLive || process.env.WEBSITE_PREVIEW === '1';
 // Pages that ship even before the institutional website launches (see site.websiteLive).
 const LANDING_ONLY_KEEP = new Set(['energia-solar-sao-carlos', 'lp', 'privacidade', '404', 'robots.txt']);
 
@@ -18,7 +20,7 @@ const landingOnly = {
   name: 'landing-only',
   hooks: {
     'astro:build:done': ({ dir }) => {
-      if (site.websiteLive) return;
+      if (websiteLive) return;
       const routes = readdirSync(new URL('./src/pages', import.meta.url))
         .map((entry) => entry.replace(/\.(astro|ts)$/, ''))
         .filter((name) => !LANDING_ONLY_KEEP.has(name));
@@ -66,7 +68,7 @@ export default defineConfig({
         const { pathname } = new URL(page);
         // Campaign variants under /lp/ are noindex and never belong in the sitemap.
         if (pathname.startsWith('/lp/')) return false;
-        if (!site.websiteLive) return pathname === LANDING_PATH;
+        if (!websiteLive) return pathname === LANDING_PATH;
         return !emptySections.some((section) => pathname.startsWith(section));
       },
     }),

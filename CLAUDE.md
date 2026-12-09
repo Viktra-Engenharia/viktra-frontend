@@ -28,6 +28,10 @@
 - Fio B: engineers say it's low impact today — config parameter only, no copy around it.
 - FAQ answers in `faq.ts` confirmed true as written (2026-11-30), incl. the Fio B mention in "A conta de luz vai zerar?", free site visit, credit line, 30–45 day lead time and warranty terms.
 - The WhatsApp number is also the voice line (`tel:` ok); "proposta sem compromisso" may be promised (2026-11-30).
+- Website v2 (2026-12-09, branch `feat/website-v2`, plan in `docs/PLAN.md`): home becomes generalist ("Engenharia em Energia"),
+  service pages get calculator + explanation + mini FAQ, obras grouped by service with optional depoimentos, Maps on `/contato/`.
+  Supersedes the 2026-12-01 cuts (values block on `/sobre/`, testimonials). **Never launch/deploy (`websiteLive: true`, merge to
+  main) until the user says so explicitly.** Missing photos = solid red `PhotoPlaceholder`.
 - Footer phone/e-mail links use 32px tap boxes (exception to the 44px rule, to keep them close together) (2026-11-30).
 - Placeholder-only sections (testimonials, unanswered FAQ) render in dev only, never in the production build.
 - Baseline (2026-11-26, local preview): Lighthouse mobile 99/100/100/100, LCP ~1.9s, CLS ~0.
