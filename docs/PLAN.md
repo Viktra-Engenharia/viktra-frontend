@@ -73,14 +73,14 @@ Service page order: banner CTA → calculator → explanation (like "como funcio
 
 | # | Work package | Owner files | Status |
 |---|---|---|---|
-| 0 | Shared contracts: `servicos` schema (`imagem`, `faq`, `etapas`), `site.motto`, new `CtaLocation`s, `PhotoPlaceholder` + `--c-placeholder` | `content.config.ts`, `data/site.ts`, `global.css`, `components/PhotoPlaceholder.astro` | |
-| A | Google Maps embed on `/contato/` (+ privacy page line) | `contato.astro`, `components/MapEmbed.astro`, `privacidade.astro` | |
-| B | Home reorder, generalist banner, service cards with photo | `pages/index.astro`, `servicos/ServiceTile.astro` | |
-| C | Sobre: history, differentiators, mission/vision/values | `pages/sobre.astro`, `data/institucional.ts` | |
-| D | Obras by service + optional depoimentos (layout pending approval) | `obras/index.astro`, `obras/ObraTile.astro`, obras schema | |
-| E1 | Generic `HowItWorks` + `Faq` (props), landing output unchanged | `HowItWorks.astro`, `Faq.astro` | |
-| E2 | Generic `Calculator` with `kind` | `Calculator.astro`, `data/calculators/*`, `lib/calculator*.ts` | |
-| E3 | Service template + migrate the 3 `.md` files | `servicos/[slug].astro`, `content/servicos/*.md` | |
+| 0 | Shared contracts: `servicos` schema (`imagem`, `faq`, `etapas`), `site.motto`, new `CtaLocation`s, `PhotoPlaceholder` + `--c-placeholder` | `content.config.ts`, `data/site.ts`, `global.css`, `components/PhotoPlaceholder.astro` | ✅ |
+| A | Google Maps embed on `/contato/` (+ privacy page line) | `contato.astro`, `components/MapEmbed.astro`, `privacidade.astro` | ✅ |
+| B | Home reorder, generalist banner, service cards with photo | `pages/index.astro`, `servicos/ServiceTile.astro` | ✅ |
+| C | Sobre: history, differentiators, mission/vision/values | `pages/sobre.astro`, `data/institucional.ts` | ✅ text draft pending approval |
+| D | Obras by service + optional depoimentos (layout pending approval) | `obras/index.astro`, `obras/ObraTile.astro`, obras schema | ✅ |
+| E1 | Generic `HowItWorks` + `Faq` (props), landing output unchanged | `HowItWorks.astro`, `Faq.astro` | ✅ |
+| E2 | Generic `Calculator` with `kind` | `Calculator.astro`, `data/calculators/*`, `lib/calculator*.ts` | ✅ carregador/boiler params pending engineer |
+| E3 | Service template + migrate the 3 `.md` files | `servicos/[slug].astro`, `content/servicos/*.md` | ✅ |
 | F | QA + launch (`websiteLive: true`) — only on explicit user order | `site.ts`, docs | |
 
 Gates for every package: `npm run build`, `npx astro check`, 390/1440px check, one `<h1>` per page, landing `dist/` unchanged
