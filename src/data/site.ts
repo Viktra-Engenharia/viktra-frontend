@@ -12,7 +12,7 @@ export const site = {
   // Browser UI colour (<meta name="theme-color">); keep equal to --c-orange in global.css.
   themeColor: '#fc6e00',
   contact: {
-    whatsappNumber: '+55 (16) 98163-9383',
+    whatsappNumber: '+55 (16) 99649-6004',
     // After-sales support line (João Correia, see `support` in team.ts).
     supportWhatsappNumber: '+55 (16) 99793-9264',
     instagramHandle: '@viktra.sc',

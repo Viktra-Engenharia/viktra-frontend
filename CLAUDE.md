@@ -55,4 +55,5 @@
   no response-time line; address/CNPJ/CREA and WhatsApp messages approved; hero title and supporting text
   approved; landing social proof = authorized obras via `ObraTile` (testimonials concept dropped); the two
   first blog posts reviewed and published. Lead times, offer and service-page TODOs: ignored for v1.0.
+- Contact number changed to (16) 99649-6004 (WhatsApp and `tel:`, set in `site.ts`; 2026-12-17). Support line unchanged.
 - Open content questions: calculator parameters, real team photo for the hero, segments, SVG logo.
