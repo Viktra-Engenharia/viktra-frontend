@@ -123,7 +123,14 @@ export const faqItems = [
 
 export const faqIntro = 'Sistemas híbridos Viktra: geração solar, bateria e rede elétrica.';
 
-export const finalCtaTitle = `${short}?`;
+export const finalCta = {
+  title: 'Quanto de autonomia você precisa?',
+  text: 'Cada imóvel possui uma realidade energética diferente. Desenvolvemos o sistema adequado ao seu consumo, às suas prioridades e aos seus objetivos.',
+  whatsapp: {
+    label: 'Solicitar avaliação personalizada',
+    message: 'Olá! Quero uma avaliação personalizada de energia solar com bateria.',
+  },
+};
 
 export const whatsappMessages = {
   hero: 'Olá! Vi o site da Viktra e quero um orçamento de energia solar com bateria.',

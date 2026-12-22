@@ -1,7 +1,8 @@
 ---
 import MapPinIcon from './icons/MapPinIcon.astro';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import { getActiveOffer } from '../data/offer';
-import { mapsUrl, site } from '../data/site';
+import { getWhatsAppUrl, mapsUrl, site } from '../data/site';
 
 // Same number for WhatsApp and voice calls (confirmed 2026-11-30).
 const phoneLabel = site.contact.whatsappNumber.replace(/^\+55\s*/, '');
@@ -16,9 +17,13 @@ const visitText = [
 interface Props {
   /** Plain headline; defaults to the solar one with its highlighted word. */
   title?: string;
+  /** Replaces the office visit text. */
+  text?: string;
+  /** Adds a WhatsApp button above the map one, which then becomes secondary. */
+  whatsapp?: { label: string; message: string };
 }
 
-const { title } = Astro.props;
+const { title, text = visitText, whatsapp } = Astro.props;
 
 const offer = getActiveOffer();
 // Noon in Brasília keeps the date on the right day whatever the build machine's time zone.
@@ -60,10 +65,21 @@ const offerEndsOn = offer
       {title ?? <>Pronto para <span class="hl-slab">reduzir</span> sua conta de luz?</>}
     </h2>
     <p class="final-cta__text">
-      {visitText}
+      {text}
     </p>
+    {whatsapp && (
+      <a
+        class="btn btn--whatsapp final-cta__button final-cta__whatsapp"
+        href={getWhatsAppUrl(whatsapp.message)}
+        data-track="whatsapp_click"
+        data-track-location="final-cta"
+      >
+        <WhatsAppIcon />
+        {whatsapp.label}
+      </a>
+    )}
     <a
-      class="btn btn--maps final-cta__button"
+      class:list={['btn', whatsapp ? 'btn--paper' : 'btn--maps', 'final-cta__button']}
       href={mapsUrl}
       data-track="maps_click"
       data-track-location="final-cta"
@@ -109,6 +125,10 @@ const offerEndsOn = offer
   .final-cta__button {
     width: 100%;
     line-height: 1.3;
+  }
+
+  .final-cta__whatsapp {
+    margin-bottom: 12px;
   }
 
   .final-cta__alt {
