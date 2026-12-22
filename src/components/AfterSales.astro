@@ -1,11 +1,27 @@
 ---
 import { Image } from 'astro:assets';
 import MapPinIcon from './icons/MapPinIcon.astro';
-import { afterSalesTiles, otherServices, warranties } from '../data/afterSales';
+import {
+  afterSalesTiles,
+  otherServices as allServices,
+  warranties as solarWarranties,
+} from '../data/afterSales';
 import creaLogo from '../assets/logo/crea-sp-white.png';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import { founders, support } from '../data/team';
 import { getWhatsAppUrl, mapsUrl, site, whatsappMessages } from '../data/site';
+
+interface Props {
+  intro?: string;
+  warranties?: { label: string; term: string }[];
+  otherServices?: { label: string; detail: string }[];
+}
+
+const {
+  intro = 'Energia solar é um investimento de longo prazo. A Viktra responde pelo sistema inteiro e segue com você depois da instalação.',
+  warranties = solarWarranties,
+  otherServices = allServices,
+} = Astro.props;
 
 const supportUrl = getWhatsAppUrl(whatsappMessages['after-sales-support'], site.contact.supportWhatsappNumber);
 // "+55 (16) 99793-9264" → "(16) 99793-9264": the country code is noise for local visitors.
@@ -25,8 +41,7 @@ const numeral = (index: number) => String(index + 1).padStart(2, '0');
         <span class="hl">Instalou!</span> E agora?
       </h2>
       <p class="after-sales__intro">
-        Energia solar é um investimento de longo prazo. A Viktra responde pelo sistema inteiro e segue com você
-        depois da instalação.
+        {intro}
       </p>
     </header>
 

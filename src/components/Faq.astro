@@ -1,13 +1,24 @@
 ---
+import SystemCompare, { type System } from './SystemCompare.astro';
 import MapPinIcon from './icons/MapPinIcon.astro';
 import { faq, getAnsweredFaq } from '../data/faq';
 import { mapsUrl, site } from '../data/site';
 
+interface Props {
+  /** Page-specific questions; defaults to the solar FAQ. */
+  questions?: { question: string; answer?: string; systems?: System[] }[];
+  intro?: string;
+}
+
+const { questions, intro = 'Respostas diretas sobre conta de luz, telhado, prazos, financiamento e garantia.' } = Astro.props;
+
 // In dev, unanswered questions are shown with a TODO so the layout can be reviewed;
 // in production only answered ones render (and the section disappears if there are none).
-const items = import.meta.env.DEV
-  ? faq.map((item) => ({ ...item, answer: item.answer ?? 'TODO(conteudo): resposta pendente.' }))
-  : getAnsweredFaq();
+const items: NonNullable<Props['questions']> =
+  questions ??
+  (import.meta.env.DEV
+    ? faq.map((item) => ({ ...item, answer: item.answer ?? 'TODO(conteudo): resposta pendente.' }))
+    : getAnsweredFaq());
 ---
 
 {
@@ -19,14 +30,19 @@ const items = import.meta.env.DEV
           <h2 class="display faq__title" id="faq-title">
             Perguntas <span class="hl">frequentes</span>
           </h2>
-          <p class="faq__intro">Respostas diretas sobre conta de luz, telhado, prazos, financiamento e garantia.</p>
+          <p class="faq__intro">{intro}</p>
         </header>
 
         <div class="faq__list">
           {items.map((item) => (
             <details class="faq__item">
               <summary class="faq__question">{item.question}</summary>
-              <p class="faq__answer">{item.answer}</p>
+              {item.answer?.split('\n\n').map((paragraph) => <p class="faq__answer">{paragraph}</p>)}
+              {item.systems && (
+                <div class="faq__answer">
+                  <SystemCompare systems={item.systems} />
+                </div>
+              )}
             </details>
           ))}
         </div>
@@ -128,6 +144,10 @@ const items = import.meta.env.DEV
     margin: 0;
     padding: 0 0 var(--gap-l) calc(24px + var(--gap-m));
     color: var(--c-ink);
+  }
+
+  .faq__answer:not(:last-child) {
+    padding-bottom: var(--gap-m);
   }
 
   /* ---------- CTA ---------- */

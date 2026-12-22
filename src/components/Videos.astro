@@ -1,0 +1,119 @@
+---
+import Placeholder from './Placeholder.astro';
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+import { getWhatsAppUrl } from '../data/site';
+
+interface Props {
+  /** TODO(conteudo): replace the placeholders with the real videos (source and poster per item). */
+  videos: { title: string; description: string }[];
+  whatsappMessage: string;
+}
+
+const { videos, whatsappMessage } = Astro.props;
+---
+
+<section class="videos band--paper" id="videos" aria-labelledby="videos-title">
+  <div class="container">
+    <header class="videos__head">
+      <p class="eyebrow eyebrow--index videos__eyebrow">01 / Vídeos</p>
+      <h2 class="display videos__title" id="videos-title">
+        Vídeos <span class="hl">explicativos</span>
+      </h2>
+    </header>
+
+    <ul class="videos__list">
+      {
+        videos.map((video) => (
+          <li>
+            <Placeholder />
+            <h3 class="videos__name">{video.title}</h3>
+            <p class="videos__text">{video.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="videos__actions">
+      <a
+        class="btn btn--whatsapp"
+        href={getWhatsAppUrl(whatsappMessage)}
+        data-track="whatsapp_click"
+        data-track-location="videos"
+      >
+        <WhatsAppIcon />
+        Pedir orçamento no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .videos {
+    padding-block: var(--space-section);
+  }
+
+  .videos__head {
+    margin-bottom: var(--gap-l);
+  }
+
+  .videos__eyebrow {
+    margin: 0 0 var(--gap-m);
+  }
+
+  .videos__title {
+    color: var(--c-navy);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-display-accents);
+    overflow-wrap: anywhere;
+  }
+
+  .videos__list {
+    display: grid;
+    gap: var(--gap-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .videos__name {
+    margin: var(--gap-m) 0 0;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: var(--lh-display-accents);
+    text-transform: uppercase;
+  }
+
+  .videos__text {
+    margin: var(--gap-s) 0 0;
+  }
+
+  .videos__actions {
+    margin-top: var(--gap-l);
+  }
+
+  .videos__actions .btn--whatsapp {
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .videos__actions .btn--whatsapp {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .videos {
+      padding-block: var(--gap-xl);
+    }
+
+    .videos__title {
+      font-size: var(--fs-h2-sm);
+    }
+
+    .videos__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

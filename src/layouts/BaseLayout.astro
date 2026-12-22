@@ -18,10 +18,12 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  /** false = the page has its own FAQ that must not be sent as FAQPage JSON-LD. */
+  faqSchema?: boolean;
 }
 
-const seo = Astro.props;
-const answeredFaq = getAnsweredFaq();
+const { faqSchema = true, ...seo } = Astro.props;
+const answeredFaq = faqSchema ? getAnsweredFaq() : [];
 const structuredData = answeredFaq.length > 0 ? [localBusiness(), faqPage(answeredFaq)] : [localBusiness()];
 ---
 

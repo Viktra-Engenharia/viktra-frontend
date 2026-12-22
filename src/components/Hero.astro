@@ -3,40 +3,69 @@ import { Image } from 'astro:assets';
 // TODO(conteudo): trocar por foto real da equipe em campo (com autorização); esta é a foto atual de telhado.
 import heroImage from '../assets/images/rooftop-hero.png';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { getWhatsAppCtaUrl } from '../data/site';
+import Placeholder from './Placeholder.astro';
+import { getWhatsAppUrl, whatsappMessages } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  /** One entry per headline line; `highlight` puts that word on the slab after the text. */
+  lines?: { text: string; highlight?: string }[];
+  lead?: string;
+  secondary?: { href: string; label: string };
+  whatsappMessage?: string;
+  /** Red square instead of the photo, while the page's own image is not available. */
+  placeholder?: boolean;
+}
+
+const {
+  eyebrow = 'Energia solar em São Carlos e região',
+  lines = [
+    { text: 'Reduza sua' },
+    { text: 'conta de ', highlight: 'luz' },
+    { text: 'com energia' },
+    { text: 'solar.' },
+  ],
+  lead = 'Simule sua economia em segundos e receba a proposta pelo WhatsApp.',
+  secondary = { href: '#simulador', label: 'Simular minha economia' },
+  whatsappMessage = whatsappMessages.hero,
+  placeholder = false,
+} = Astro.props;
 ---
 
 <section class="hero band--orange hatch cut-bottom" aria-labelledby="hero-title">
   <div class="hero__inner container">
     <div class="hero__head">
-      <p class="eyebrow hero__eyebrow">Energia solar em São Carlos e região</p>
+      <p class="eyebrow hero__eyebrow">{eyebrow}</p>
       <h1 class="display hero__title" id="hero-title">
-        <span class="hero__line"><span>Reduza sua</span></span>
-        <span class="hero__line"><span>conta de <span class="hl-slab">luz</span></span></span>
-        <span class="hero__line"><span>com energia</span></span>
-        <span class="hero__line"><span>solar.</span></span>
+        {lines.map((line) => (
+          <span class="hero__line"><span>{line.text}{line.highlight && <span class="hl-slab">{line.highlight}</span>}</span></span>
+        ))}
       </h1>
     </div>
 
     <div class="hero__side">
-      <Image
-        class="hero__photo"
-        src={heroImage}
-        alt="Telhado com painéis solares instalados"
-        widths={[480, 720, 960]}
-        sizes="(min-width: 1240px) 520px, 42vw"
-        format="webp"
-        quality={60}
-        loading="lazy"
-      />
+      {placeholder ? (
+        <Placeholder class="hero__photo" />
+      ) : (
+        <Image
+          class="hero__photo"
+          src={heroImage}
+          alt="Telhado com painéis solares instalados"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1240px) 520px, 42vw"
+          format="webp"
+          quality={60}
+          loading="lazy"
+        />
+      )}
       <p class="hero__lead hero__rise">
-        Simule sua economia em segundos e receba a proposta pelo WhatsApp.
+        {lead}
       </p>
       <div class="hero__actions hero__rise">
-        <a class="btn btn--paper" href="#simulador">Simular minha economia</a>
+        <a class="btn btn--paper" href={secondary.href}>{secondary.label}</a>
         <a
           class="btn btn--whatsapp"
-          href={getWhatsAppCtaUrl('hero')}
+          href={getWhatsAppUrl(whatsappMessage)}
           data-track="whatsapp_click"
           data-track-location="hero"
         >
@@ -56,9 +85,10 @@ import { getWhatsAppCtaUrl } from '../data/site';
 <style>
   .hero {
     /* Room for the absolute nav (72px mobile / 96px desktop). */
-    padding-top: calc(72px + var(--gap-l));
-    /* Lighter than the default V-cut padding so the whole hero, V point included, fits one screen. */
-    padding-bottom: calc(var(--cut) + var(--gap-l));
+    padding-top: calc(72px + min(var(--gap-l), 2svh));
+    /* Lighter than the default V-cut padding (and shrinking with the screen height) so the whole hero,
+       V point included, fits one screen. */
+    padding-bottom: calc(var(--cut) + min(var(--gap-l), 2svh));
   }
 
   .hero__inner {
@@ -106,7 +136,7 @@ import { getWhatsAppCtaUrl } from '../data/site';
   }
 
   /* Photo comes after the CTA on mobile, so it is dropped there (lazy: never downloaded while hidden). */
-  .hero__photo {
+  .hero__inner :global(.hero__photo) {
     display: none;
   }
 
@@ -155,8 +185,8 @@ import { getWhatsAppCtaUrl } from '../data/site';
 
   @media (min-width: 960px) {
     .hero {
-      padding-top: calc(96px + var(--gap-xl));
-      padding-bottom: calc(var(--cut) + var(--gap-xl));
+      padding-top: calc(96px + min(var(--gap-xl), 4svh));
+      padding-bottom: calc(var(--cut) + min(var(--gap-xl), 4svh));
     }
 
     .hero__inner {
@@ -172,7 +202,7 @@ import { getWhatsAppCtaUrl } from '../data/site';
       font-size: clamp(3.2rem, min(7.9vw, 12.3svh), 6.9rem);
     }
 
-    .hero__photo {
+    .hero__inner :global(.hero__photo) {
       display: block;
       width: 100%;
       height: auto;
@@ -202,7 +232,7 @@ import { getWhatsAppCtaUrl } from '../data/site';
   @media (prefers-reduced-motion: reduce) {
     .hero__line > span,
     .hero__rise,
-    .hero__photo {
+    .hero__inner :global(.hero__photo) {
       animation: none;
     }
   }

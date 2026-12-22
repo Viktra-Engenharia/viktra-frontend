@@ -1,9 +1,15 @@
 ---
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
-import { steps } from '../data/steps';
-import { getWhatsAppCtaUrl } from '../data/site';
+import { steps as solarSteps, type Step } from '../data/steps';
+import { getWhatsAppUrl, whatsappMessages } from '../data/site';
 
-const whatsappUrl = getWhatsAppCtaUrl('how-it-works');
+interface Props {
+  steps?: Step[];
+  whatsappMessage?: string;
+}
+
+const { steps = solarSteps, whatsappMessage = whatsappMessages['how-it-works'] } = Astro.props;
+const whatsappUrl = getWhatsAppUrl(whatsappMessage);
 const marqueeLabels = steps.flatMap((step) => step.marqueeLabels);
 ---
 

@@ -13,6 +13,13 @@ const visitText = [
   .filter(Boolean)
   .join('\n');
 
+interface Props {
+  /** Plain headline; defaults to the solar one with its highlighted word. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+
 const offer = getActiveOffer();
 // Noon in Brasília keeps the date on the right day whatever the build machine's time zone.
 const offerEndsOn = offer
@@ -50,7 +57,7 @@ const offerEndsOn = offer
 
     <p class="eyebrow eyebrow--index final-cta__eyebrow">06 / Fale com a gente</p>
     <h2 class="display final-cta__title" id="final-cta-title">
-      Pronto para <span class="hl-slab">reduzir</span> sua conta de luz?
+      {title ?? <>Pronto para <span class="hl-slab">reduzir</span> sua conta de luz?</>}
     </h2>
     <p class="final-cta__text">
       {visitText}

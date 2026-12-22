@@ -2,18 +2,28 @@
 import { getCollection } from 'astro:content';
 import WhatsAppIcon from './icons/WhatsAppIcon.astro';
 import ObraTile from './obras/ObraTile.astro';
-import { getWhatsAppCtaUrl } from '../data/site';
+import { getWhatsAppUrl, whatsappMessages } from '../data/site';
+
+interface Props {
+  /** Number of red placeholder tiles to show instead of the real obras. */
+  placeholders?: number;
+  whatsappMessage?: string;
+}
+
+const { placeholders = 0, whatsappMessage = whatsappMessages['social-proof'] } = Astro.props;
 
 // Publishable = image authorized and not a draft (same rule as /obras/).
 // The landing shows 4 obras; cliente1 stays on /obras/ only.
 const EXCLUDED = new Set(['cliente1']);
 const MAX_OBRAS = 4;
-const obras = (await getCollection('obras'))
+const published = (await getCollection('obras'))
   .filter(({ id, data }) => data.autorizacaoImagem && !data.draft && !EXCLUDED.has(id))
   .sort((a, b) => a.data.ordem - b.data.ordem)
   .slice(0, MAX_OBRAS);
+// undefined = placeholder tile.
+const obras = placeholders ? Array.from({ length: placeholders }, () => undefined) : published;
 
-const whatsappUrl = getWhatsAppCtaUrl('social-proof');
+const whatsappUrl = getWhatsAppUrl(whatsappMessage);
 ---
 
 <section class="proof band--paper" id="obras" aria-labelledby="proof-title">

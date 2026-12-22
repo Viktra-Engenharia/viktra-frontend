@@ -58,6 +58,7 @@ export type CtaLocation =
   | 'nav'
   | 'hero'
   | 'calculator'
+  | 'videos'
   | 'how-it-works'
   | 'social-proof'
   | 'after-sales'
@@ -78,6 +79,7 @@ export const whatsappMessages: Record<CtaLocation, string> = {
   nav: 'Olá! Vi o site da Viktra e quero falar sobre energia solar.',
   hero: 'Olá! Vi o site da Viktra e quero saber quanto posso economizar com energia solar.',
   calculator: 'Olá! Fiz a simulação no site da Viktra e quero a proposta detalhada.',
+  videos: 'Olá! Vi os vídeos no site da Viktra e quero um orçamento.',
   'how-it-works': 'Olá! Quero entender como funciona a instalação de energia solar.',
   'social-proof': 'Olá! Vi as obras da Viktra e quero um orçamento de energia solar.',
   'after-sales': 'Olá! Quero saber mais sobre a garantia e o pós-venda da Viktra.',

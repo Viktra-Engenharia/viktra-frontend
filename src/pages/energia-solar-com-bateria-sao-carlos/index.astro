@@ -1,0 +1,28 @@
+---
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Videos from '../../components/Videos.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import SocialProof from '../../components/SocialProof.astro';
+import AfterSales from '../../components/AfterSales.astro';
+import Faq from '../../components/Faq.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Footer from '../../components/Footer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import * as page from '../../data/batteryPage';
+---
+
+<!-- noindex and no FAQ JSON-LD while the content is placeholder. -->
+<BaseLayout title={page.meta.title} description={page.meta.description} noindex faqSchema={false}>
+  <Nav />
+  <main>
+    <Hero {...page.hero} whatsappMessage={page.whatsappMessages.hero} placeholder />
+    <Videos videos={page.videos} whatsappMessage={page.whatsappMessages.videos} />
+    <HowItWorks steps={page.steps} whatsappMessage={page.whatsappMessages['how-it-works']} />
+    <SocialProof placeholders={4} whatsappMessage={page.whatsappMessages['social-proof']} />
+    <AfterSales {...page.afterSales} />
+    <Faq questions={page.faqItems} intro={page.faqIntro} />
+    <FinalCta title={page.finalCtaTitle} />
+  </main>
+  <Footer />
+</BaseLayout>

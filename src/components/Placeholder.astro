@@ -1,0 +1,23 @@
+---
+// Temporary red box for images and videos not delivered yet. Never ships (see DRAFT_PAGES in astro.config).
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['placeholder', className]} role="img" aria-label="Espaço reservado"></div>
+
+<style>
+  .placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: red;
+  }
+
+  /* Obra tiles keep the photo's shape so the grid previews correctly. */
+  :global(.obra-tile) > .placeholder {
+    aspect-ratio: 4 / 3;
+  }
+</style>

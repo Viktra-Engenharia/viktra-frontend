@@ -1,0 +1,112 @@
+---
+// On-grid / off-grid / hybrid side by side: a small diagram per system (panel, house, grid, battery).
+export interface System {
+  name: string;
+  text: string;
+  grid?: boolean;
+  battery?: boolean;
+}
+
+interface Props {
+  systems: System[];
+}
+
+const { systems } = Astro.props;
+---
+
+<ul class="systems">
+  {systems.map((system) => (
+    <li class="systems__item">
+      <svg class="systems__icon" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
+        <path class="systems__fill" d="M2 4H42V30H2Z" />
+        <path class="systems__panel-lines" d="M15.3 4V30M28.7 4V30M2 17H42" />
+        {system.grid && <path class="systems__line" d="M92 4V76M83 9H100M85 16H98M92 44H52V54" />}
+        <path class="systems__power" d={system.battery ? 'M22 30V38H74V50M46 38V49' : 'M22 30V38H46V49'} />
+        <path class="systems__fill" d="M30 60L46 48L62 60V77H30Z" />
+        <path class="systems__door" d="M42 65H50V77H42Z" />
+        {system.battery && (
+          <>
+            <path class="systems__battery" d="M71 49H77V53H81V77H67V53H71Z" />
+            <path class="systems__fill" d="M76 57L70 67H74L72 74L79 63H74.5Z" />
+          </>
+        )}
+      </svg>
+      <div>
+        <p class="systems__name">{system.name}</p>
+        <p class="systems__text">{system.text}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .systems {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .systems__item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: var(--gap-m);
+    align-items: center;
+    padding-block: var(--gap-m);
+  }
+
+  .systems__item + .systems__item {
+    border-top: 1px solid var(--c-line);
+  }
+
+  .systems__icon {
+    width: 100%;
+    height: auto;
+    fill: none;
+  }
+
+  .systems__fill {
+    fill: var(--c-navy);
+  }
+
+  .systems__door {
+    fill: var(--c-paper);
+  }
+
+  .systems__battery {
+    fill: var(--c-orange);
+  }
+
+  .systems__panel-lines {
+    stroke: var(--c-paper);
+    stroke-width: 1.5;
+  }
+
+  .systems__line {
+    stroke: var(--c-navy);
+    stroke-width: 2.5;
+  }
+
+  .systems__power {
+    stroke: var(--c-orange);
+    stroke-width: 2.5;
+  }
+
+  .systems__name {
+    margin: 0 0 4px;
+    color: var(--c-navy);
+    font-family: var(--f-display);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .systems__text {
+    margin: 0;
+  }
+
+  @media (min-width: 640px) {
+    .systems__item {
+      grid-template-columns: 104px 1fr;
+      gap: var(--gap-l);
+    }
+  }
+</style>

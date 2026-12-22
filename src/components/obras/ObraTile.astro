@@ -1,9 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Placeholder from '../Placeholder.astro';
 
 interface Props {
-  obra: CollectionEntry<'obras'>;
+  /** Omitted = placeholder tile (red square, lorem stats). */
+  obra?: CollectionEntry<'obras'>;
   /** Override when the tile sits in a different grid than the default 3-column one. */
   sizes?: string;
 }
@@ -11,9 +13,10 @@ interface Props {
 const {
   sizes = '(min-width: 1240px) 410px, (min-width: 960px) 31vw, (min-width: 640px) 46vw, 92vw',
 } = Astro.props;
-const { foto, alt, local, geracaoMensalKwh, economiaAnual } = Astro.props.obra.data;
+const data = Astro.props.obra?.data;
+const { local, geracaoMensalKwh = 0, economiaAnual = 0 } = data ?? {};
 
-const stats = [
+const realStats = [
   ...(local ? [{ label: 'Local', value: local }] : []),
   { label: 'Geração mensal', value: `${geracaoMensalKwh.toLocaleString('pt-BR')} kWh` },
   {
@@ -21,18 +24,25 @@ const stats = [
     value: economiaAnual.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }),
   },
 ];
+const stats = data
+  ? realStats
+  : ['Lorem', 'Ipsum', 'Dolor'].map((label) => ({ label, value: 'Lorem' }));
 ---
 
 <figure class="obra-tile">
-  <Image
-    class="obra-tile__img"
-    src={foto}
-    alt={alt}
-    widths={[400, 500, 640, 800, 1000, 1240]}
-    sizes={sizes}
-    quality={65}
-    loading="lazy"
-  />
+  {data ? (
+    <Image
+      class="obra-tile__img"
+      src={data.foto}
+      alt={data.alt}
+      widths={[400, 500, 640, 800, 1000, 1240]}
+      sizes={sizes}
+      quality={65}
+      loading="lazy"
+    />
+  ) : (
+    <Placeholder />
+  )}
   <figcaption class="obra-tile__stats">
     {
       stats.map((stat) => (
